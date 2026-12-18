@@ -34,6 +34,7 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 | **Wiki de Binários (.exe/.dll)** | `wiki/` | `INDEX.md`, `TEMPLATE.md`, `IGC_DLL.md`, `Main_EXE.md`, `GameServer_EXE.md`, `DataServer_EXE.md`, `ConnectServer_EXE.md` — consultar antes do REA e atualizar a cada descoberta |
 | **Configs do Servidor** | `MuServer/` | `1. DataServer/config.ini`, `1. DataServer_BattleCore/config.ini`, `2. ConnectServer/ServerList.xml`, `2. ConnectServer/Config.ini`, `3..9. GameServer_*/GameServer.ini`, `7. ChatServer/config.ini` |
 | **Dados & Scripts Server** | `MuServer/Data/` | `Common.ini`, `MapServerInfo.xml`, `Plugins/PluginSettings.ini`, `Scripts/` (Lua 5.4.8), `Plugins/LuaAPI/` |
+| **Banco de Dados (SQL)** | `Database/` | `00..08_*.sql` + `Install-Databases.ps1` + `README.md` — scripts idempotentes SQL Server 2012+ para `MuOnline`, `Events`, `Ranking`, `BattleCore` e `Me_MuOnline` |
 | **Cliente & Scripts UI/Game** | `MuClient/` | `config.ini`, `Data/Custom/Scripts/UI/` (`.usc`), `Data/Custom/Scripts/Game/` (`.gsc`) |
 
 ---
