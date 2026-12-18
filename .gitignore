@@ -1,0 +1,48 @@
+# --- Visual Studio / IDE caches (restrito a zSources/) ---
+zSources/.vs/
+zSources/**/.vs/
+zSources/**/*.VC.db
+zSources/**/*.VC.opendb
+zSources/**/*.sdf
+zSources/**/*.suo
+zSources/**/*.user
+zSources/**/*.aps
+zSources/**/*.APS
+zSources/**/*.ncb
+zSources/**/*.ipch
+zSources/**/ipch/
+
+# --- Saídas intermediárias de build dos 4 projetos (NÃO afeta zSources/Library/) ---
+zSources/GameServer/Debug/
+zSources/GameServer/Release/
+zSources/DataServer/Debug/
+zSources/DataServer/Release/
+zSources/ConnectServer/Debug/
+zSources/ConnectServer/Release/
+zSources/ClientDLL/Debug/
+zSources/ClientDLL/Release/
+
+# --- Caches Python (_port/tools) ---
+**/__pycache__/
+*.pyc
+*.pyo
+
+# --- Logs e dumps de runtime do cliente ---
+MuClient/awesomium.log
+MuClient/CrashLog.txt
+MuClient/CrashDumps/*
+MuClient/Screenshots/*
+
+# --- Logs e dumps de runtime do servidor ---
+MuServer/*/Log/
+MuServer/*/LOG/
+MuServer/*/*_LOG/
+MuServer/*/ANTI_HACK/
+MuServer/*/TRADE_PROTOCOL_TRACE/
+MuServer/*/WATCH_PROTOCOL_TRACE/
+*.dmp
+
+# --- Sistema operacional ---
+Thumbs.db
+Desktop.ini
+.DS_Store

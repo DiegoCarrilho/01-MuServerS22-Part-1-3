@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "releaseSequence": 1,
+  "issued": "2026-11-05T23:18:53+00:00",
+  "expires": "2027-02-03T23:18:53+00:00",
+  "gameVersion": "1.0.0",
+  "minimumLauncherVersion": "2.0.0",
+  "maintenance": false,
+  "maintenanceMessage": "",
+  "newsUrl": "https://launcher.silvermu.com/",
+  "downloadBaseUrls": [
+    "https://launcher.silvermu.com/"
+  ],
+  "files": [],
+  "launcherUpdates": [],
+  "launcherUpdate": null
+}

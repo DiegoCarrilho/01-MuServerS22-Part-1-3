@@ -1,0 +1,50 @@
+# GameServer_EXE (`IGC.GameServer.exe` / `IGC.GameServer_R.exe`)
+
+Catálogo de endereços de referência S22 e pontos-chave do **GameServer** (`zSources/GameServer/`).
+
+---
+
+## Metadados do Binário
+
+- **Projeto C++:** `zSources/GameServer/GameServer.vcxproj` (`zSources/GameServer.sln`)
+- **Versão / Build:** `22.1.1.0` (`GAMESERVER_UPDATE=2201`)
+- **Arquitetura / ABI:** `x64`, `/MT`, CallingConvention `FastCall` (`/Gr`), Lua `5.4.8` compilada embutida (`lua54_lib.c`)
+- **Referência de dump citada nos fontes:** `IGC.GameServer_R_dump.exe` (S22, endereços `0x140...`)
+
+---
+
+## Funções e Pontos-Chave Documentados nos Fontes
+
+Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`, `GameMain.cpp` e `ProtocolCodes.h`:
+
+| Endereço (VA) | Símbolo / Finalidade | Arquivo C++ | Origem / Status | Observações |
+| :--- | :--- | :--- | :--- | :--- |
+| `0x1409F32B8` | String `GAMESERVER_VERSION` (`"22.1.1.0"`) | `GameServer.h` | `Confirmado (Código C++)` | Referência da constante de versão |
+| `0x1404026F0` | Inicialização única pós-login flags | `GameServer.cpp` | `Confirmado (Código C++)` | Disparo após as três flags de login |
+| `0x140402930` | `WndProc` | `GameServer.cpp`, `GameMain.cpp` | `Confirmado (Código C++)` | Comandos de fechamento (5/3/1 min) e menu `32993`; `140402A93..140402AC7`, `140402BD4` |
+| `0x140663D50` | `gObjDisconnectWithReconnect` | `GameMain.cpp` | `Confirmado (Código C++)` | Menu `32993` |
+| `0x1402A4ED0` | Leitura de `[Logs]` em `GameServer.ini` | `GameMain.cpp` | `Confirmado (Código C++)` | Canais de log, path e `LogFileMaxSizeInMB` |
+| `0x1403FDCB0` | Inicialização de `MonsterSpawn` | `GameMain.cpp` | `Confirmado (Código C++)` | Posições iniciais |
+| `0x1403FE940` | Socket JoinServer (`FD_READ`/`FD_WRITE`/`FD_CLOSE`) | `GameMain.cpp` | `Confirmado (Código C++)` | Tratamento em `WndProc` |
+| `0x1403FEBB0` | Socket DataServer (`FD_READ`/`FD_WRITE`/`FD_CLOSE`) | `GameMain.cpp` | `Confirmado (Código C++)` | Mensagem em `0x140A242E8` |
+| `0x140380D80` | `Data\AntiHack.ini [Original]` / check de distância | `GameMain.cpp` | `Confirmado (Código C++)` | Parâmetros de anti-hack |
+| `0x14050DF30` | `CMasterLevelSkillTreeSystem::Load` (`LoadValueTable`) | `GameMain.cpp` | `Confirmado (Código C++)` | Tabela de valores de master skill |
+| `0x1400C0360` | `CMovePlayers` | `GameMain.cpp` | `Confirmado (Código C++)` | Carrega `Warps\MovePlayers.xml` |
+| `0x140547960` / `0x140548EE0` | Ciclo de vida de grupo | `GameMain.cpp` | `Confirmado (Código C++)` | Integração S22 |
+
+### Protocolo C2S (`GameProtocol::ProtocolCore`)
+
+- **Dispatcher principal:** `GameProtocol::ProtocolCore` em `0x1405CA8B0` (`Confirmado (Código C++)`, referência completa de opcodes em `zSources/GameServer/ProtocolCodes.h`).
+- **Exemplos de handlers citados em `ProtocolCodes.h`:**
+  - `0x37` (`C2S_ITEM_REPAIR`): `CGModifyRequestItem` (`0x1405E20A0`)
+  - `0x59` (`C2S_MAGIC_ACTION`): `CGMagicAttackAction` (`0x1405F5170`)
+  - `0x72` (`C2S_PET_ITEM_COMMAND`): `CGRequestPetItemCommand` (`0x1406009E0`)
+  - `0x81` (`C2S_ITEM_DECOMPOSITION`): `CItemDecomposition` (`0x14061CCC0`)
+  - `0x89` sub `01` (`C2S_ENCHANT_MIX_89`): `CEnchantItemMix::CGReqEnchantItemMixButtonClick` (`0x14049FDF0`, `ProtocolCore` `0x1405CBD9D`)
+  - `0xC8` (`C2S_FRIEND_STATE`): `FriendStateClientRecv` (`0x1403D9440`)
+
+---
+
+## Notas
+
+- Para futuras análises em `.exe` do GameServer via REA, utilize esta página ou crie subpáginas em `wiki/GameServer/` seguindo [TEMPLATE.md](TEMPLATE.md).

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+// ============================================================
+// == INTERNATIONAL GAMING CENTER NETWORK
+// == www.igcn.mu
+// == (C) 2019 IGC-Network (R)
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// == Modify if you know what you do only!
+// == File is a part of IGCN Group MuOnline Server files.
+// ============================================================
+//
+// ### MonsterKillCount ###
+//	SaveDelay: Seconds between kill count saves to the database, per character
+//
+// ### MonsterKillCount::Monster ###
+//	Index: Index of a monster, see MonsterList.xml
+//	Enable: Allows to enable or disable specified record, 0/1
+//
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//~~ Kill count of monsters for which Index was configured will be recorded 
+//~~ in database -> MuOnline.[dbo].[C_Monster_KillCount]
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//
+// STRICTLY NO COMMENTS INSIDE TAGS 
+-->
+
+<MonsterKillCount SaveDelay="120">
+	<Monster Index="1" Enable="0" />
+</MonsterKillCount>

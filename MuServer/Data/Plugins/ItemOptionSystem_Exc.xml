@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+// ============================================================
+// == INTERNATIONAL GAMING CENTER NETWORK
+// == www.igcn.mu
+// == (C) 2010-2026 IGC-Network (R)
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// == File is a part of IGCN Group MuOnline Server files.
+// ============================================================
+//
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//~~ System applies static (defined) options to items meeting certain criteria.
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//~~ Changes to the file must be replected on client side in \Data\Local\ItemOptionSystem_Exc.xml/BMD
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//~~ For options texts refer to CustomText.xml/BMD, OptionText section
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//
+// ### ItemOptionSystem ###
+//	Enabled: Deactivates or activates the system: 0/1
+//	ReduceEffectDuration: Duration in seconds of options 0 and 1 (Max HP and attack speed reduction)
+//	ReduceEffectMaxRate: Highest percent options 0 and 1 reach when summed over all items, 0-99
+//~~ While ExtendedOptionSystem is active its own ReduceEffectDuration/ReduceEffectMaxRate apply instead
+//	Password: A password used by ToolKit ServerInfo (XML) editor to encode the file, max 8 characters
+//
+// ### ItemOptionSystem::Notices ###
+//	PrintRequirementNotice: Whether or not, display requirements i, 0/1
+//	ColorID: 
+//		~ 0: #FFFFFF (White)
+//		~ 1: #7FB2FF (Light Blue)
+//		~ 2: #FF3319 (Bright Red)
+//		~ 3: #FFCC19 (Gold)
+//		~ 4: #19FF7F (Spring Green)
+//		~ 5: #A00000 (Dark Red)
+//		~ 6: #FF19FF (Magenta)
+//		~ 7: #0000A0 (Dark Blue)
+//		~ 8: #A06600 (Brown)
+//		~ 9: #00FF00 (Lime Green)
+//		~ 10: #666666 (Gray)
+//		~ 11: #CC7FCC (Orchid)
+//		~ 12: #B266FF (Purple)
+//		~ 13: #E56B0A (Orange)
+//		~ 14: #800080 (Dark Purple)
+//		~ 15: #FFFF00 (Yellow)
+//		~ 16: #00B0F0 (Sky Blue)
+//		~ 17: #00B050 (Emerald Green)
+//		~ 18: #CCFF00 (Yellow-Green)
+//		~ 19: #00FFFF (Cyan)
+//		~ 20: #BCBCBC (Silver)
+//		~ 21: #C1C469 (Olive)
+//
+// ### ItemOptionSystem::Notices::Strings::String ###
+//	Index: Unique string index
+//	Text: String text
+//		~ 0: Required text, displayed in front of specific requirement
+//
+// ### ItemOptionSystem::Notices::Requirements::Req ###
+//	Index: Unique requirement index
+//	Text: Requirement Text
+//		~ 0: Level
+//		~ 1: Ancient
+//		~ 2: Excellent
+//		~ 3: Socket
+//
+// ### ItemOptionSystem::Items::Item ###
+//	Cat: Category of item
+//	Index: Index of item
+//	MinLevel: Minimum level of item to qualify it for the option
+//	SocketCount: Minimum count of sockets of item to qualify it for the option
+//	OptionIndex: Index of option, see options list below
+//	OptionValue: Value of option
+//	OptionProbability: Option applicance probability, n/10000
+//	Ancient: Whether or not, the configured item must be ancient, 0/1
+//	Excellent: Minimum number of excellent options the item must have to activate static options
+//	SpecialOpt: Set for specific item types:
+//		~ 1: Blue Fenrir
+//		~ 2: Black Fenrir
+//		~ 4: Gold Fenrir
+//
+//	LegendaryWeapon: Number of options required on Legendary Weapons to activate static options, 0-3
+//
+// ### ItemOptionSystem::Muun::Item ###
+//	Cat1: Muun item category
+//	Index1: Muun item index
+//	Cat2: Required companion Muun category
+//	Index2: Required companion Muun index
+//	Cat3: Required companion Muun category
+//	Index3: Required companion Muun index
+//	MinLevel1: Minimum level for range for slot 1
+//	MaxLevel1: Maximum level for range for slot 1
+//	MinLevel2: Minimum level for range for slot 2
+//	MaxLevel2: Maximum level for range for slot 2
+//	MinLevel3: Minimum level for range for slot 3
+//	MaxLevel3: Maximum level for range for slot 3
+//	IsGrouped: Whether or not, all Muun slots must match, 0/1
+//	OptionIndex: Index of option, see options list below
+//	OptionValue: Value of option
+//	OptionProbability: Option applicance probability, n/10000
+//
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//	Options List:
+//		~ 0: Max HP of the target is reduced by OptionValue % for ReduceEffectDuration seconds, probability applies
+//		~ 1: Attack speed of the target is reduced by OptionValue % for ReduceEffectDuration seconds, probability applies
+//		~ 2: Freeze the enemy for 5 seconds, probability applies
+//		~ 3: Stun enemy for 3 seconds, probability applies
+//		~ 4: Auto Combo Hurt, There's a chance to strike with Combo Hurt, probability applies
+//		~ 5: Double damage, probability applies
+//		~ 6: Increased attack power, probability applies
+//		~ 7: Increase in total blood volume, probability applies
+//		~ 8: Increased defenses, probability applies
+//		~ 9: Damage Reduction, probability applies
+//		~ 10: AG Stats Increase
+//		~ 11: One-shot Monster, probability applies
+//		~ 12: One-shot PVP, probability applies
+//		~ 13: Rebound damage, probability applies
+//		~ 14: Five seconds to impact, Poison rebound Ineffective, probability applies
+//		~ 15: Being attacked, fully restored to life, probability applies
+//		~ 16: When attacked （PVP）, remain invisible for 3 seconds, probability applies
+//		~ 17: When attacked, the victim dies instantly (PVP), probability applies
+//		~ 18: When attacked, 10% of the target's current blood loss (PVP), probability applies
+//		~ 19: When attacked,Rebound total damage probability (PVP), probability applies
+//		~ 20: Excellent Damage Resistance, probability applies
+//		~ 21: Critical Damage Resistance, probability applies
+//		~ 22: Double Damage, Resistance, probability applies
+//		~ 23: Increases chance of True Damage Resistance, probability applies
+//		~ 24: Increases Combo damage, probability applies
+//		~ 25: Absorb PVP damage, probability applies
+//		~ 26: Excellent Damage probability increased, probability applies
+//		~ 27: Critical Damage probability increased, probability applies
+//		~ 28: Chance of True Damage probability increased, probability applies
+//		~ 29: Triples the chance of injury, probability applies
+//		~ 30: Three times the chance of damage resistance, probability applies
+//		~ 31: Become invincible for OptionValue seconds when attacked by a player or a monster, no new roll while it lasts, probability applies
+//		~ 32: Blind enemy for %d seconds
+//		~ 33: Increase all stats
+//		~ 34: Ignore SD
+//		~ 35: Increase Skill Damage
+//		~ 36: Paralyze enemy for OptionValue seconds, probability applies (0 uses the class Paralysis rate), CalcCharacter.ini RadianceParalyzeCooldown applies
+//		~ 37: Increase Attack Success Rate by OptionValue points, PvM and PvP
+//		~ 38: Increase SD Resistance, 1-100
+//		~ 39: Stun Resistance, 1-100
+//		~ 40: Combo Damage Decrease
+//		~ 41: Triple Damage Damage Increase
+//		~ 42: Elemental Damage Increase
+//		~ 43: Elemental Defense Increase
+//		~ 46: Stun 4th Tree
+//		~ 47: Empty
+//		~ 48: Total invincibility
+//		~ 49: Increase chaos mix rate +%
+//		~ 50: Increase Exp +%
+//		~ 51: Increase Item Drop rate +%
+//		~ 52: Hunt Point Bonus +%
+//		~ 53: Max SD Bonus 
+//		~ 54: Attack Speed Bonus Bonus 
+//		~ 55: Elemental Critical Rate Bonus + (Value / 100 = %) e.g + 500 = 5%
+//		~ 56: PVE Damage Increase Bonus
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//
+// STRICTLY NO COMMENTS INSIDE TAGS
+-->
+
+<ItemOptionSystem Enabled="0" ReduceEffectDuration="5" ReduceEffectMaxRate="50" Password="WErt$4t3">
+	<Notices PrintRequirementNotice="1" ColorID="10">
+		<Strings>
+			<String Index="0" Text=" (Req. " />
+		</Strings>
+		<Requirements>
+			<Req Index="0" Text=" Level >= +%d)"/>
+			<Req Index="1" Text=" Ancient %d)" />
+			<Req Index="2" Text=" Exc Count >= %d)" />
+			<Req Index="3" Text=" Socket >= %d)" />
+		</Requirements>
+	</Notices>
+	
+	<Items>
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="0" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="4" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="53" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="4" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="54" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="4" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="55" OptionValue="500" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="4" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="56" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="4" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="1" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="2" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="2" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="0" />
+		<Item Cat="10" Index="359" MinLevel="0" SocketCount="0" OptionIndex="4" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="0" />
+		<Item Cat="0" Index="132" MinLevel="0" SocketCount="0" OptionIndex="3" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="0" SpecialOpt="0" LegendaryWeapon="3" />
+		<Item Cat="5" Index="10" MinLevel="15" SocketCount="0" OptionIndex="0" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="1" />
+		<Item Cat="5" Index="10" MinLevel="15" SocketCount="0" OptionIndex="6" OptionValue="5" OptionProbability="100" Ancient="-1" Excellent="1" />
+		<Item Cat="4" Index="40" MinLevel="5" SocketCount="0" OptionIndex="4" OptionValue="10000" OptionProbability="100" Ancient="-1" Excellent="0" />
+		<Item Cat="13" Index="37" MinLevel="0" SocketCount="0" OptionIndex="7" OptionValue="1000" OptionProbability="0" Ancient="-1" Excellent="0" />
+	</Items>
+
+	<Muun>
+		<!-- Single Muun option example -->
+		<Item Cat1="16" Index1="0" MinLevel1="2" MaxLevel1="3" Cat2="0" Index2="0" Cat3="0" Index3="0" MinLevel2="0" MaxLevel2="0" MinLevel3="0" MaxLevel3="0" IsGrouped="0" OptionIndex="1" OptionValue="10" OptionProbability="0" />
+		<Item Cat1="16" Index1="0" MinLevel1="3" MaxLevel1="3" Cat2="0" Index2="0" Cat3="0" Index3="0" MinLevel2="0" MaxLevel2="0" MinLevel3="0" MaxLevel3="0" IsGrouped="0" OptionIndex="1" OptionValue="10" OptionProbability="0" />
+		<!-- Grouped Muun set example (all 3 slots must match) -->
+		<Item Cat1="16" Index1="1" MinLevel1="0" MaxLeve1l="3" Cat2="16" Index2="2" Cat3="16" Index3="3" MinLevel2="0" MaxLevel2="3" MinLevel3="0" MaxLevel3="3" IsGrouped="1" OptionIndex="1" OptionValue="15" OptionProbability="0" />
+	</Muun>
+</ItemOptionSystem>
