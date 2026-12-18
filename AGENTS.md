@@ -7,7 +7,7 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 ## 1. Visão Geral e Regras de Workspace
 
 - **Stack principal:** C++ (MSVC / Toolset `v143`, Windows SDK `10.0`, `CharacterSet=MultiByte`) + scripts Lua 5.4.8 (servidor) e LuaJIT/Lua 5.1 (cliente) + configurações XML/INI.
-- **Git (3 volumes):** repositório inicializado em branch `main` com `.gitignore` na raiz; em novos pushes para o GitHub, mantenha cada push abaixo do limite de 2 GB e não commite logs/caches de IDE.
+- **Git (3 volumes e fluxo contínuo):** repositório inicializado em branch `main` com `.gitignore` na raiz; sempre revise `git status`, gere commit das alterações validadas e faça `git push origin main` ao finalizar cada tarefa com mudanças no código/documentação/ferramentas (mantendo cada push abaixo do limite de 2 GB e sem commitar logs, caches de IDE, `obj/`/`bin/` temporários ou arquivos de runtime do cliente).
 - **Escopo de buscas (`rg` / `Get-ChildItem`):** ao pesquisar texto/código no repositório, ignore diretórios de assets binários e bibliotecas de terceiros para evitar ruído e estouro de contexto:
   - Excluir de buscas textuais: `MuClient/Data/` (exceto `MuClient/Data/Custom/Scripts/`), `zSources/Library/` e `zSources/dump/` (binário PE de ~30 MB — não o remova nem o ignore em análises via REA).
 - **Binários de referência, porting e runtime sem código-fonte:**
@@ -122,3 +122,4 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
 - **Alterações em XML/INI:** valide a integridade sintática do XML (sem comentários dentro de tags) e confira paridade de portas, `ServerCode` e `ClientVersion`/`ClientSerial`.
 - **Alterações em Lua:** confira compatibilidade com a versão alvo (**5.4.8** no servidor vs **LuaJIT/5.1** no cliente).
 - **Descobertas em `.exe` / `.dll`:** confirme que hooks/endereços da `IGC.dll` foram validados contra `MuClient/unpacked_main.exe` via REA quando aplicável, e que todos os novos endereços, offsets, structs, hooks e evidências REA foram salvos na página correspondente em `wiki/` (`wiki/IGC_DLL.md`, `wiki/Main_EXE.md`, etc.) e indexados em `wiki/INDEX.md`.
+- **Commit e Push ao finalizar:** após validar builds/testes e revisar `git status`, faça commit seletivo dos arquivos modificados/criados da tarefa (sem logs/caches/arquivos temporários de runtime) e execute `git push origin main`.

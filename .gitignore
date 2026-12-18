@@ -46,3 +46,5 @@ MuServer/*/WATCH_PROTOCOL_TRACE/
 Thumbs.db
 Desktop.ini
 .DS_Store
+/Tools/ServerInfoEditorCpp/obj
+/Tools/ServerInfoEditorCpp/bin
