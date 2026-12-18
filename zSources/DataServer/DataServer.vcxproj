@@ -43,14 +43,14 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>..\..\..\01_Files Server Test Season 22\1. DataServer\</OutDir>
+    <OutDir>C:\MuServer\1. DataServer\</OutDir>
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <IncludePath>..\Library\;..\Library\Boost\;..\Library\Pugixml\src\;$(ProjectDir);$(IncludePath)</IncludePath>
     <LibraryPath>..\Library\Boost\lib\;..\Library\Pugixml\src\;..\Library\Cryptopp\$(Platform)\Output\$(Configuration)\;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>..\..\..\01_Files Server Test Season 22\1. DataServer\</OutDir>
+    <OutDir>C:\MuServer\1. DataServer\</OutDir>
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <IncludePath>..\Library\;..\Library\Boost\;..\Library\Pugixml\src\;$(ProjectDir);$(IncludePath)</IncludePath>
@@ -105,6 +105,10 @@
       <MapFileName>$(ProjectDir)$(Configuration)\$(TargetName).map</MapFileName>
       <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
     </Link>
+    <PostBuildEvent>
+      <Command>if not exist "C:\MuServer\1. DataServer_BattleCore" mkdir "C:\MuServer\1. DataServer_BattleCore"
+copy /Y "$(TargetPath)" "C:\MuServer\1. DataServer_BattleCore\$(TargetFileName)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -151,6 +155,10 @@
       <IgnoreSpecificDefaultLibraries>
       </IgnoreSpecificDefaultLibraries>
     </Link>
+    <PostBuildEvent>
+      <Command>if not exist "C:\MuServer\1. DataServer_BattleCore" mkdir "C:\MuServer\1. DataServer_BattleCore"
+copy /Y "$(TargetPath)" "C:\MuServer\1. DataServer_BattleCore\$(TargetFileName)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Library\Pugixml\src\pugixml.cpp" />

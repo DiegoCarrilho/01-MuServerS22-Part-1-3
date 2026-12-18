@@ -49,10 +49,10 @@
   <PropertyGroup>
     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkIncremental>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\..\..\01_Files Server Test Season 22\3. GameServer_Regular\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\MuServer\3. GameServer_Regular\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)$(Configuration)\</IntDir>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkIncremental>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\..\01_Files Server Test Season 22\3. GameServer_Regular\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\MuServer\3. GameServer_Regular\</OutDir>
     <LocalDebuggerWorkingDirectory Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)</LocalDebuggerWorkingDirectory>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)$(Configuration)\</IntDir>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
@@ -144,6 +144,18 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <OutputFile>$(ProjectDir)$(Configuration)\$(TargetName).bsc</OutputFile>
     </Bscmake>
+    <PostBuildEvent>
+      <Command>if not exist "C:\MuServer\4. GameServer_Arca" mkdir "C:\MuServer\4. GameServer_Arca"
+copy /Y "$(TargetPath)" "C:\MuServer\4. GameServer_Arca\$(TargetFileName)"
+if not exist "C:\MuServer\5. GameServer_Siege" mkdir "C:\MuServer\5. GameServer_Siege"
+copy /Y "$(TargetPath)" "C:\MuServer\5. GameServer_Siege\$(TargetFileName)"
+if not exist "C:\MuServer\6. GameServer_Market" mkdir "C:\MuServer\6. GameServer_Market"
+copy /Y "$(TargetPath)" "C:\MuServer\6. GameServer_Market\$(TargetFileName)"
+if not exist "C:\MuServer\8. GameServer_Instance" mkdir "C:\MuServer\8. GameServer_Instance"
+copy /Y "$(TargetPath)" "C:\MuServer\8. GameServer_Instance\$(TargetFileName)"
+if not exist "C:\MuServer\9. GameServer_BattleCore" mkdir "C:\MuServer\9. GameServer_BattleCore"
+copy /Y "$(TargetPath)" "C:\MuServer\9. GameServer_BattleCore\$(TargetFileName)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Midl>
@@ -217,6 +229,18 @@
     <Manifest>
       <VerboseOutput>false</VerboseOutput>
     </Manifest>
+    <PostBuildEvent>
+      <Command>if not exist "C:\MuServer\4. GameServer_Arca" mkdir "C:\MuServer\4. GameServer_Arca"
+copy /Y "$(TargetPath)" "C:\MuServer\4. GameServer_Arca\$(TargetFileName)"
+if not exist "C:\MuServer\5. GameServer_Siege" mkdir "C:\MuServer\5. GameServer_Siege"
+copy /Y "$(TargetPath)" "C:\MuServer\5. GameServer_Siege\$(TargetFileName)"
+if not exist "C:\MuServer\6. GameServer_Market" mkdir "C:\MuServer\6. GameServer_Market"
+copy /Y "$(TargetPath)" "C:\MuServer\6. GameServer_Market\$(TargetFileName)"
+if not exist "C:\MuServer\8. GameServer_Instance" mkdir "C:\MuServer\8. GameServer_Instance"
+copy /Y "$(TargetPath)" "C:\MuServer\8. GameServer_Instance\$(TargetFileName)"
+if not exist "C:\MuServer\9. GameServer_BattleCore" mkdir "C:\MuServer\9. GameServer_BattleCore"
+copy /Y "$(TargetPath)" "C:\MuServer\9. GameServer_BattleCore\$(TargetFileName)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Library\Pugixml\src\pugixml.cpp" />

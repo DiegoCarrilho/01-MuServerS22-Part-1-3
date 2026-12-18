@@ -15,7 +15,8 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
   - `zSources/GameServer/_port/` (`callgraph/`, `tools/`) e `zSources/ClientDLL/_port/` (`tools/`) são artefatos auxiliares de porting/engenharia reversa. Nem eles nem `zSources/dump/IGC_dump.dll` ou `MuClient/unpacked_main.exe` devem ser empacotados/distribuídos no cliente final de produção (`MuClient/` de entrega aos jogadores).
   - `wiki/` é a **base de conhecimento persistente** de todos os `.exe` e `.dll` (endereços, offsets, structs, hooks e evidências REA). Sempre inclua e priorize `wiki/` nas buscas de engenharia reversa, e não a empacote em produção.
   - `MuServer/7. ChatServer/` contém apenas runtime/configuração (`config.ini`, `Data/`); **não há** código-fonte do ChatServer em `zSources/`.
-  - `MuServer/` atualmente não contém os `.exe` compilados; os binários vêm da compilação de `zSources/`.
+  - `MuServer/` no repositório armazena os dados/configurações versionados (sem os `.exe` no Git); o diretório oficial de **saída e execução** do servidor é **`C:\MuServer\`** (cada projeto compilado tem seu `<OutDir>`/`<PostBuildEvent>` gravando o `.exe` em sua respectiva pasta dentro de `C:\MuServer\`).
+  - **Regra obrigatória de entrega e verificação em `C:\MuServer\`:** sempre que qualquer arquivo em `MuServer/` (configs, XML, INI, scripts Lua, dados) ou código C++ de `GameServer`/`DataServer`/`ConnectServer` for alterado, sincronize/recompile para `C:\MuServer\` e execute `powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1"` (com `-Build` quando houver alteração C++) para verificar integridade (SHA-256 dos dados e presença/consistência dos 9 `.exe` em cada pasta).
 
 ---
 
@@ -50,23 +51,30 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 
 ### Armadilhas de Build (Leia antes de compilar)
 
-1. **`OutDir` padrão aponta para fora do workspace:** os quatro `.vcxproj` definem `<OutDir>` como `..\..\..\01_Files Server Test Season 22\...` ou `..\..\..\00_Files Cliente Test Season 22\`, que **não existem** neste workspace. Ao rodar `MSBuild.exe`, passe sempre `/p:OutDir="..."` (terminado com `\`) apontando para o destino dentro do workspace.
-2. **Não altere `IntDir` na `ClientDLL`:** `zSources/Library/LuaJIT/BuildLuaJIT.ps1` valida estritamente que `-BuildRoot` seja `zSources\ClientDLL\<Configuration>\LuaJIT` e depende de `$(VCInstallDir)Auxiliary\Build\vcvars32.bat`.
-3. **Adição de novos arquivos C++:** os `.vcxproj` listam arquivos explicitamente. Sempre adicione novos `.cpp`/`.h` no `.vcxproj` correspondente e inclua `#include "stdafx.h"` no topo dos `.cpp` (exceto fontes C sem PCH como `..\Library\MinHook\src\*.c` e `..\Library\lua54\lua54_lib.c`).
+1. **`OutDir` e espelhamento do servidor em `C:\MuServer\`:** os 3 projetos do servidor (`DataServer`, `ConnectServer`, `GameServer`) já definem `<OutDir>` dentro de `C:\MuServer\` (`1. DataServer\`, `2. ConnectServer\`, `3. GameServer_Regular\`) e possuem `<PostBuildEvent>` para espelhar `IGC.DataServer.exe` para `1. DataServer_BattleCore\` e `IGC.GameServer_R.exe` para `4..9. GameServer_*`. Já `zSources/ClientDLL/IGC_DLL.vcxproj` mantém `<OutDir>` externo (`..\..\..\00_Files Cliente Test Season 22\`), portanto passe `/p:OutDir="$PWD\MuClient\"` ao compilar a DLL do cliente.
+2. **Toolset `v143` vs BuildTools (`vswhere`):** `-latest` pode selecionar o BuildTools sem o toolset `v143` (erro `MSB8020`); selecione a instância do VS que contém `PlatformToolsets\v143` (ex.: `C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\Bin\MSBuild.exe`) ou use `Tools\Sync-MuServer.ps1 -Build`.
+3. **Não altere `IntDir` na `ClientDLL`:** `zSources/Library/LuaJIT/BuildLuaJIT.ps1` valida estritamente que `-BuildRoot` seja `zSources\ClientDLL\<Configuration>\LuaJIT` e depende de `$(VCInstallDir)Auxiliary\Build\vcvars32.bat`.
+4. **Adição de novos arquivos C++:** os `.vcxproj` listam arquivos explicitamente. Sempre adicione novos `.cpp`/`.h` no `.vcxproj` correspondente e inclua `#include "stdafx.h"` no topo dos `.cpp` (exceto fontes C sem PCH como `..\Library\MinHook\src\*.c` e `..\Library\lua54\lua54_lib.c`).
 
 ### Comandos Prontos (PowerShell 5.1)
 
 ```powershell
-$msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
+# Compilar servidor (Release|x64) -> C:\MuServer\..., copiar dados de MuServer\ e validar SHA-256 + 9 .exe
+powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1" -Build
 
-# GameServer (x64 Release)
-& $msbuild "zSources\GameServer\GameServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\3. GameServer_Regular\"
+# Apenas sincronizar alteracoes de MuServer\ -> C:\MuServer\ e verificar integridade
+powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1"
 
-# DataServer (x64 Release)
-& $msbuild "zSources\DataServer\DataServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\1. DataServer\"
+# MSBuild direto (garantindo toolset v143)
+$msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find "MSBuild\**\Bin\MSBuild.exe" | Where-Object {
+    $root = Split-Path (Split-Path (Split-Path $_ -Parent) -Parent) -Parent
+    Get-ChildItem -Path (Join-Path $root "Microsoft\VC") -Filter "v143" -Directory -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+} | Select-Object -First 1
 
-# ConnectServer (x64 Release)
-& $msbuild "zSources\ConnectServer\ConnectServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\2. ConnectServer\"
+# Server (saida configurada em C:\MuServer\ + PostBuildEvent para as demais pastas)
+& $msbuild "zSources\DataServer\DataServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
+& $msbuild "zSources\ConnectServer\ConnectServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
+& $msbuild "zSources\GameServer\GameServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
 
 # ClientDLL (Win32 Release - nunca usar x64)
 & $msbuild "zSources\ClientDLL\IGC_DLL.vcxproj" /m /p:Configuration=Release /p:Platform=Win32 /p:OutDir="$PWD\MuClient\"
@@ -118,7 +126,8 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
 
 ## 6. Verificação Pós-Alteração
 
-- **Alterações em C++ (`zSources/`):** compile o(s) `.vcxproj` afetado(s) via `MSBuild.exe` com a plataforma correta (`x64` para módulos server, `Win32` para `IGC_DLL.vcxproj`) e `/p:OutDir="..."`, garantindo `0` erros.
+- **Alterações em C++ (`zSources/`):** compile o(s) `.vcxproj` afetado(s) via `MSBuild.exe` com a plataforma correta (`x64` para módulos server indo para `C:\MuServer\`, `Win32` para `IGC_DLL.vcxproj` com `/p:OutDir="..."`), garantindo `0` erros. Para módulos do servidor, finalize com `Tools\Sync-MuServer.ps1 -Build` (ou `Sync-MuServer.ps1` após o build) para confirmar a atualização dos `.exe` em todas as pastas de `C:\MuServer\`.
+- **Sincronização obrigatória de `MuServer/` → `C:\MuServer\`:** sempre que alterar qualquer arquivo dentro de `MuServer/` (configs, XML, INI, scripts Lua, dados) ou compilar projeto server, execute `powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1"` e garanta `0` ausentes/divergentes (SHA-256) e todos os 9 `.exe` válidos em `C:\MuServer\`.
 - **Alterações em XML/INI:** valide a integridade sintática do XML (sem comentários dentro de tags) e confira paridade de portas, `ServerCode` e `ClientVersion`/`ClientSerial`.
 - **Alterações em Lua:** confira compatibilidade com a versão alvo (**5.4.8** no servidor vs **LuaJIT/5.1** no cliente).
 - **Descobertas em `.exe` / `.dll`:** confirme que hooks/endereços da `IGC.dll` foram validados contra `MuClient/unpacked_main.exe` via REA quando aplicável, e que todos os novos endereços, offsets, structs, hooks e evidências REA foram salvos na página correspondente em `wiki/` (`wiki/IGC_DLL.md`, `wiki/Main_EXE.md`, etc.) e indexados em `wiki/INDEX.md`.
