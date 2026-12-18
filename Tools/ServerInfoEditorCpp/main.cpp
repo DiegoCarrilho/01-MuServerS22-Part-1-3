@@ -5,7 +5,6 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <shellapi.h>
-#include <uxtheme.h>
 
 #include "ServerInfoBmd.h"
 
@@ -17,7 +16,6 @@
 #pragma comment(lib, "comctl32.lib")
 #pragma comment(lib, "comdlg32.lib")
 #pragma comment(lib, "shell32.lib")
-#pragma comment(lib, "uxtheme.lib")
 
 #pragma comment(linker, "\"/manifestdependency:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
@@ -131,8 +129,11 @@ namespace
 		std::wstring currentPath;
 		std::string rawXml;
 		int currentTab = 0;
+		int scrollY = 0;
 		bool populating = false;
 	};
+
+	constexpr int kVisualContentHeight = 552;
 
 	AppState g_App;
 
@@ -167,7 +168,7 @@ namespace
 		std::wstring name = GetFieldTextW(IDC_FLD_GAME_WINDOW_NAME);
 		std::string utf8Name = WideToUtf8(name);
 
-		std::wstring preview = L"Previa: \"" + name + L" - Powered by IGCN\"";
+		std::wstring preview = L"Pr\u00e9via: \"" + name + L" - Powered by IGCN\"";
 		std::wstring lenText = std::to_wstring(utf8Name.size()) + L"/63 bytes";
 
 		SetWindowTextW(GetDlgItem(g_App.hVisualPanel, IDC_LBL_TITLE_PREVIEW), preview.c_str());
@@ -529,74 +530,106 @@ namespace
 	void BuildVisualFormControls(HWND panel)
 	{
 		const int left = 12;
-		const int grpW = 790;
+		const int grpW = 804;
 
 		// 1. Janela e Main
-		CreateCtrl(L"BUTTON", L"Janela e Main (<Main>)", BS_GROUPBOX, 0, left, 8, grpW, 134, panel, 0, g_App.hBoldFont);
-		CreateCtrl(L"STATIC", L"Titulo da Janela (GameWindowName):", SS_CENTERIMAGE, 0, left + 12, 30, 225, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 242, 30, grpW - 256, 23, panel, IDC_FLD_GAME_WINDOW_NAME);
+		CreateCtrl(L"BUTTON", L"Janela e Main (<Main>)", BS_GROUPBOX, 0, left, 8, grpW, 124, panel, 0, g_App.hBoldFont);
+		CreateCtrl(L"STATIC", L"T\u00edtulo da Janela (GameWindowName):", SS_CENTERIMAGE, 0, left + 12, 28, 225, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 242, 28, grpW - 256, 22, panel, IDC_FLD_GAME_WINDOW_NAME);
 
-		CreateCtrl(L"STATIC", L"Previa: \" - Powered by IGCN\"", SS_CENTERIMAGE, 0, left + 242, 56, 440, 18, panel, IDC_LBL_TITLE_PREVIEW);
-		CreateCtrl(L"STATIC", L"0/63 bytes", SS_RIGHT | SS_CENTERIMAGE, 0, left + grpW - 108, 56, 94, 18, panel, IDC_LBL_TITLE_LEN);
+		CreateCtrl(L"STATIC", L"Pr\u00e9via: \" - Powered by IGCN\"", SS_CENTERIMAGE, 0, left + 242, 53, 450, 18, panel, IDC_LBL_TITLE_PREVIEW);
+		CreateCtrl(L"STATIC", L"0/63 bytes", SS_RIGHT | SS_CENTERIMAGE, 0, left + grpW - 108, 53, 94, 18, panel, IDC_LBL_TITLE_LEN);
 
-		CreateCtrl(L"STATIC", L"LangMPRPassword:", SS_CENTERIMAGE, 0, left + 12, 79, 225, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | ES_PASSWORD | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 242, 79, grpW - 256, 23, panel, IDC_FLD_LANG_MPR_PASS);
+		CreateCtrl(L"STATIC", L"LangMPRPassword:", SS_CENTERIMAGE, 0, left + 12, 74, 225, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | ES_PASSWORD | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 242, 74, grpW - 256, 22, panel, IDC_FLD_LANG_MPR_PASS);
 
-		CreateCtrl(L"BUTTON", L"BlockVirtualMachine", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 110, 165, 22, panel, IDC_FLD_BLOCK_VM);
-		CreateCtrl(L"BUTTON", L"Confirmar ao sair (ExitWindowEnable)", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 195, 110, 250, 22, panel, IDC_FLD_EXIT_CONFIRM);
-		CreateCtrl(L"BUTTON", L"PerformanceMode", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 465, 110, 165, 22, panel, IDC_FLD_PERF_MODE);
+		CreateCtrl(L"BUTTON", L"BlockVirtualMachine", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 102, 165, 22, panel, IDC_FLD_BLOCK_VM);
+		CreateCtrl(L"BUTTON", L"Confirmar ao sair (ExitWindowEnable)", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 195, 102, 255, 22, panel, IDC_FLD_EXIT_CONFIRM);
+		CreateCtrl(L"BUTTON", L"PerformanceMode", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 470, 102, 165, 22, panel, IDC_FLD_PERF_MODE);
 
 		// 2. Conexao
-		CreateCtrl(L"BUTTON", L"Conexao (<Connection>)", BS_GROUPBOX, 0, left, 148, grpW, 88, panel, 0, g_App.hBoldFont);
-		CreateCtrl(L"STATIC", L"IP:", SS_CENTERIMAGE, 0, left + 12, 172, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 172, 260, 23, panel, IDC_FLD_CONN_IP);
-		CreateCtrl(L"STATIC", L"Porta:", SS_CENTERIMAGE, 0, left + 400, 172, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 172, 276, 23, panel, IDC_FLD_CONN_PORT);
+		CreateCtrl(L"BUTTON", L"Conex\u00e3o (<Connection>)", BS_GROUPBOX, 0, left, 138, grpW, 84, panel, 0, g_App.hBoldFont);
+		CreateCtrl(L"STATIC", L"IP:", SS_CENTERIMAGE, 0, left + 12, 160, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 160, 265, 22, panel, IDC_FLD_CONN_IP);
+		CreateCtrl(L"STATIC", L"Porta:", SS_CENTERIMAGE, 0, left + 405, 160, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 160, 285, 22, panel, IDC_FLD_CONN_PORT);
 
-		CreateCtrl(L"STATIC", L"Version:", SS_CENTERIMAGE, 0, left + 12, 202, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 202, 260, 23, panel, IDC_FLD_CONN_VERSION);
-		CreateCtrl(L"STATIC", L"Serial (16):", SS_CENTERIMAGE, 0, left + 400, 202, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 202, 276, 23, panel, IDC_FLD_CONN_SERIAL);
+		CreateCtrl(L"STATIC", L"Version:", SS_CENTERIMAGE, 0, left + 12, 190, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 190, 265, 22, panel, IDC_FLD_CONN_VERSION);
+		CreateCtrl(L"STATIC", L"Serial (16):", SS_CENTERIMAGE, 0, left + 405, 190, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 190, 285, 22, panel, IDC_FLD_CONN_SERIAL);
 
 		// 3. Geral
-		CreateCtrl(L"BUTTON", L"Geral (<ServerInfo>, <ScreenShot>, <BattleCore>, <Reconnect>)", BS_GROUPBOX, 0, left, 242, grpW, 88, panel, 0, g_App.hBoldFont);
-		CreateCtrl(L"STATIC", L"Password:", SS_CENTERIMAGE, 0, left + 12, 266, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | ES_PASSWORD | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 266, 260, 23, panel, IDC_FLD_SERVER_PASS);
-		CreateCtrl(L"STATIC", L"ScreenShot:", SS_CENTERIMAGE, 0, left + 400, 266, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 266, 276, 23, panel, IDC_FLD_SCREENSHOT_PATH);
+		CreateCtrl(L"BUTTON", L"Geral (<ServerInfo>, <ScreenShot>, <BattleCore>, <Reconnect>)", BS_GROUPBOX, 0, left, 228, grpW, 84, panel, 0, g_App.hBoldFont);
+		CreateCtrl(L"STATIC", L"Password:", SS_CENTERIMAGE, 0, left + 12, 250, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | ES_PASSWORD | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 250, 265, 22, panel, IDC_FLD_SERVER_PASS);
+		CreateCtrl(L"STATIC", L"ScreenShot:", SS_CENTERIMAGE, 0, left + 405, 250, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 250, 285, 22, panel, IDC_FLD_SCREENSHOT_PATH);
 
-		CreateCtrl(L"STATIC", L"BattleCore Exe:", SS_CENTERIMAGE, 0, left + 12, 296, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 296, 260, 23, panel, IDC_FLD_BATTLECORE_EXE);
-		CreateCtrl(L"STATIC", L"Reconnect (s):", SS_CENTERIMAGE, 0, left + 400, 296, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 296, 276, 23, panel, IDC_FLD_RECONNECT_TIME);
+		CreateCtrl(L"STATIC", L"BattleCore Exe:", SS_CENTERIMAGE, 0, left + 12, 280, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 280, 265, 22, panel, IDC_FLD_BATTLECORE_EXE);
+		CreateCtrl(L"STATIC", L"Reconnect (s):", SS_CENTERIMAGE, 0, left + 405, 280, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 280, 285, 22, panel, IDC_FLD_RECONNECT_TIME);
 
 		// 4. Launcher e Runner
-		CreateCtrl(L"BUTTON", L"Launcher e Runner (<Launcher>, <Runner>)", BS_GROUPBOX, 0, left, 336, grpW, 86, panel, 0, g_App.hBoldFont);
-		CreateCtrl(L"BUTTON", L"Launcher Enabled", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 359, 145, 22, panel, IDC_FLD_LAUNCHER_ENABLED);
-		CreateCtrl(L"STATIC", L"Launcher Exe:", SS_CENTERIMAGE, 0, left + 170, 359, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 359, 506, 23, panel, IDC_FLD_LAUNCHER_EXE);
+		CreateCtrl(L"BUTTON", L"Launcher e Runner (<Launcher>, <Runner>)", BS_GROUPBOX, 0, left, 318, grpW, 82, panel, 0, g_App.hBoldFont);
+		CreateCtrl(L"BUTTON", L"Launcher Enabled", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 340, 145, 22, panel, IDC_FLD_LAUNCHER_ENABLED);
+		CreateCtrl(L"STATIC", L"Launcher Exe:", SS_CENTERIMAGE, 0, left + 170, 340, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 340, 520, 22, panel, IDC_FLD_LAUNCHER_EXE);
 
-		CreateCtrl(L"BUTTON", L"Runner Enabled", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 389, 145, 22, panel, IDC_FLD_RUNNER_ENABLED);
-		CreateCtrl(L"STATIC", L"Runner Exe:", SS_CENTERIMAGE, 0, left + 170, 389, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 389, 506, 23, panel, IDC_FLD_RUNNER_EXE);
+		CreateCtrl(L"BUTTON", L"Runner Enabled", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 370, 145, 22, panel, IDC_FLD_RUNNER_ENABLED);
+		CreateCtrl(L"STATIC", L"Runner Exe:", SS_CENTERIMAGE, 0, left + 170, 370, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 370, 520, 22, panel, IDC_FLD_RUNNER_EXE);
 
 		// 5. Dashboard
-		CreateCtrl(L"BUTTON", L"Dashboard (<Dashboard>)", BS_GROUPBOX, 0, left, 428, grpW, 144, panel, 0, g_App.hBoldFont);
-		CreateCtrl(L"BUTTON", L"Dashboard Run", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 450, 140, 22, panel, IDC_FLD_DASH_RUN);
-		CreateCtrl(L"BUTTON", L"IsNative", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 170, 450, 120, 22, panel, IDC_FLD_DASH_IS_NATIVE);
+		CreateCtrl(L"BUTTON", L"Dashboard (<Dashboard>)", BS_GROUPBOX, 0, left, 406, grpW, 136, panel, 0, g_App.hBoldFont);
+		CreateCtrl(L"BUTTON", L"Dashboard Run", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 426, 140, 22, panel, IDC_FLD_DASH_RUN);
+		CreateCtrl(L"BUTTON", L"IsNative", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 170, 426, 120, 22, panel, IDC_FLD_DASH_IS_NATIVE);
 
-		CreateCtrl(L"STATIC", L"ExeName:", SS_CENTERIMAGE, 0, left + 12, 478, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 478, 260, 23, panel, IDC_FLD_DASH_EXE);
-		CreateCtrl(L"STATIC", L"Path:", SS_CENTERIMAGE, 0, left + 400, 478, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 478, 276, 23, panel, IDC_FLD_DASH_PATH);
+		CreateCtrl(L"STATIC", L"ExeName:", SS_CENTERIMAGE, 0, left + 12, 452, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 452, 265, 22, panel, IDC_FLD_DASH_EXE);
+		CreateCtrl(L"STATIC", L"Path:", SS_CENTERIMAGE, 0, left + 405, 452, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 452, 285, 22, panel, IDC_FLD_DASH_PATH);
 
-		CreateCtrl(L"STATIC", L"MainProcess:", SS_CENTERIMAGE, 0, left + 12, 508, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 508, 260, 23, panel, IDC_FLD_DASH_MAIN_PROC);
-		CreateCtrl(L"STATIC", L"MemoryShare:", SS_CENTERIMAGE, 0, left + 400, 508, 95, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 500, 508, 276, 23, panel, IDC_FLD_DASH_MEM_SHARE);
+		CreateCtrl(L"STATIC", L"MainProcess:", SS_CENTERIMAGE, 0, left + 12, 482, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 482, 265, 22, panel, IDC_FLD_DASH_MAIN_PROC);
+		CreateCtrl(L"STATIC", L"MemoryShare:", SS_CENTERIMAGE, 0, left + 405, 482, 95, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 482, 285, 22, panel, IDC_FLD_DASH_MEM_SHARE);
 
-		CreateCtrl(L"STATIC", L"ProxyServerID:", SS_CENTERIMAGE, 0, left + 12, 538, 100, 22, panel, 0);
-		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 538, 260, 23, panel, IDC_FLD_DASH_PROXY_ID);
+		CreateCtrl(L"STATIC", L"ProxyServerID:", SS_CENTERIMAGE, 0, left + 12, 512, 100, 22, panel, 0);
+		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 512, 265, 22, panel, IDC_FLD_DASH_PROXY_ID);
+	}
+
+	void ScrollVisualPanelTo(HWND hPanel, int newY)
+	{
+		RECT rc{};
+		GetClientRect(hPanel, &rc);
+		int pageH = rc.bottom - rc.top;
+		int maxScroll = (kVisualContentHeight > pageH) ? (kVisualContentHeight - pageH) : 0;
+
+		if (newY < 0)
+		{
+			newY = 0;
+		}
+		if (newY > maxScroll)
+		{
+			newY = maxScroll;
+		}
+
+		int delta = g_App.scrollY - newY;
+		if (delta != 0)
+		{
+			g_App.scrollY = newY;
+			ScrollWindowEx(hPanel, 0, delta, nullptr, nullptr, nullptr, nullptr, SW_SCROLLCHILDREN | SW_INVALIDATE | SW_ERASE);
+		}
+
+		SCROLLINFO si{ sizeof(si) };
+		si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
+		si.nMin = 0;
+		si.nMax = kVisualContentHeight - 1;
+		si.nPage = static_cast<UINT>(pageH > 0 ? pageH : 1);
+		si.nPos = g_App.scrollY;
+		SetScrollInfo(hPanel, SB_VERT, &si, TRUE);
 	}
 
 	void LayoutChildren(int clientW, int clientH)
@@ -627,6 +660,7 @@ namespace
 		int ph = pageRc.bottom - pageRc.top;
 
 		MoveWindow(g_App.hVisualPanel, px, py, pw, ph, TRUE);
+		ScrollVisualPanelTo(g_App.hVisualPanel, g_App.scrollY);
 		MoveWindow(g_App.hXmlEdit, px + 6, py + 6, (pw > 12) ? (pw - 12) : 100, (ph > 12) ? (ph - 12) : 100, TRUE);
 	}
 
@@ -642,12 +676,48 @@ namespace
 			{
 				SetTextColor(hdc, RGB(31, 78, 121));
 			}
-			SetBkMode(hdc, TRANSPARENT);
+			SetBkMode(hdc, OPAQUE);
+			SetBkColor(hdc, GetSysColor(COLOR_WINDOW));
 			return reinterpret_cast<LRESULT>(g_App.hPanelBg);
 		}
 		case WM_CTLCOLORBTN:
-			SetBkMode(reinterpret_cast<HDC>(wParam), TRANSPARENT);
+		{
+			HDC hdc = reinterpret_cast<HDC>(wParam);
+			SetBkMode(hdc, OPAQUE);
+			SetBkColor(hdc, GetSysColor(COLOR_WINDOW));
 			return reinterpret_cast<LRESULT>(g_App.hPanelBg);
+		}
+
+		case WM_SIZE:
+			ScrollVisualPanelTo(hWnd, g_App.scrollY);
+			return 0;
+
+		case WM_VSCROLL:
+		{
+			SCROLLINFO si{ sizeof(si) };
+			si.fMask = SIF_ALL;
+			GetScrollInfo(hWnd, SB_VERT, &si);
+			int y = g_App.scrollY;
+			switch (LOWORD(wParam))
+			{
+			case SB_LINEUP: y -= 24; break;
+			case SB_LINEDOWN: y += 24; break;
+			case SB_PAGEUP: y -= static_cast<int>(si.nPage); break;
+			case SB_PAGEDOWN: y += static_cast<int>(si.nPage); break;
+			case SB_THUMBTRACK: y = si.nTrackPos; break;
+			case SB_TOP: y = 0; break;
+			case SB_BOTTOM: y = kVisualContentHeight; break;
+			}
+			ScrollVisualPanelTo(hWnd, y);
+			return 0;
+		}
+
+		case WM_MOUSEWHEEL:
+		{
+			int delta = GET_WHEEL_DELTA_WPARAM(wParam);
+			ScrollVisualPanelTo(hWnd, g_App.scrollY - (delta / WHEEL_DELTA) * 36);
+			return 0;
+		}
 
 		case WM_COMMAND:
 			return SendMessageW(g_App.hMain, msg, wParam, lParam);
@@ -710,13 +780,12 @@ namespace
 				WS_EX_CONTROLPARENT,
 				L"ServerInfoVisualPanelClass",
 				L"",
-				WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN,
-				0, 0, 800, 560,
+				WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_VSCROLL,
+				0, 0, 820, 560,
 				hWnd,
 				nullptr,
 				g_App.hInst,
 				nullptr);
-			EnableThemeDialogTexture(g_App.hVisualPanel, ETDT_ENABLETAB);
 			BuildVisualFormControls(g_App.hVisualPanel);
 
 			g_App.hXmlEdit = CreateCtrl(
@@ -755,9 +824,16 @@ namespace
 		{
 			auto* mmi = reinterpret_cast<MINMAXINFO*>(lParam);
 			mmi->ptMinTrackSize.x = 860;
-			mmi->ptMinTrackSize.y = 700;
+			mmi->ptMinTrackSize.y = 560;
 			return 0;
 		}
+
+		case WM_MOUSEWHEEL:
+			if (g_App.currentTab == 0 && g_App.hVisualPanel)
+			{
+				return SendMessageW(g_App.hVisualPanel, WM_MOUSEWHEEL, wParam, lParam);
+			}
+			break;
 
 		case WM_DROPFILES:
 		{
@@ -1007,7 +1083,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int nCmdShow)
 		L"ServerInfoEditorMainClass",
 		L"ServerInfo.bmd Editor (C++ Win32) - MU Online S22",
 		WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
-		CW_USEDEFAULT, CW_USEDEFAULT, 876, 720,
+		CW_USEDEFAULT, CW_USEDEFAULT, 890, 760,
 		nullptr, nullptr, hInstance, nullptr);
 
 	if (!hWnd)
