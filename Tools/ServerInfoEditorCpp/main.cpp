@@ -290,8 +290,12 @@ namespace
 	void SwitchTab(int tabIdx)
 	{
 		g_App.currentTab = tabIdx;
+		HWND active = (tabIdx == 0) ? g_App.hVisualPanel : g_App.hXmlEdit;
 		ShowWindow(g_App.hVisualPanel, (tabIdx == 0) ? SW_SHOW : SW_HIDE);
 		ShowWindow(g_App.hXmlEdit, (tabIdx == 1) ? SW_SHOW : SW_HIDE);
+		SetWindowPos(g_App.hTab, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+		SetWindowPos(active, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+		RedrawWindow(active, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_UPDATENOW);
 	}
 
 	std::wstring FileNameOnly(const std::wstring& path)
@@ -514,7 +518,7 @@ namespace
 			exStyle,
 			cls,
 			text,
-			WS_CHILD | WS_VISIBLE | style,
+			WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | style,
 			x, y, w, h,
 			parent,
 			reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)),
@@ -531,9 +535,10 @@ namespace
 	{
 		const int left = 12;
 		const int grpW = 804;
+		HWND groups[5]{};
 
 		// 1. Janela e Main
-		CreateCtrl(L"BUTTON", L"Janela e Main (<Main>)", BS_GROUPBOX, 0, left, 8, grpW, 124, panel, 0, g_App.hBoldFont);
+		groups[0] = CreateCtrl(L"BUTTON", L"Janela e Main (<Main>)", BS_GROUPBOX, 0, left, 8, grpW, 124, panel, 0, g_App.hBoldFont);
 		CreateCtrl(L"STATIC", L"T\u00edtulo da Janela (GameWindowName):", SS_CENTERIMAGE, 0, left + 12, 28, 225, 22, panel, 0);
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 242, 28, grpW - 256, 22, panel, IDC_FLD_GAME_WINDOW_NAME);
 
@@ -548,7 +553,7 @@ namespace
 		CreateCtrl(L"BUTTON", L"PerformanceMode", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 470, 102, 165, 22, panel, IDC_FLD_PERF_MODE);
 
 		// 2. Conexao
-		CreateCtrl(L"BUTTON", L"Conex\u00e3o (<Connection>)", BS_GROUPBOX, 0, left, 138, grpW, 84, panel, 0, g_App.hBoldFont);
+		groups[1] = CreateCtrl(L"BUTTON", L"Conex\u00e3o (<Connection>)", BS_GROUPBOX, 0, left, 138, grpW, 84, panel, 0, g_App.hBoldFont);
 		CreateCtrl(L"STATIC", L"IP:", SS_CENTERIMAGE, 0, left + 12, 160, 100, 22, panel, 0);
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 160, 265, 22, panel, IDC_FLD_CONN_IP);
 		CreateCtrl(L"STATIC", L"Porta:", SS_CENTERIMAGE, 0, left + 405, 160, 95, 22, panel, 0);
@@ -560,7 +565,7 @@ namespace
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 190, 285, 22, panel, IDC_FLD_CONN_SERIAL);
 
 		// 3. Geral
-		CreateCtrl(L"BUTTON", L"Geral (<ServerInfo>, <ScreenShot>, <BattleCore>, <Reconnect>)", BS_GROUPBOX, 0, left, 228, grpW, 84, panel, 0, g_App.hBoldFont);
+		groups[2] = CreateCtrl(L"BUTTON", L"Geral (<ServerInfo>, <ScreenShot>, <BattleCore>, <Reconnect>)", BS_GROUPBOX, 0, left, 228, grpW, 84, panel, 0, g_App.hBoldFont);
 		CreateCtrl(L"STATIC", L"Password:", SS_CENTERIMAGE, 0, left + 12, 250, 100, 22, panel, 0);
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | ES_PASSWORD | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 250, 265, 22, panel, IDC_FLD_SERVER_PASS);
 		CreateCtrl(L"STATIC", L"ScreenShot:", SS_CENTERIMAGE, 0, left + 405, 250, 95, 22, panel, 0);
@@ -572,7 +577,7 @@ namespace
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 505, 280, 285, 22, panel, IDC_FLD_RECONNECT_TIME);
 
 		// 4. Launcher e Runner
-		CreateCtrl(L"BUTTON", L"Launcher e Runner (<Launcher>, <Runner>)", BS_GROUPBOX, 0, left, 318, grpW, 82, panel, 0, g_App.hBoldFont);
+		groups[3] = CreateCtrl(L"BUTTON", L"Launcher e Runner (<Launcher>, <Runner>)", BS_GROUPBOX, 0, left, 318, grpW, 82, panel, 0, g_App.hBoldFont);
 		CreateCtrl(L"BUTTON", L"Launcher Enabled", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 340, 145, 22, panel, IDC_FLD_LAUNCHER_ENABLED);
 		CreateCtrl(L"STATIC", L"Launcher Exe:", SS_CENTERIMAGE, 0, left + 170, 340, 95, 22, panel, 0);
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 340, 520, 22, panel, IDC_FLD_LAUNCHER_EXE);
@@ -582,7 +587,7 @@ namespace
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 270, 370, 520, 22, panel, IDC_FLD_RUNNER_EXE);
 
 		// 5. Dashboard
-		CreateCtrl(L"BUTTON", L"Dashboard (<Dashboard>)", BS_GROUPBOX, 0, left, 406, grpW, 136, panel, 0, g_App.hBoldFont);
+		groups[4] = CreateCtrl(L"BUTTON", L"Dashboard (<Dashboard>)", BS_GROUPBOX, 0, left, 406, grpW, 136, panel, 0, g_App.hBoldFont);
 		CreateCtrl(L"BUTTON", L"Dashboard Run", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 12, 426, 140, 22, panel, IDC_FLD_DASH_RUN);
 		CreateCtrl(L"BUTTON", L"IsNative", BS_AUTOCHECKBOX | WS_TABSTOP, 0, left + 170, 426, 120, 22, panel, IDC_FLD_DASH_IS_NATIVE);
 
@@ -598,6 +603,14 @@ namespace
 
 		CreateCtrl(L"STATIC", L"ProxyServerID:", SS_CENTERIMAGE, 0, left + 12, 512, 100, 22, panel, 0);
 		CreateCtrl(L"EDIT", L"", ES_AUTOHSCROLL | WS_TABSTOP, WS_EX_CLIENTEDGE, left + 115, 512, 265, 22, panel, IDC_FLD_DASH_PROXY_ID);
+
+		for (HWND hGrp : groups)
+		{
+			if (hGrp)
+			{
+				SetWindowPos(hGrp, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+			}
+		}
 	}
 
 	void ScrollVisualPanelTo(HWND hPanel, int newY)
@@ -650,7 +663,7 @@ namespace
 		int tabY = 76;
 		int tabW = (clientW > 20) ? (clientW - 20) : 200;
 		int tabH = (clientH > tabY + statusH + 8) ? (clientH - tabY - statusH - 8) : 200;
-		MoveWindow(g_App.hTab, tabX, tabY, tabW, tabH, TRUE);
+		SetWindowPos(g_App.hTab, HWND_BOTTOM, tabX, tabY, tabW, tabH, SWP_NOACTIVATE);
 
 		RECT pageRc{ 0, 0, tabW, tabH };
 		TabCtrl_AdjustRect(g_App.hTab, FALSE, &pageRc);
@@ -659,15 +672,22 @@ namespace
 		int pw = pageRc.right - pageRc.left;
 		int ph = pageRc.bottom - pageRc.top;
 
-		MoveWindow(g_App.hVisualPanel, px, py, pw, ph, TRUE);
+		SetWindowPos(g_App.hVisualPanel, HWND_TOP, px, py, pw, ph, SWP_NOACTIVATE);
 		ScrollVisualPanelTo(g_App.hVisualPanel, g_App.scrollY);
-		MoveWindow(g_App.hXmlEdit, px + 6, py + 6, (pw > 12) ? (pw - 12) : 100, (ph > 12) ? (ph - 12) : 100, TRUE);
+		SetWindowPos(g_App.hXmlEdit, HWND_TOP, px + 6, py + 6, (pw > 12) ? (pw - 12) : 100, (ph > 12) ? (ph - 12) : 100, SWP_NOACTIVATE);
 	}
 
 	LRESULT CALLBACK VisualPanelProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 	{
 		switch (msg)
 		{
+		case WM_ERASEBKGND:
+		{
+			RECT rc{};
+			GetClientRect(hWnd, &rc);
+			FillRect(reinterpret_cast<HDC>(wParam), &rc, g_App.hPanelBg);
+			return 1;
+		}
 		case WM_CTLCOLORSTATIC:
 		{
 			HDC hdc = reinterpret_cast<HDC>(wParam);
@@ -780,7 +800,7 @@ namespace
 				WS_EX_CONTROLPARENT,
 				L"ServerInfoVisualPanelClass",
 				L"",
-				WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_VSCROLL,
+				WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS | WS_VSCROLL,
 				0, 0, 820, 560,
 				hWnd,
 				nullptr,
@@ -799,6 +819,9 @@ namespace
 				g_App.hMonoFont);
 			SendMessageW(g_App.hXmlEdit, EM_SETLIMITTEXT, 1024 * 1024, 0);
 			ShowWindow(g_App.hXmlEdit, SW_HIDE);
+
+			SetWindowPos(g_App.hTab, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+			SetWindowPos(g_App.hVisualPanel, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 
 			g_App.hStatus = CreateWindowExW(
 				0,
