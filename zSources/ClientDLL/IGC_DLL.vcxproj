@@ -201,6 +201,9 @@
     <ClInclude Include="EncDec.h" />
     <ClInclude Include="GensExt.h" />
     <ClInclude Include="HookManager.h" />
+    <ClInclude Include="ChatExt.h" />
+    <ClInclude Include="PlayerSkin.h" />
+    <ClInclude Include="LuaDataBindings.h" />
     <ClInclude Include="protocol.h" />
     <ClInclude Include="ReconnectSystem.h" />
     <ClInclude Include="resource.h" />
@@ -209,6 +212,9 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ChatExt.cpp" />
+    <ClCompile Include="PlayerSkin.cpp" />
+    <ClCompile Include="LuaDataBindings.cpp" />
     <ClCompile Include="CameraNew.cpp" />
     <ClCompile Include="MuCrypto.cpp" />
     <ClCompile Include="DllConsole.cpp" />

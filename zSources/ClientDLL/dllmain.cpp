@@ -35,6 +35,8 @@
 #include "LangExtension.h"
 #include "DllConsole.h"
 #include "CameraNew.h"
+#include "ChatExt.h"
+#include "PlayerSkin.h"
 #include "IGCDashboard.h"
 
 #define MAIN_INIT_CHECK		0x0205DFEC	// first version byte of the main: '1' + 1 once the protector unpacked the main data
@@ -62,6 +64,7 @@ static void Setup()
 	gAntiHack.Init();					// dump 10D165E0 (10EEB3F0)
 	gFontWatch.Init();					// dump 10D8A570 (10FE1BE0)
 	gCameraNew.Init();					// dump 10D185D0 (10EEB438, virtualized: by emulation)
+	gChatExt.Init();					// dump 10D4EDC0 (10F92095, S22 Setup #11)
 	gCustomRank.Init();					// dump 10D2E3B0 (10F93B08)
 	gRankBar.Clear();					// dump 10D71880 (10FB1050)
 	gCharacterInfo.Init();				// dump 10D1B090 (10EEB5D0)
@@ -84,6 +87,7 @@ static void Setup()
 	gCustomMap.Init();	// S22 IGC_dump.dll sub_10D28340; resources keep main owners.
 	gCustomMonster.Init();				// dump 10D2B430 (10EC6068): level hook, CustomMonster.xdc and the custom-monster/Game hooks
 	gModelView.Init();					// dump 10D68A40 (10FA34C0)
+	gPlayerSkin.Init();					// dump 10D49970 (10F91FA8, S22 Setup #34)
 }
 
 // dump 10D71D20

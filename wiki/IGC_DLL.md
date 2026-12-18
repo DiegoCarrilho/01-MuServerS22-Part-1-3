@@ -10,7 +10,11 @@ Catálogo de endereços, objetos globais e inicialização da DLL do cliente **S
 - **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (~96,22 MB) — todos os hooks, patches e endereços do cliente referenciados pela `IGC.dll` devem ser confirmados via REA neste executável e registrados de forma cruzada em [Main_EXE.md](Main_EXE.md)
 - **Versão / Build:** `22.1.1.0 T4`
 - **Arquitetura / ABI:** `Win32` (x86), `/MD` (`MultiThreadedDLL`), `NDEBUG` (obrigatório para compatibilidade de `std::string` com `main.exe`)
-- **Image Base (dump):** `0x10D10000`
+- **Image Base (atual `zSources/dump/IGC_dump.dll`):** `0x10CF0000` (SHA-256 `66cd5bb4253e0194d174679cc53c71f2640878fdfaf23c61ca37a7cbf46dc155`, 30.047.744 bytes)
+  - *Nota sobre bases:* o código-fonte anterior citava um dump com base `0x10D10000` (`+0x20000` / ~`-0x1E000` conforme build). O `IGC_dump.dll` atual no repositório tem base `0x10CF0000` (`?Init@@YAHXZ` em `0x10D53560`, RVA `0x63560`), e no `MuClient/unpacked_main.exe` a `IGC.dll` live estava carregada em `0x10F10000` (`+0x220000` sobre `0x10CF0000`).
+- **Evidências REA registradas:**
+  - Exports (`inspect_native_exports`): `ev_e2849399ac36ed289704cfe12bcb6e790d14d58e4aa34b40a9d252b5219f582a` (`?Init@@YAHXZ` ordinal 1, RVA `0x63560`, `0x10D53560`)
+  - Imports (`inspect_pe_imports`): `ev_6298430c39953810148b145b6373728d0fae04bdb648a7d9c6a15d862c01e0c5` (`kernel32.dll`, `USER32.dll`, `GDI32.dll`, `ADVAPI32.dll`, `SHELL32.dll`, `ole32.dll`, `OLEAUT32.dll`, `IMM32.dll`, `CRYPT32.dll`, `OPENGL32.dll`, `WS2_32.dll`, `freetype.dll`, `DWrite.dll`)
 - **Projeto C++ correspondente:** `zSources/IGC_DLL.sln` (`zSources/ClientDLL/IGC_DLL.vcxproj`)
 
 ---
@@ -23,9 +27,9 @@ Fonte confirmada em `zSources/ClientDLL/dllmain.cpp`:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `0x10D71D80` | `0x61D80` | `DllMain` | `dllmain.cpp` | `Confirmado (Código C++)` | Chamada por `dllmain_dispatch` (`0x10E4294B`) após init da CRT; chama `Init()` no `DLL_PROCESS_ATTACH` |
 | `0x10E4294B` | `0x13294B` | `dllmain_dispatch` | CRT / dump | `Confirmado (Código C++)` | Dispatcher CRT que invoca `DllMain` |
-| `0x10D71B70` | `0x61B70` | `Init()` (export `?Init@@YAHXZ`) | `dllmain.cpp` | `Confirmado (Código C++)` | Carrega `g_Config`, `gLanguage`, checa fonte e cria `InitThread` se `MAIN_INIT_CHECK != 0x32` |
+| `0x10D71B70` *(atual `0x10D53560`)* | `0x63560` | `Init()` (export `?Init@@YAHXZ`) | `dllmain.cpp` | `Observado (REA/Dump)` | `ev_e2849399...`: `g_Config.Load` (`0x10CFC5D0` / `0x10EDC710`), `gLanguage.Init` (`0x10D257B0` / `0x10F7C310`), `gFontLoader.CheckFont` (`0x10D955A0` / `0x10FC4A98`) |
 | `0x10D71D20` | `0x61D20` | `InitThread` | `dllmain.cpp` | `Confirmado (Código C++)` | Aguarda `0x0205DFEC == 0x32` (`MAIN_INIT_CHECK` no `main.exe` após unpack) e chama `Setup()` |
-| `0x10D71BD0` | `0x61BD0` | `Setup()` | `dllmain.cpp` | `Confirmado (Código C++)` | Inicializa os 32 subsistemas da `IGC.dll` em ordem fixa |
+| `0x10D71BD0` *(atual `0x10D535C0`)* | `0x635C0` | `Setup()` | `dllmain.cpp` | `Observado (REA/Dump)` | No `IGC_dump.dll` atual inicializa **34** subsistemas (inclui `ChatExt` em #11 `0x10D4EDC0` e `PlayerSkin` em #34 `0x10D49970`) |
 
 ### Chamadas de `Init()` (`0x10D71B70`)
 
@@ -52,32 +56,100 @@ Ordem exata de chamada em `zSources/ClientDLL/dllmain.cpp`:
 | 7 | `gProtocolParse.Init()` | `0x10D7D720` | `0x10FDAE98` | `Confirmado (Código C++)` | Hooks de parsing de pacotes S22 |
 | 8 | `gAntiHack.Init()` | `0x10D165E0` | `0x10EEB3F0` | `Confirmado (Código C++)` | Proteções client-side |
 | 9 | `gFontWatch.Init()` | `0x10D8A570` | `0x10FE1BE0` | `Confirmado (Código C++)` | Monitoramento de fonte |
-| 10 | `gCameraNew.Init()` | `0x10D185D0` | `0x10EEB438` | `Virtualizado/Emulado` | Câmera 3D recuperada por emulação |
-| 11 | `gCustomRank.Init()` | `0x10D2E3B0` | `0x10F93B08` | `Confirmado (Código C++)` | Custom Rank |
-| 12 | `gRankBar.Clear()` | `0x10D71880` | `0x10FB1050` | `Confirmado (Código C++)` | Limpeza da barra de rank |
-| 13 | `gCharacterInfo.Init()` | `0x10D1B090` | `0x10EEB5D0` | `Confirmado (Código C++)` | Informações estendidas de personagem |
-| 14 | `gCharacterSelect.Init()` | `0x10D1BC30` | `0x10EFB658` | `Confirmado (Código C++)` | Tela de seleção de personagem |
-| 15 | `gItemExt.Init()` | `0x10D74020` | `0x10FD9F88` | `Confirmado (Código C++)` | Extensões de itens |
-| 16 | `gCustomJewels.Init()` | `0x10D258C0` | `0x10EFDED4` | `Confirmado (Código C++)` | Joias customizadas |
-| 17 | `gItemStaticOption.Init()` | `0x10D3DDD0` | `0x10F9A720` | `Confirmado (Código C++)` | Opções estáticas de item |
-| 18 | `gExtendedOption.Init()` | `0x10D31A90` | `0x10F98B70` | `Confirmado (Código C++)` | Opções estendidas |
-| 19 | `gItemSellSystem.Init()` | `0x10D3A1F0` | `0x10F9A618` | `Confirmado (Código C++)` | Sistema de venda de itens |
-| 20 | `gFlagSystem.Init()` | `0x10D345B0` | `0x10F98C08` | `Confirmado (Código C++)` | Sistema de bandeiras |
-| 21 | `gMapAttrExt.Init()` | `0x10D6D690` | `0x10FB0F78` | `Confirmado (Código C++)` | Atributos estendidos de mapa |
-| 22 | `gEventManagerEx.Init()` | `0x10D721F0` | `0x10FB16CC` | `Confirmado (Código C++)` | Event Manager estendido |
-| 23 | `gServerListDisplay.Init()` | `0x10D80990` | `0x10FDB46C` | `Confirmado (Código C++)` | Exibição da lista de servidores |
-| 24 | `gGensExt.Init()` | `0x10D72380` | `0x10FB16F0` | `Confirmado (Código C++)` | Extensões de Gens |
-| 25 | `gReconnectSystem.Init()` | `0x10D7E260` | `0x10FDAEDC` | `Confirmado (Código C++)` | Sistema de reconexão |
-| 26 | `gIGCDashboard.Init()` | `0x10D366D0` | `0x10F98E74` | `Confirmado (Código C++)` | Integração Dashboard / Discord |
-| 27 | `gItemBankMng.Init()` | `0x10D37770` | `0x10F9A608` | `Virtualizado/Emulado` | Loader reconstruído |
-| 28 | `gDailyReward.Init()` | `0x10D2E9D0` | `0x10F95DD8` | `Virtualizado/Emulado` | Loader reconstruído |
-| 29 | `gSpecialShop.Init()` | `0x10D34AC0` | `0x10F98C38` | `Confirmado (Código C++)` | Special Shop |
-| 30 | `gCustomMap.Init()` | `0x10D28340` | — | `Confirmado (Código C++)` | Mapas customizados (recursos mantêm owners do `main`) |
-| 31 | `gCustomMonster.Init()` | `0x10D2B430` | `0x10EC6068` | `Confirmado (Código C++)` | Level hook, `CustomMonster.xdc` e hooks custom-monster/Game |
-| 32 | `gModelView.Init()` | `0x10D68A40` | `0x10FA34C0` | `Confirmado (Código C++)` | Visualização de modelos 3D |
+| 10 | `gCameraNew.Init()` | `0x10D185D0` | `0x10EEB438` | `Virtualizado/Emulado` | Câmera 3D recuperada por emulação (`0x10D5F120` no atual) |
+| 11 | `gChatExt.Init()` | `0x10D4EDC0` *(base `0x10CF0000`)* | `0x10F92095` | `Observado (REA/Dump)` | **Lote 1:** Extended Chat/Whisper 120 chars (`ChatExt.cpp/.h`), confirmado em `unpacked_main.exe` |
+| 12 | `gCustomRank.Init()` | `0x10D2E3B0` | `0x10F93B08` | `Confirmado (Código C++)` | Custom Rank |
+| 13 | `gRankBar.Clear()` | `0x10D71880` | `0x10FB1050` | `Confirmado (Código C++)` | Limpeza da barra de rank |
+| 14 | `gCharacterInfo.Init()` | `0x10D1B090` | `0x10EEB5D0` | `Confirmado (Código C++)` | Informações estendidas de personagem |
+| 15 | `gCharacterSelect.Init()` | `0x10D1BC30` | `0x10EFB658` | `Confirmado (Código C++)` | Tela de seleção de personagem |
+| 16 | `gItemExt.Init()` | `0x10D74020` | `0x10FD9F88` | `Confirmado (Código C++)` | Extensões de itens |
+| 17 | `gCustomJewels.Init()` | `0x10D258C0` | `0x10EFDED4` | `Confirmado (Código C++)` | Joias customizadas |
+| 18 | `gItemStaticOption.Init()` | `0x10D3DDD0` | `0x10F9A720` | `Confirmado (Código C++)` | Opções estáticas de item |
+| 19 | `gExtendedOption.Init()` | `0x10D31A90` | `0x10F98B70` | `Confirmado (Código C++)` | Opções estendidas |
+| 20 | `gItemSellSystem.Init()` | `0x10D3A1F0` | `0x10F9A618` | `Confirmado (Código C++)` | Sistema de venda de itens |
+| 21 | `gFlagSystem.Init()` | `0x10D345B0` | `0x10F98C08` | `Confirmado (Código C++)` | Sistema de bandeiras |
+| 22 | `gMapAttrExt.Init()` | `0x10D6D690` | `0x10FB0F78` | `Confirmado (Código C++)` | Atributos estendidos de mapa |
+| 23 | `gEventManagerEx.Init()` | `0x10D721F0` | `0x10FB16CC` | `Confirmado (Código C++)` | Event Manager estendido |
+| 24 | `gServerListDisplay.Init()` | `0x10D80990` | `0x10FDB46C` | `Confirmado (Código C++)` | Exibição da lista de servidores |
+| 25 | `gGensExt.Init()` | `0x10D72380` | `0x10FB16F0` | `Confirmado (Código C++)` | Extensões de Gens |
+| 26 | `gReconnectSystem.Init()` | `0x10D7E260` | `0x10FDAEDC` | `Confirmado (Código C++)` | Sistema de reconexão |
+| 27 | `gIGCDashboard.Init()` | `0x10D366D0` | `0x10F98E74` | `Confirmado (Código C++)` | Integração Dashboard / Discord |
+| 28 | `gItemBankMng.Init()` | `0x10D37770` | `0x10F9A608` | `Virtualizado/Emulado` | Loader reconstruído |
+| 29 | `gDailyReward.Init()` | `0x10D2E9D0` | `0x10F95DD8` | `Virtualizado/Emulado` | Loader reconstruído |
+| 30 | `gSpecialShop.Init()` | `0x10D34AC0` | `0x10F98C38` | `Confirmado (Código C++)` | Special Shop |
+| 31 | `gCustomMap.Init()` | `0x10D28340` | — | `Confirmado (Código C++)` | Mapas customizados (recursos mantêm owners do `main`) |
+| 32 | `gCustomMonster.Init()` | `0x10D2B430` | `0x10EC6068` | `Confirmado (Código C++)` | Level hook, `CustomMonster.xdc` e hooks custom-monster/Game |
+| 33 | `gModelView.Init()` | `0x10D68A40` | `0x10FA34C0` | `Confirmado (Código C++)` | Visualização de modelos 3D |
+| 34 | `gPlayerSkin.Init()` | `0x10D49970` *(base `0x10CF0000`)* | `0x10F91FA8` | `Observado (REA/Dump)` | **Lote 2:** Player skins em monstros (`PlayerSkin.cpp/.h`), chamado em `0x10D5371A` logo após `gModelView.Init()` (`0x10D53710`) |
 
 ---
 
-## Subpáginas e Próximos Módulos a Catalogar via REA
+## Lote 1 — `ChatExt` e Bindings Lua `Data` / `Lang` (Base `0x10CF0000`)
 
-À medida que novas investigações em `IGC_dump.dll` forem realizadas com o REA, registre aqui os links e tabelas detalhadas por subsistema (ex.: `MainPatch`, `ProtocolParse`, `GameProtocol`, `Engine`, `LuaManager`, `LuaUIManager`, `CustomMap`, `CustomMonster`).
+### `ChatExt` (`zSources/ClientDLL/ChatExt.cpp` / `ChatExt.h`)
+
+| Endereço (VA) | RVA | Símbolo / Função | Arquivo C++ | Origem / Status | Observações |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `0x10D4ECC0` | `0x5ECC0` | `GetChatTextLength(lpPacket)` | `ChatExt.cpp` | `Observado (REA/Dump)` | `strnlen(lpPacket + 0x0D, min(lpPacket[1] - 0x0D, 0x79))` |
+| `0x10D4ECF0` | `0x5ECF0` | `CopyChatText(lpPacket)` | `ChatExt.cpp` | `Observado (REA/Dump)` | Copia até `0x79` bytes para `g_szChatCopyBuffer` (`0x10F92098`) |
+| `0x10D4ED30` | `0x5ED30` | `ChatRecvLenHook` | `ChatExt.cpp` | `Observado (REA/Dump)` | Hook em `0x009C5C71`, retorna para `[0x10EC0B2C]` (`0x009C5C7F`) |
+| `0x10D4ED60` | `0x5ED60` | `ChatSendHook1` | `ChatExt.cpp` | `Observado (REA/Dump)` | Hook em `0x00835021`, retorna para `[0x10EC0B28]` (`0x00835073`) |
+| `0x10D4ED80` | `0x5ED80` | `ChatRecvCopyHook` | `ChatExt.cpp` | `Observado (REA/Dump)` | Hook em `0x009C6046`, retorna para `[0x10EC0B34]` (`0x009C6050`) |
+| `0x10D4EDA0` | `0x5EDA0` | `ChatSendHook2` | `ChatExt.cpp` | `Observado (REA/Dump)` | Hook em `0x009C7BE3`, retorna para `[0x10EC0B30]` (`0x009C7C26`) |
+| `0x10D4EDC0` | `0x5EDC0` | `CChatExt::Init()` | `ChatExt.cpp` | `Observado (REA/Dump)` | 5 patches de byte (`0x78`/`0x79`) + 4 hooks `JMP` em `main.exe` |
+| `0x10D4EE60` | `0x5EE60` | `SendExtendedChat` | `ChatExt.cpp` | `Observado (REA/Dump)` | Monta pacote `0xC1` de até `0x79 + 0x0E` bytes via `gProtocolParse.DataSend` (`0x10D5EE80`) |
+
+### Bindings Lua `Data` e `Lang` (`zSources/ClientDLL/LuaDataBindings.cpp` / `.h`)
+
+| Endereço (VA) | RVA | Símbolo / Função | Arquivo C++ | Origem / Status | Observações |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `0x10D4A8C0` | `0x5A8C0` | `PushXmlNode(L, node, depth)` | `LuaDataBindings.cpp` | `Observado (REA/Dump)` | Constrói `{ name, attr, kids }` recursivamente até profundidade `32` |
+| `0x10D4AA30` | `0x5AA30` | `RegisterLuaDataBindings(L)` | `LuaDataBindings.cpp` | `Observado (REA/Dump)` | Registra globais `Data.LoadBmd`, `Lang.GetText` e `Lang.TYPE` |
+| `0x10D4AB40` | `0x5AB40` | `LuaDataLoadBmd(L)` | `LuaDataBindings.cpp` | `Observado (REA/Dump)` | Lê arquivo, decifra XOR 32 bytes (`0x10EC0AD4`) e faz parse Pugixml |
+| `0x10D4AE20` | `0x5AE20` | `LuaLangGetText(L)` | `LuaDataBindings.cpp` | `Observado (REA/Dump)` | Encaminha `(section, index)` para `CLanguage::GetText` (`0x10D25290`) |
+
+---
+
+## Lote 2 — `PlayerSkin` e `UI.SetPlayerSkins` (Base `0x10CF0000`)
+
+Objeto global `gPlayerSkin` em `0x10F91FA8`, auxiliar `g_lpLastRenderedChar` em `0x10F92014` (`0x10F92018`/`0x10F9201C`/`0x10F92020` de scratch) e log em `PlayerSkin.log`.
+
+| Endereço (VA) | RVA | Símbolo / Função | Arquivo C++ | Origem / Status | Observações |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `0x10D49690` | `0x59690` | `CalcAttackSpeedHook` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Hook `JMP` em `0x011520C3`; força temporariamente `*(DWORD*)(lpChar + 0x32B8) = 0x0A94` (`MODEL_PLAYER`) quando `lpChar[0x0E] != 0 && lpChar[0x3297] == 1` |
+| `0x10D496F0` | `0x596F0` | `CPlayerSkin::DecodeEquipment` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Decodifica slots direita/esquerda (`+0xAE9`) e wing (via `0x01137373`) para `m_mapEquip[lpChar]` |
+| `0x10D498C0` | `0x598C0` | `ChangeCharacterExtHook` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Hook `JMP` em `0x0113622E`; chama `OnChangeCharacterExt` (`0x10D4A090`), senão retorna a `[0x10EC0ACC]` (`0x01136233`) |
+| `0x10D498F0` | `0x598F0` | `PostMonsterRenderHook` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Hook `JMP` em `0x01133518` (compatível com `CustomMonster.cpp`); restaura `ecx = 0x020913A0` e retorna a `[0x10EC0AD0]` (`0x0113351D`) |
+| `0x10D49970` | `0x59970` | `CPlayerSkin::Init()` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Setup #34 (`0x10D5371A`); instala os 4 hooks em `main.exe` |
+| `0x10D499D0` | `0x599D0` | `CPlayerSkin::IsPlayerSkin` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Checa `lpChar[0x0E] != 0`, `lpChar[0x3297] == 1`, model `!= 0x0A94` e `*(short*)(lpChar + 0x14E)` em `m_setMonsters` |
+| `0x10D49A50` | `0x59A50` | `CPlayerSkin::ResolveModelLinks` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Cacheia vínculo dos ossos do jogador (`0x21, 0x2A, 0x2F`) nos ossos do monstro e matriz 3x4 via quaternion/posição da ação 0 |
+| `0x10D4A030` | `0x5A030` | `CPlayerSkin::Log` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Append com `\n` em `PlayerSkin.log` |
+| `0x10D4A080` | `0x5A080` | `CallOrigCalcAnimSpeed` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Trampolim naked (`push ebp; mov ebp, esp; sub esp, 0x1C; jmp [0x10EC0AC4]`) -> `0x011520C9` |
+| `0x10D4A090` | `0x5A090` | `OnChangeCharacterExt` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Resolve `lpChar` via `0x0069BD81` / `0x006DF2A0` se nulo e chama `DecodeEquipment` para skins |
+| `0x10D4A0E0` | `0x5A0E0` | `CPlayerSkin::GetPartSlot` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | `(iSlot < 2) ? (lpChar + 0x19B4 + iSlot * 0x3FC) : (lpChar + 0x21AC)` |
+| `0x10D4A110` | `0x5A110` | `CPlayerSkin::RenderEquipment` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Aplica `m_vtBoneBuffer` em `lpObj+0x318` e renderiza direita/esquerda/wing via `0x01077410` |
+| `0x10D4A640` | `0x5A640` | `RenderEquipCallHook` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Hook `CALL` em `0x01124C70`; renderiza skin (marca `g_lpLastRenderedChar`) ou encaminha a `0x0115A4A6` |
+| `0x10D4A680` | `0x5A680` | `CPlayerSkin::SetMonsters` | `PlayerSkin.cpp` | `Observado (REA/Dump)` | Atualiza `m_setMonsters` e loga `"SetPlayerSkins: %d monsters"` |
+| `0x10D41B00` | `0x51B00` | `CLuaUIManager::SetPlayerSkins` | `LuaUIBindings.cpp` | `Observado (REA/Dump)` | Binding Lua `UI.SetPlayerSkins(table)` registrado em `CLuaUIManager::RegisterBindings` (`0x10D39E12` ref) |
+
+---
+
+## Lote 3 — Fixes `btNotAddMasterLevelToLevel` (`CharacterInfo` + `ItemExt`) (Base `0x10CF0000`)
+
+| Endereço (VA) | RVA | Símbolo / Função | Arquivo C++ | Origem / Status | Observações |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `0x10CFAC30` | `0xAC30` | `CCharacterInfo::GetEffectiveLevel` | `CharacterInfo.cpp` | `Observado (REA/Dump)` | Lê `m_bNotAddMasterLevel` (`+0x11`); se ativo chama `GetShownLevel()`, senão chama `0x007423A1` (`CHARACTER_ATTRIBUTE*`) |
+| `0x10CFADB0` | `0xADB0` | `CCharacterInfo::GetShownLevel` | `CharacterInfo.cpp` | `Observado (REA/Dump)` | Quando `0x0115A1DC(+0x188)` retorna `AL == 1`, devolve `*(int*)(lpAttribute + 0x18)`; caso contrário retorna `0` explícito (`xor eax, eax`) |
+| `0x10CFB300` | `0xB300` | `CCharacterInfo::PatchNotAddMasterLevel` | `CharacterInfo.cpp` | `Observado (REA/Dump)` | Marca `m_bNotAddMasterLevel = true`, aplica `NOP` em `0x007423B3` e instala 4 hooks `CALL` (`0x0090A4E1`, `0x009844AC`, `0x00995A53`, `0x00996877`) |
+| `0x10D568D0` | `0x668D0` | `CItemExt::UpdateSlotDecoEffect` | `ItemExt.cpp` | `Observado (REA/Dump)` | Chamada `0x10D568FA` → `gCharacterInfo.GetEffectiveLevel()` (`0x10CFAC30`) no lugar de chamada direta a `0x007423A1` |
+
+---
+
+## Status Final da Auditoria (Itens Encerrados e Fronteiras Protegidas)
+
+Varredura completa em `IGC_dump.dll` (437 chamadas de `HookManager`, 34 subsistemas de `Setup()`, 4 tabelas `switch` de `GameProtocol::ProtocolCore`, `ProtocolCorePost`, 41 chaves de `CConfig::Load`, bindings Lua e strings/RTTI):
+
+- **Guardas LuaUI (encerrado — já presente):** verificações fora de contexto/callback já implementadas em `LuaUIDrawing.cpp`, `LuaUIGameWindow.cpp`, `LuaUIWindow.cpp` (corte automático após 3 erros consecutivos, alinhado a `0x10D337B0`) e `UIRender.cpp` (`IgnoreOutsideRender` com throttle de `1000 ms`, alinhado a `0x10D3A3D0`). As strings extras na `.rdata` (`0x10D379BB`, `0x10D39152`, `0x10D411CC`, `0x10D47350`) são apenas etiquetas de diagnóstico não exibidas por `0x10D3A3D0`.
+- **`CSpeedServer` (`SpeedServerItemReqChange.bmd`), `PathTrace.log` e `Engine optimisations: ON` (encerrado — código morto):** possuem **0 referências** em todo o binário `IGC_dump.dll` (incluindo `.winlice`).
+- **Fix local preservado (`MainPatch.cpp`):** os 3 patches de byte `0x0102431C`/`0x0102431D`/`0x01024320` (máscara/shift de nível `W` no `main.exe`) não constam na `IGC_dump.dll`, mas foram validados no código do cliente em `unpacked_main.exe` (`0x01024319`) e mantidos.
+- **`CustomMap` (única fronteira virtualizada):** `0x10D074D0` (`0x014A2EF1`, `.xtt`/`.att`), `0x10D07930` (`0x014A2A6E`, `.xap`/`.map`) e `0x10D07B40` (`0x014B3795`, `.xbj`/`.obj`) entram imediatamente em `.winlice` (`0x11C2350C`, `0x11C3963D`, etc.); o `CustomMap.cpp` mantém os leitores padrão `.att`/`.map`/`.obj` do `main.exe`.

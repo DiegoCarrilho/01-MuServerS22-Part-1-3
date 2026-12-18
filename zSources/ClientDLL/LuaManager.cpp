@@ -5,6 +5,7 @@
 #include "Config.h"
 #include "UIRender.h"
 #include "LuaConsole.h"
+#include "LuaDataBindings.h"
 #include <algorithm>
 #include <cctype>
 
@@ -155,6 +156,7 @@ bool LuaManager::InitializeUIBase(bool bEnabled, const BYTE* lpKey, bool bDevMod
 			});
 			this->m_Input.Initialize(this->m_Lua.GetLua());
 			this->m_UI.Initialize(this->m_Lua.GetLua());
+			RegisterLuaDataBindings(this->m_Lua.GetLua());
 			this->m_bUIBaseReady = true;
 			this->LoadWindows();
 			this->m_Event.Dispatch("load");

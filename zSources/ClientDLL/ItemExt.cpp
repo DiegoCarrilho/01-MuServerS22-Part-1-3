@@ -7,6 +7,7 @@
 #include "Config.h"
 #include "Language.h"
 #include "CharacterSelect.h"
+#include "CharacterInfo.h"
 #include "ItemStaticOption.h"
 #include "ExtendedOption.h"
 
@@ -1152,7 +1153,7 @@ bool __fastcall CItemExt::UpdateSlotDecoEffect(BYTE* lpScript)
 		g_lpSlotDecoScript = lpScript;
 	}
 
-	int iLevel = ((int(__thiscall*)(void*))MAIN_SLOT_LEVEL)(*(void**)MAIN_SLOT_LEVEL_OBJECT);
+	int iLevel = gCharacterInfo.GetEffectiveLevel(); // dump 10D568FA -> 10CFAC30
 
 	for (int i = 0; i < 0x23; i++)
 	{

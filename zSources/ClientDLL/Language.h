@@ -86,6 +86,7 @@ public:
 	std::wstring GetTextW(int iSection, int iIndex);					// dump 10D45610
 	std::wstring GetTextW(int iSection, int iIndex, const wchar_t* lpszDefault);	// dump 10D45850
 	bool IsText(int iSection, int iIndex);								// dump 10D459A0
+	const std::map<std::string, int>& GetSections() const { return this->m_mapSection; }
 
 private:
 	static int ReadFile(const char* lpszFile, std::vector<BYTE>& vtData, pugi::xml_document& Document);	// dump 10D45A30

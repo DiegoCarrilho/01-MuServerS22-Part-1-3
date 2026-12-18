@@ -296,6 +296,7 @@ CCharacterInfo::CCharacterInfo()
 	this->m_iMouseX = 0;
 	this->m_iMouseY = 0;
 	this->m_bInit = false;
+	this->m_bNotAddMasterLevel = false;
 	memset(this->m_szName, 0, sizeof(this->m_szName));
 	this->m_iLife = 0;
 	this->m_iMaxLife = 0;
@@ -353,28 +354,41 @@ int __cdecl CCharacterInfo::SetDefenseValue(BYTE* lpTarget)
 	return gCharacterInfo.m_iC505Value;
 }
 
-// dump 10D1B2D0: C1 FA:A1 btNotAddMasterLevelToLevel
+// dump 10D1B2D0 (base 0x10CF0000: 10CFB300): C1 FA:A1 btNotAddMasterLevelToLevel
 void CCharacterInfo::PatchNotAddMasterLevel()
 {
+	gCharacterInfo.m_bNotAddMasterLevel = true;
 	MemSet(0x007423B3, ASM_NOP, 10);
 	SetOp(0x0090A4E1, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
 	SetOp(0x009844AC, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
 	SetOp(0x00995A53, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
+	SetOp(0x00996877, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
 }
 
-// dump 10D1AD80 (call at 0x90A4E1 / 0x9844AC / 0x995A53): with 0x115A1DC(+0x188) the level +0x18 of the attributes of the
-// hero, else what 0x115A1DC returned (as the dump)
+// dump 10D1AD80 (base 0x10CF0000: 10CFADB0, call at 0x90A4E1 / 0x9844AC / 0x995A53 / 0x996877):
+// with 0x115A1DC(+0x188) == 1 returns hero level (+0x18), else returns 0
 int __cdecl CCharacterInfo::GetShownLevel()
 {
 	BYTE* lpAttribute = *(BYTE**)MAIN_CHARACTER_ATTRIBUTE;
-	int iResult = ((int(__cdecl*)(int))0x0115A1DC)(*(int*)(lpAttribute + 0x188));
+	BYTE btResult = static_cast<BYTE>(((int(__cdecl*)(int))0x0115A1DC)(*(int*)(lpAttribute + 0x188)));
 
-	if ((BYTE)iResult == 1)
+	if (btResult == 1)
 	{
-		iResult = *(int*)((*(BYTE**)MAIN_CHARACTER_ATTRIBUTE) + 0x18);
+		return *(int*)((*(BYTE**)MAIN_CHARACTER_ATTRIBUTE) + 0x18);
 	}
 
-	return iResult;
+	return 0;
+}
+
+// dump 10CFAC30 (base 0x10CF0000)
+int CCharacterInfo::GetEffectiveLevel() const
+{
+	if (this->m_bNotAddMasterLevel)
+	{
+		return CCharacterInfo::GetShownLevel();
+	}
+
+	return ((int(__thiscall*)(void*))0x007423A1)(*(void**)MAIN_CHARACTER_ATTRIBUTE);
 }
 
 // dump 10D1A7E0: C1 FA:A1 with btNotAddMasterLevelToLevel, wMaxNormalLevel off the int of the main 0x22362B4

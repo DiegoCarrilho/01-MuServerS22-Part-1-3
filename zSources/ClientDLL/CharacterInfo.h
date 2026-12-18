@@ -10,7 +10,7 @@
 //    UI "setHPMP" / "setExpData").
 // C1 FA:A1 (10D7C430, VM, emulated with _port\tools\emu\t_fa_a1_map.py) sets +0x70 / +0x72 and patches the main: 10D1B3C0
 // (MaxAttackSpeed of the 16 classes at 0x6D238D..), with OverrideDefense 10D1B240 (call 0x6D1A0E / 0x6D1BC1 -> 10D1AEF0,
-// NOPs) and with NotAddMasterLevelToLevel 10D1B2D0 (NOPs at 0x7423B3, call 0x90A4E1 / 0x9844AC / 0x995A53 -> 10D1AD80) and
+// NOPs) and with NotAddMasterLevelToLevel 10D1B2D0 (NOPs at 0x7423B3, call 0x90A4E1 / 0x9844AC / 0x995A53 / 0x996877 -> 10D1AD80) and
 // 10D1A7E0 (MaxNormalLevel off 0x22362B4).
 #ifndef CHARACTERINFO_H
 #define CHARACTERINFO_H
@@ -227,7 +227,8 @@ public:
 	static void PatchNotAddMasterLevel();				// dump 10D1B2D0
 	static void SubtractShownLevel(WORD wValue);		// dump 10D1A7E0
 	static int __cdecl SetDefenseValue(BYTE* lpTarget);	// dump 10D1AEF0
-	static int __cdecl GetShownLevel();					// dump 10D1AD80
+	static int __cdecl GetShownLevel();					// dump 10D1AD80 (base 0x10CF0000: 10CFADB0)
+	int GetEffectiveLevel() const;						// dump 10CFAC30 (base 0x10CF0000)
 	void SetName(const char* lpszName);		// dump 10D1B380
 	char* GetName() { return this->m_szName; }	// dump 10D1AC20
 	void SetLevelUpPoint(int iLevelUpPoint);	// dump 10D1B3A0
@@ -261,7 +262,8 @@ public:
 	int m_iMouseX;				// +0x08 (10EEB5D8) mouse of the main in the main scene (WndProc / FrameTick)
 	int m_iMouseY;				// +0x0C (10EEB5DC)
 	bool m_bInit;				// +0x10 (10EEB5E0)
-	char m_szName[11];			// +0x11 name of the last C1 B7:15
+	bool m_bNotAddMasterLevel;	// +0x11 (base 0x10CF0000: 10ECC681)
+	char m_szName[11];			// +0x12 name of the last C1 B7:15
 	int m_iLife;				// +0x1C (10EEB5EC)
 	int m_iMaxLife;				// +0x20 (10EEB5F0)
 	int m_iMana;				// +0x24 (10EEB5F4)
