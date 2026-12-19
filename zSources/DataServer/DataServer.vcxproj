@@ -54,7 +54,7 @@
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
     <LinkIncremental>false</LinkIncremental>
     <IncludePath>..\Library\;..\Library\Boost\;..\Library\Pugixml\src\;$(ProjectDir);$(IncludePath)</IncludePath>
-    <LibraryPath>..\Library\Boost\lib\;..\Library\Pugixml\src\;..\Library\Cryptopp\$(Platform)\Output\$(Configuration)\;$(LibraryPath)</LibraryPath>
+    <LibraryPath>..\Library\Boost\lib\;..\Library\Pugixml\src\;..\Library\Cryptopp\$(Platform)\Output\Release\;$(LibraryPath)</LibraryPath>
     <EmbedManifest>true</EmbedManifest>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -112,7 +112,7 @@ copy /Y "$(TargetPath)" "C:\MuServer\1. DataServer_BattleCore\$(TargetFileName)"
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
       <FunctionLevelLinking>false</FunctionLevelLinking>
       <Optimization>Disabled</Optimization>
@@ -120,7 +120,7 @@ copy /Y "$(TargetPath)" "C:\MuServer\1. DataServer_BattleCore\$(TargetFileName)"
       <WarningLevel>Level3</WarningLevel>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <PreprocessorDefinitions>_WIN64;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_WIN64;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>$(ProjectDir)$(Configuration)\</AssemblerListingLocation>
       <PrecompiledHeaderOutputFile>$(ProjectDir)$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
       <PrecompiledHeader>Use</PrecompiledHeader>

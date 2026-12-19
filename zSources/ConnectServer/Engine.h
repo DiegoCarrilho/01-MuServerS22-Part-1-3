@@ -18,7 +18,9 @@ struct User
 	int PacketCount;		// +0x30 packets in the current second (anti-flood)
 	ULONGLONG PacketTime;	// +0x38 GetTickCount64 of the start of that second
 };
+#ifdef _WIN64
 static_assert(sizeof(User) == 0x40, "User");
+#endif
 
 // S22: CUserMng of the dump (object 1404CE420, RTTI .?AVCUserMng@@): vtable, MAX_USER users, count (1404E5B28)
 // and next index (1404E5B2C)

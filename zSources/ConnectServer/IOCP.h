@@ -28,7 +28,9 @@ struct _PER_IO_CONTEXT
 	int IOOperation;	// +0x403C 0 recv, 1 send
 	int nWaitIO;		// +0x4040
 };
+#ifdef _WIN64
 static_assert(sizeof(_PER_IO_CONTEXT) == 0x4048, "_PER_IO_CONTEXT");
+#endif
 
 struct _PER_SOCKET_CONTEXT
 {
@@ -37,7 +39,9 @@ struct _PER_SOCKET_CONTEXT
 	_PER_IO_CONTEXT IOContext[2];	// +0x10 recv, +0x4058 send
 	int dwIOCount;		// +0x80A0 operations posted and not yet returned by the completion port
 };
+#ifdef _WIN64
 static_assert(sizeof(_PER_SOCKET_CONTEXT) == 0x80A8, "_PER_SOCKET_CONTEXT");
+#endif
 
 class CIOCP
 {

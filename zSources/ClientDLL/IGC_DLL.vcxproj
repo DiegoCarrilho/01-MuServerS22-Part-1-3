@@ -44,7 +44,7 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
-    <OutDir>..\..\..\00_Files Cliente Test Season 22\</OutDir>
+    <OutDir>..\..\MuClient\</OutDir>
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
     <TargetName>IGC</TargetName>
   </PropertyGroup>
@@ -52,7 +52,7 @@
     <EmbedManifest>true</EmbedManifest>
     <LibraryWPath>$(WindowsSDK_MetadataPath);</LibraryWPath>
     <LinkIncremental>false</LinkIncremental>
-    <OutDir>..\..\..\00_Files Cliente Test Season 22\</OutDir>
+    <OutDir>..\..\MuClient\</OutDir>
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
     <TargetName>IGC</TargetName>
   </PropertyGroup>
