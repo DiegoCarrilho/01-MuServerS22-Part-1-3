@@ -27,7 +27,7 @@ const MODEL_LOOKUP_SIGNATURE CModelLookup::m_Signatures[MAX_MODEL_LOOKUP_SIGNATU
 	{0x00A0261E, {0xF5, 0x7E, 0x00, 0x00}, 4},
 	{0x00A0262F, {0x83, 0xC1, 0x10}, 3},
 	{0x00A0268D, {0xF6, 0x7E, 0x00, 0x00}, 4},
-	{0x00A02696, {0x7D, 0x86, 0x00, 0x00}, 4},
+	{0x00A02696, {0xD8, 0x86, 0x00, 0x00}, 4},
 	{0x00A026A7, {0x83, 0xC1, 0x18}, 3},
 	{0x00C42531, {0x55, 0x8B, 0xEC, 0x6A, 0xFF}, 5},
 	{0x00C42564, {0x83, 0xC1, 0x04}, 3},
@@ -188,7 +188,7 @@ bool __fastcall CModelLookup::GetModelData(BYTE* lpManager, void* lpUnused, DWOR
 
 	BYTE* lpMap = lpManager;
 	const DWORD RangeFirst[3] = {30500, 31501, 32502};
-	const DWORD RangeLast[3] = {31500, 32501, 34429};
+	const DWORD RangeLast[3] = {31500, 32501, 34520};
 
 	for (int i = 0; i < 3; i++)
 	{

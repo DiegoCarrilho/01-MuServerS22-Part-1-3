@@ -18,6 +18,8 @@ Catálogo de endereços, estruturas, offsets e pontos de hook do executável pri
   - `CustomMonster` (`#33`): hook `0x0115FD3E`, next `0x0115FD4E`, done `0x0116D98F` (`[ebp-0x1714]` / `[ebp-0x170C]`)
   - `ModelView` (`#34`): hook único `0x0115F1C7`, retorno `0x0115F1CD`
   - `FrameLimiter`: hook `0x01663AA2`, period `0x01663ABD`, continue `0x01663AF1`, tick `0x0C2805F4` (`lpFrame - 0x958` / `lpFrame - 0x8CC`)
+  - `CustomMap::MapNameHook`: hook `0x014BD23A`, `g_dwMapNameNext = 0x014BD240` (`0x014BD200..0x014BD205` trata mapa `0x93` ArcanaArchive; `0x014BD204` caía no meio de `push 0x1ad6`, pulando `mov ecx, 0x74751d0` e causando crash em `0x00F2D336` lendo `0x00000038`), `g_dwMapNameDone = 0x014BD274`
+  - `ModelLookup` (`0x00A02693`): `cmp dword ptr [ebp + 8], 0x86D8` (imediato em `0x00A02696`: `D8 86 00 00`, limite superior `34520` na Part 1-3, antes `0x867D` / `34429`)
 - **Proteção:** O `main.exe` inicia empacotado/protegido e realiza unpack em memória antes de `WinMain`.
 
 ### Tabelas Históricas (Base `1.21.17.0` / Part 1-1)

@@ -17,7 +17,7 @@ CCustomMap gCustomMap;
 
 static DWORD g_dwTerrainHeightNext = 0x014CB429;
 static DWORD g_dwMapSceneRender = 0x01663089;
-static DWORD g_dwMapNameNext = 0x014BD204;
+static DWORD g_dwMapNameNext = 0x014BD240;
 static DWORD g_dwMapNameDone = 0x014BD274;
 static DWORD g_dwMusicNext = 0x00FCF590;
 static DWORD g_dwMusicOriginal = 0x00FD2860;

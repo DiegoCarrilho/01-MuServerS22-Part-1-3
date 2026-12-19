@@ -235,3 +235,12 @@ As demais 66 funções com salto para `.winlice` em `0x10CF1000..0x10DA0280` já
 
 - Quando `m_bHandshake == false && btHead != 0xF4` e `CheckHandshake` (`0x10D5F0E0`) retorna `false`, o dump (`0x10D5F3FD..0x10D5F407`) chama `CloseSessions()` (`0x10D5EC90`) e **prossegue diretamente** para `0x10D5F407` (sem `continue;`), permitindo que o greeting `C1 04 00 01` do `ConnectServer` chegue ao `main.exe`.
 - O `continue;` indevido em `zSources/ClientDLL/ProtocolParse.cpp` foi removido para manter paridade estrita com o dump.
+
+### 6. Correções S22 Part 1-3 (`22.13.0+13`, base `0x12590000`) — `CustomMap::MapNameHook` e `ModelLookup`
+
+- **`CustomMap::MapNameHook` (`zSources/ClientDLL/CustomMap.cpp`):**
+  - Hook `JMP` instalado em `0x014BD23A` (ref. dump `0x125E9976`).
+  - `g_dwMapNameNext` corrigido de `0x014BD204` (meio de `push 0x1ad6`, pulando `mov ecx, 0x74751d0` e causando `STATUS_ACCESS_VIOLATION` lendo `0x00000038` em `0x00F2D336` no `OpenWorld(94)`) para **`0x014BD240`** (dump `0x1294E04C`).
+  - `g_dwMapNameDone`: **`0x014BD274`** (dump `0x1294E050`).
+- **`CModelLookup` (`zSources/ClientDLL/ModelLookup.cpp`):**
+  - Assinatura em `0x00A02696` atualizada de `{0x7D, 0x86, 0x00, 0x00}` (`0x867D` / `34429`) para **`{0xD8, 0x86, 0x00, 0x00}`** (`0x86D8` / `34520`), e `RangeLast[2]` atualizado para `34520`.
