@@ -57,3 +57,7 @@ Desktop.ini
 /Tools/ServerInfoEditorCpp/obj
 /Tools/ServerInfoEditorCpp/bin
 /Part
+MuClient/Data/launcher/Log.txt
+MuClient/IGCLauncherOption.ini
+MuClient/Data/launcher/Temp/RESTORE.dmm
+*.txt
