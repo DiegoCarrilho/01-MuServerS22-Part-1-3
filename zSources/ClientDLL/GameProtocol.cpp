@@ -123,7 +123,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			gCharacterInfo.GCObjectDieRecv((PMSG_OBJECT_DIE_RECV*)lpMsg);	// dump 10D79D10
 			return true;
 
-		case 0x26:
+		case 0x4D:
 			if (iSize < (int)4)
 			{
 				return false;
@@ -158,7 +158,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			gCharacterInfo.GCFruitResultRecv((PMSG_FRUIT_RESULT_RECV*)lpMsg);	// dump 10D77EE0
 			return true;
 
-		case 0x41:
+		case 0x53:
 			if (iSize < ((lpMsg[0] == 0xC2) ? 5 : 4))
 			{
 				return false;
@@ -168,11 +168,11 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			{
 				switch (lpMsg[3])
 				{
-					case 0x04:
+					case 0x01:
 						gWindowProc.UpdateTitle(0, 0, 0, 0, false);	// dump 10D7807E
 						break;
 
-					case 0x08:
+					case 0x03:
 						if (iSize < (int)0x9C)
 						{
 							return false;
@@ -181,7 +181,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						this->GCCharacterInfoRecv(lpMsg);
 						break;
 
-					case 0x20:
+					case 0x53:
 						if (iSize < (int)sizeof(PMSG_LEVEL_UP_RECV))
 						{
 							return false;
@@ -190,7 +190,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gCharacterInfo.GCLevelUpRecv((PMSG_LEVEL_UP_RECV*)lpMsg);	// dump 10D7A050
 						break;
 
-					case 0x23:
+					case 0x50:
 						if (iSize < (int)sizeof(PMSG_MASTER_INFO_RECV))
 						{
 							return false;
@@ -199,7 +199,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gCharacterInfo.GCMasterInfoRecv((PMSG_MASTER_INFO_RECV*)lpMsg);	// dump 10D7A1D0
 						break;
 
-					case 0x24:
+					case 0x60:
 						if (iSize < (int)sizeof(PMSG_MASTER_LEVEL_UP_RECV))
 						{
 							return false;
@@ -208,7 +208,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gCharacterInfo.GCMasterLevelUpRecv((PMSG_MASTER_LEVEL_UP_RECV*)lpMsg);	// dump 10D7A2A0
 						break;
 
-					case 0x11:
+					case 0x13:
 						if (iSize < (int)0x1D)
 						{
 							return false;
@@ -217,7 +217,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gViewportExt.GCFlagRecv(lpMsg, iSize);	// dump 10D79D70
 						break;
 
-					case 0x50:
+					case 0x32:
 						if (iSize < (int)sizeof(PMSG_STAT_POINT_RESULT_RECV))
 						{
 							return false;
@@ -226,7 +226,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gCharacterInfo.GCStatPointResultRecv((PMSG_STAT_POINT_RESULT_RECV*)lpMsg);	// dump 10D79FC0
 						break;
 
-					case 0x51:
+					case 0x14:
 						if (iSize < (int)sizeof(PMSG_REGEN_RECV))
 						{
 							return false;
@@ -235,7 +235,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						gCharacterInfo.GCRegenRecv((PMSG_REGEN_RECV*)lpMsg);	// dump 10D796C0
 						break;
 
-					case 0x35:
+					case 0x07:
 						if (iSize < (int)sizeof(PMSG_SKILL_TARGET_LIST) || HasCompletePacketRows(iSize, sizeof(PMSG_SKILL_TARGET_LIST), ((PMSG_SKILL_TARGET_LIST*)lpMsg)->wCount, sizeof(WORD)) == false)
 						{
 							return false;
@@ -245,23 +245,23 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 						break;
 				}
 			}
-			else if (lpMsg[0] == 0xC2 && lpMsg[4] == 0x04)
+			else if (lpMsg[0] == 0xC2 && lpMsg[4] == 0x01)
 			{
 				gReconnectSystem.OnCharacterList();	// dump 10D7CB60
 			}
 			return true;
 
-		case 0x90:
+		case 0x50:
 			if (iSize < (int)4)
 			{
 				return false;
 			}
 
-			if (lpMsg[3] == 0x02)
+			if (lpMsg[3] == 0x01)
 			{
 				gReconnectSystem.OnJoinResult(lpMsg);	// dump 10D7CDD0
 			}
-			else if (lpMsg[3] == 0xFE)
+			else if (lpMsg[3] == 0x02)
 			{
 				if (iSize < 5)
 				{
@@ -298,7 +298,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			gCharacterInfo.GCExpRecv((PMSG_EXP_RECV*)lpMsg);	// dump 10D79F70
 			return true;
 
-		case 0xA2:
+		case 0xB3:
 			if (iSize < (int)sizeof(PMSG_DAMAGE_RECV))
 			{
 				return false;
@@ -307,7 +307,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			gCharacterInfo.GCDamageRecv((PMSG_DAMAGE_RECV*)lpMsg);	// dump 10D79590
 			return true;
 
-		case 0xB2:
+		case 0xA9:
 			if (iSize < (int)0x26)
 			{
 				return false;
@@ -316,7 +316,7 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			ChangeAddress(MAIN_B2_VALUE, *(WORD*)(lpMsg + 0x24));	// dump 10D79DA0: the WORD +0x24 into the code of the main
 			return true;
 
-		case 0xDF:
+		case 0x90:
 			if (iSize < (int)sizeof(PMSG_LIFE_RECV))
 			{
 				return false;
@@ -325,13 +325,13 @@ bool GameProtocol::ProtocolCorePre(BYTE* lpMsg, BYTE btHead, int iSize, int iEnc
 			gCharacterInfo.GCLifeRecv((PMSG_LIFE_RECV*)lpMsg);	// dump 10D7A4A0
 			return true;
 
-		case 0xC5:
+		case 0x3C:
 			if (iSize < (int)4)
 			{
 				return false;
 			}
 
-			if (lpMsg[3] == 0x05)
+			if (lpMsg[3] == 0x63)
 			{
 				if (iSize < 0xF7)
 				{
@@ -781,16 +781,16 @@ bool GameProtocol::ProtocolCorePost(BYTE* lpMsg, BYTE btHead, int iSize, int iEn
 	{
 		gSpecialShop.GCItemListRecv(lpMsg, iSize);	// dump 10D7CCC2
 	}
-	else if (btHead == 0x34 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x0C)
+	else if (btHead == 0xC1 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x09)
 	{
 		gSpecialShop.GCItemIdRecv(lpMsg, iSize);	// dump 10D7CD06
 	}
-	else if (btHead == 0x34 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x10)
+	else if (btHead == 0xC1 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x01)
 	{
 		gSpecialShop.GCPointRecv(lpMsg, iSize);	// dump 10D7CCEF
 	}
 
-	else if (btHead == 0x71 && lpMsg[0] == 0xC2 && iSize >= 5 && lpMsg[4] == 0x15 && g_Config.GetTestKey1() == true)
+	else if (btHead == 0x51 && lpMsg[0] == 0xC2 && iSize >= 5 && lpMsg[4] == 0xA0 && g_Config.GetTestKey1() == true)
 	{
 		this->GCWindowResetRecv();	// dump 10D7CD2B
 	}
@@ -1139,8 +1139,8 @@ void GameProtocol::SendJoinIdPass(const char* lpszId, const char* lpszPass, DWOR
 
 	memset(&pMsg, 0, sizeof(pMsg));
 
-	pMsg.h.set((LPBYTE)&pMsg, 0xF3, sizeof(pMsg));
-	pMsg.subcode = 0x03;
+	pMsg.h.set((LPBYTE)&pMsg, 0x9A, sizeof(pMsg));
+	pMsg.subcode = 0x01;
 
 	pMsg.TickCount = dwTickCount;
 	memcpy(pMsg.Id, lpszId, sizeof(pMsg.Id));
@@ -1160,7 +1160,7 @@ void GameProtocol::SendJoinIdPass(const char* lpszId, const char* lpszPass, DWOR
 // dump 10D77D60
 void GameProtocol::CGJoinIdPassRequest(PMSG_IDPASS_MAIN* lpMsg)
 {
-	DLL_DBG_INFO("Sending F3:03 login request (tick=%u)", lpMsg->TickCount);
+	DLL_DBG_INFO("Sending 9A:01 login request (tick=%u)", lpMsg->TickCount);
 	this->SendJoinIdPass(lpMsg->Id, lpMsg->Pass, lpMsg->TickCount, lpMsg->CliVersion, lpMsg->CliSerial);
 
 	gReconnectSystem.SetAccount(lpMsg->Id);
@@ -1175,7 +1175,7 @@ void GameProtocol::CGReqMapSvrAuth(PMSG_REQ_MAPSERVERAUTH_MAIN* lpMsg)
 
 	memset(&pMsg, 0, sizeof(pMsg));
 
-	pMsg.h.set((LPBYTE)&pMsg, 0xF7, 0x01, sizeof(pMsg));
+	pMsg.h.set((LPBYTE)&pMsg, 0x5A, 0x01, sizeof(pMsg));
 
 	memcpy(pMsg.szAccountID, lpMsg->szAccountID, sizeof(pMsg.szAccountID));
 	memcpy(pMsg.szCharName, lpMsg->szCharName, sizeof(pMsg.szCharName));
@@ -1202,7 +1202,7 @@ void GameProtocol::CGLiveClient(PMSG_CLIENTTIME_MAIN* lpMsg)
 
 	memset(&pMsg, 0, sizeof(pMsg));
 
-	pMsg.h.set((LPBYTE)&pMsg, 0xB0, sizeof(pMsg));
+	pMsg.h.set((LPBYTE)&pMsg, 0x37, sizeof(pMsg));
 
 	pMsg.wTimeH = (BYTE)(lpMsg->Time >> 8);
 	pMsg.wTimeL = (BYTE)(lpMsg->Time);
@@ -1216,7 +1216,7 @@ void GameProtocol::CGLiveClient(PMSG_CLIENTTIME_MAIN* lpMsg)
 
 	GetHWID(btHWID);
 	pMsg.dwHWIDCrc = CEncDec::ComputeCRC(btHWID, sizeof(btHWID));
-	DLL_DBG_NET("Sending B0 live keepalive (ver=%s, agi=%u, atkSpd=%u, magSpd=%u)", pMsg.Version, pMsg.Agility, pMsg.AttackSpeed, pMsg.MagicSpeed);
+	DLL_DBG_NET("Sending 37 live keepalive (ver=%s, agi=%u, atkSpd=%u, magSpd=%u)", pMsg.Version, pMsg.Agility, pMsg.AttackSpeed, pMsg.MagicSpeed);
 	pMsg.dwLiveValue1 = gAntiHack.GetLiveValue1();
 	pMsg.dwLiveValue2 = gAntiHack.GetLiveValue2();
 
@@ -1230,7 +1230,7 @@ void GameProtocol::CGAttack(PMSG_ATTACK* lpMsg)
 
 	memset(&pMsg, 0, sizeof(pMsg));
 
-	pMsg.h.set((LPBYTE)&pMsg, 0x10, sizeof(pMsg));
+	pMsg.h.set((LPBYTE)&pMsg, 0x55, sizeof(pMsg));
 
 	pMsg.NumberH = lpMsg->NumberH;
 	pMsg.NumberL = lpMsg->NumberL;

@@ -244,3 +244,17 @@ As demais 66 funções com salto para `.winlice` em `0x10CF1000..0x10DA0280` já
   - `g_dwMapNameDone`: **`0x014BD274`** (dump `0x1294E050`).
 - **`CModelLookup` (`zSources/ClientDLL/ModelLookup.cpp`):**
   - Assinatura em `0x00A02696` atualizada de `{0x7D, 0x86, 0x00, 0x00}` (`0x867D` / `34429`) para **`{0xD8, 0x86, 0x00, 0x00}`** (`0x86D8` / `34520`), e `RangeLast[2]` atualizado para `34520`.
+
+### 7. Porting de Opcodes S22 Part 1-3 (`22.13.0+13`, base `0x12590000`)
+
+Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPacket` `0x12640D00`, `ProtocolCorePre` `0x1263B300`, `ProtocolCorePost` `0x12640000`, `CGLogin` `0x1263B110`, `CGAttack` `0x1263AB20`):
+
+- **C2S atualizados em `ProtocolParse.cpp`, `GameProtocol.cpp`, `ReconnectSystem.cpp`, `FlagSystem.cpp`, `LuaUIWindow.cpp`:**
+  - `0xF3:03` → `0x9A:01` (`Login`), `0xF7:01` → `0x5A:01` (`MapSvrAuth`), `0xB0` → `0x37` (`LiveClient`), `0x10` → `0x55` (`Attack`), `0x50` → `0xC4` (`SetPacket50Value`)
+  - `0xB7:15` → `0x81:52` (`CharMapJoin`), `0xB7:16` → `0x81:30` (`CharList`), `0xB7:31` → `0x81:03` (`MoveDataLoadingOk`)
+  - `0xBD:00` → `0x19:00` (`FlagSystem`), `0x26` → `0x4D` (`LuaUIWindow` close)
+- **S2C atualizados em `ProtocolParse.cpp` e `GameProtocol.cpp`:**
+  - `0x90:02` → `0x50:01` (`PMSG_JOINRESULT` / auth gate), `0x90:FE` → `0x50:02` (`OnLoginResult`)
+  - `0x41` → `0x53` (`C1`: `04->01`, `08->03`, `11->13`, `20->53`, `23->50`, `24->60`, `35->07`, `50->32`, `51->14`; `C2`: `04->01`)
+  - `0x26` → `0x4D` (`ServerAddress`), `0xA2` → `0xB3` (`Damage`), `0xB2` → `0xA9` (`B2Value`), `0xDF` → `0x90` (`Life`), `0xC5:05` → `0x3C:63` (`StatInfo`)
+  - `ProtocolCorePost`: `0x34:0C` → `0xC1:09`, `0x34:10` → `0xC1:01`, `0x71:15` → `0x51:A0`

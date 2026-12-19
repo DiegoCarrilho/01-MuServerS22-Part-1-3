@@ -356,7 +356,7 @@ void __stdcall CFlagSystem::OnLuaCall(const char* lpszName)
 		return;
 	}
 
-	BYTE btSend[8] = { 0xC1, 0x05, 0xBD, 0x00, 0x02 };
+	BYTE btSend[8] = { 0xC1, 0x05, 0x19, 0x00, 0x02 };
 
 	gProtocolParse.DataSend(btSend, 5, 1, 0);
 

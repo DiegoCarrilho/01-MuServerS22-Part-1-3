@@ -47,4 +47,9 @@ Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`
 
 ## Notas
 
+- **Tradução de opcodes PC Season 22 Part 1-3 (`1.21.25.0` / `22.13.0+13`) ↔ Part 1-1 (`22.1.1.0`):**
+  - Implementada em `zSources/GameServer/ProtocolTranslate.h`/`.cpp` e integrada na fronteira `CIOCP` (`zSources/GameServer/giocp.cpp`):
+    - `ProtocolTranslateS22P13Recv(lpHead, lpSub)`: `198` linhas (`81` headcodes + `117` subcodes C2S, `0` conflitos) — aplicada após decifração `C3`/`C4` e em `C1`/`C2` antes de `GSProtocol.ProtocolCore`.
+    - `ProtocolTranslateS22P13Send(lpHead, lpSub)`: `308` linhas (`76` headcodes + `232` subcodes S2C, `0` conflitos) — aplicada sobre cópia em `BUFFER` no ramo PC de `CIOCP::DataSend` (após `PacketObfuscationApply` e antes da cifragem `C3`/`C4`), sem mutar o buffer do chamador.
+  - Tabelas extraídas por comparação estrutural completa de `unpacked_main.exe` (`1.21.17.0` vs `1.21.25.0`, `188/188` S2C e `1.016/1.016` call-sites C2S) e validadas com `IGC_dump.dll` (`22.13.0+13`).
 - Para futuras análises em `.exe` do GameServer via REA, utilize esta página ou crie subpáginas em `wiki/GameServer/` seguindo [TEMPLATE.md](TEMPLATE.md).

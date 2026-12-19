@@ -668,6 +668,8 @@ bool CIOCP::RecvDataParse(_PER_IO_CONTEXT * lpIOContext, int uIndex)
 				}
 
 				g_AttackSpeedData.TracePacket(uIndex, false, byDec, ret);	// dump 1402E0E80 -> 1402AD080
+				ProtocolTranslateS22P13Recv(&byDec[2], (ret + 1 > 3) ? &byDec[3] : NULL);
+				headcode = byDec[2];
 				GSProtocol.ProtocolCore(headcode, byDec, ret + 1, uIndex, 1, 0, btSerial);
 			}
 
@@ -714,6 +716,8 @@ bool CIOCP::RecvDataParse(_PER_IO_CONTEXT * lpIOContext, int uIndex)
 				}
 
 				g_AttackSpeedData.TracePacket(uIndex, false, byDec, ret);
+				ProtocolTranslateS22P13Recv(&byDec[3], (ret + 2 > 4) ? &byDec[4] : NULL);
+				headcode = byDec[3];
 				GSProtocol.ProtocolCore(headcode, byDec, ret + 2, uIndex, 1, 0, btSerial);
 			}
 			else
@@ -741,6 +745,16 @@ bool CIOCP::RecvDataParse(_PER_IO_CONTEXT * lpIOContext, int uIndex)
 				}
 
 				g_AttackSpeedData.TracePacket(uIndex, false, byDec, size);
+				if (byDec[0] == 0xC1 && size >= 3)
+				{
+					ProtocolTranslateS22P13Recv(&byDec[2], (size > 3) ? &byDec[3] : NULL);
+					headcode = byDec[2];
+				}
+				else if (byDec[0] == 0xC2 && size >= 4)
+				{
+					ProtocolTranslateS22P13Recv(&byDec[3], (size > 4) ? &byDec[4] : NULL);
+					headcode = byDec[3];
+				}
 				GSProtocol.ProtocolCore(headcode, byDec, size, uIndex, 0, 0, -1); // here
 			}
 
@@ -1032,47 +1046,69 @@ bool CIOCP::DataSend(int aIndex, unsigned char* lpMsg, DWORD dwSize, bool Encryp
 	}
 
 	// dump DataSend 1402E1C79..1402E1D1B: the size byte is replaced by the send serial (NSerialCheck) while encrypting
-	else if (lpMsg[0] == 0xC3 || lpMsg[0] == 0xC4)
+	// S22 Part 1-3 PC opcode translation: copy to BUFFER so caller's lpMsg is never mutated
+	else
 	{
-		int ret;
-		BYTE btsize;
-
-		if (lpMsg[0] == 0xC3)
+		if (dwSize > sizeof(BUFFER))
 		{
-			btsize = lpMsg[1];
-			lpMsg[1] = lpObj->m_PlayerData->m_SerialCheck.GetSendSerial();
-			ret = g_SendSessionCryptor.Encrypt(aIndex, &ExSendBuf[2], &lpMsg[1], dwSize - 1);
-			lpMsg[1] = btsize;
-			ExSendBuf[0] = 0xC3;
-			ExSendBuf[1] = ret + 2;
-			SendBuf = ExSendBuf;
-			dwSize = ret + 2;
-		}
-		else
-		{
-			btsize = lpMsg[2];
-			lpMsg[2] = lpObj->m_PlayerData->m_SerialCheck.GetSendSerial();
-			ret = g_SendSessionCryptor.Encrypt(aIndex, &ExSendBuf[3], &lpMsg[2], dwSize - 2);
-			lpMsg[2] = btsize;
-			ExSendBuf[0] = 0xC4;
-			ExSendBuf[1] = SET_NUMBERH(ret + 3);
-			ExSendBuf[2] = SET_NUMBERL(ret + 3);
-			SendBuf = ExSendBuf;
-			dwSize = ret + 3;
-		}
-
-		// local guard: the dump has no check here and would send the 1/2 header bytes of an index without session
-		if (ret < 0)
-		{
-			g_Log.AddC(TColor::Red, "[ERROR] Packet encrypt failed, no crypto session (%d)(%s)(%s)", aIndex, lpObj->AccountID, lpObj->Name);
+			g_Log.Add("Error : Max msg(%d) %s %d", dwSize, __FILE__, __LINE__);
+			CloseClient(aIndex);
 			LeaveCriticalSection(&criti);
 			return false;
 		}
-	}
 
-	else
-	{
-		SendBuf = lpMsg;
+		memcpy(BUFFER, lpMsg, dwSize);
+
+		if ((BUFFER[0] == 0xC1 || BUFFER[0] == 0xC3) && dwSize >= 3)
+		{
+			ProtocolTranslateS22P13Send(&BUFFER[2], (dwSize > 3) ? &BUFFER[3] : NULL);
+		}
+		else if ((BUFFER[0] == 0xC2 || BUFFER[0] == 0xC4) && dwSize >= 4)
+		{
+			ProtocolTranslateS22P13Send(&BUFFER[3], (dwSize > 4) ? &BUFFER[4] : NULL);
+		}
+
+		if (BUFFER[0] == 0xC3 || BUFFER[0] == 0xC4)
+		{
+			int ret;
+			BYTE btsize;
+
+			if (BUFFER[0] == 0xC3)
+			{
+				btsize = BUFFER[1];
+				BUFFER[1] = lpObj->m_PlayerData->m_SerialCheck.GetSendSerial();
+				ret = g_SendSessionCryptor.Encrypt(aIndex, &ExSendBuf[2], &BUFFER[1], dwSize - 1);
+				BUFFER[1] = btsize;
+				ExSendBuf[0] = 0xC3;
+				ExSendBuf[1] = ret + 2;
+				SendBuf = ExSendBuf;
+				dwSize = ret + 2;
+			}
+			else
+			{
+				btsize = BUFFER[2];
+				BUFFER[2] = lpObj->m_PlayerData->m_SerialCheck.GetSendSerial();
+				ret = g_SendSessionCryptor.Encrypt(aIndex, &ExSendBuf[3], &BUFFER[2], dwSize - 2);
+				BUFFER[2] = btsize;
+				ExSendBuf[0] = 0xC4;
+				ExSendBuf[1] = SET_NUMBERH(ret + 3);
+				ExSendBuf[2] = SET_NUMBERL(ret + 3);
+				SendBuf = ExSendBuf;
+				dwSize = ret + 3;
+			}
+
+			// local guard: the dump has no check here and would send the 1/2 header bytes of an index without session
+			if (ret < 0)
+			{
+				g_Log.AddC(TColor::Red, "[ERROR] Packet encrypt failed, no crypto session (%d)(%s)(%s)", aIndex, lpObj->AccountID, lpObj->Name);
+				LeaveCriticalSection(&criti);
+				return false;
+			}
+		}
+		else
+		{
+			SendBuf = BUFFER;
+		}
 	}
 	
 

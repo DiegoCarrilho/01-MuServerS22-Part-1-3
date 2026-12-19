@@ -420,7 +420,7 @@ void LuaUIWindow::SendCloseRequest()
 {
 	PMSG_LUA_WINDOW_CLOSE_SEND pMsg{};
 
-	pMsg.header.set(reinterpret_cast<BYTE*>(&pMsg), 0x26, sizeof(pMsg));
+	pMsg.header.set(reinterpret_cast<BYTE*>(&pMsg), 0x4D, sizeof(pMsg));
 
 	gProtocolParse.DataSend(reinterpret_cast<BYTE*>(&pMsg), sizeof(pMsg), 0, 0);
 }

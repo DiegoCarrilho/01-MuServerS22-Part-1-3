@@ -40,5 +40,7 @@ private:
 
 bool ProtocolTranslateRecv(BYTE * lpHead, BYTE * lpSub);	// dump 140280E80
 bool ProtocolTranslateSend(BYTE * lpHead, BYTE * lpSub);	// dump 140280C50
+bool ProtocolTranslateS22P13Recv(BYTE * lpHead, BYTE * lpSub);	// S22 Part 1-3 (1.21.25.0) -> Part 1-1 internal
+bool ProtocolTranslateS22P13Send(BYTE * lpHead, BYTE * lpSub);	// Part 1-1 internal -> S22 Part 1-3 (1.21.25.0)
 
 #endif

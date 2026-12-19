@@ -296,7 +296,7 @@ void CProtocolParse::DataSend(BYTE* lpMsg, int iSize, int iEnc, int iC4)
 		g_EncDec.EncXor32(&lpMsg[4], 4, iSize - 4);
 	}
 
-	if (btHead == 0xF4 || btHead == 0xFB || btHead == 0xF3 || btHead == 0xF7 || btHead == 0xB0 || btHead == 0xFA || (btHead == 0xB7 && btSub == 0x15))
+	if (btHead == 0xF4 || btHead == 0xFB || btHead == 0x9A || btHead == 0x5A || btHead == 0x37 || btHead == 0xFA || (btHead == 0x81 && btSub == 0x52))
 	{
 		DLL_DBG_NET("C->S head=0x%02X sub=0x%02X size=%d enc=%d c4=%d", btHead, btSub, iSize, iEnc, iC4);
 	}
@@ -399,8 +399,8 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 
 		switch (lpMsg[2])
 		{
-			case 0xF3:
-				if (lpMsg[3] == 0x03)
+			case 0x9A:
+				if (lpMsg[3] == 0x01)
 				{
 					if (iSize < (int)sizeof(PMSG_IDPASS_MAIN))
 					{
@@ -412,7 +412,7 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 				}
 				break;
 
-			case 0xF7:
+			case 0x5A:
 				if (lpMsg[3] == 0x01)
 				{
 					if (iSize < (int)sizeof(PMSG_REQ_MAPSERVERAUTH_MAIN))
@@ -425,7 +425,7 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 				}
 				break;
 
-			case 0xB0:
+			case 0x37:
 				if (iSize < (int)sizeof(PMSG_CLIENTTIME_MAIN))
 				{
 					return;
@@ -434,7 +434,7 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 				gGameProtocol.CGLiveClient((PMSG_CLIENTTIME_MAIN*)lpMsg);
 				return;
 
-			case 0x10:
+			case 0x55:
 				if (iSize < 7)
 				{
 					return;
@@ -443,7 +443,7 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 				gGameProtocol.CGAttack((PMSG_ATTACK*)lpMsg);
 				return;
 
-			case 0x50:
+			case 0xC4:
 				if (iSize < 7)
 				{
 					return;
@@ -452,8 +452,8 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 				gCharacterInfo.SetPacket50Value(lpMsg);	// dump 10D77980, then the packet is sent
 				break;
 
-			case 0xB7:
-				if (lpMsg[3] == 0x15)
+			case 0x81:
+				if (lpMsg[3] == 0x52)
 				{
 					if (iSize < (int)sizeof(PMSG_REQ_CHARACTER_JOIN))
 					{
@@ -462,7 +462,7 @@ void __stdcall CProtocolParse::SendPacket(BYTE* lpMsg, int iSize, int iEnc, int 
 
 					gReconnectSystem.SaveCharacterJoin(lpMsg);	// dump 10D77800, then the packet is sent
 				}
-				else if (lpMsg[3] == 0x31)
+				else if (lpMsg[3] == 0x03)
 				{
 					if (gCameraNew.IsKeepPosition() == false)	// dump 10D7DBF1
 					{
@@ -573,11 +573,11 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 			continue;
 		}
 
-		if (btHead == 0x00 || btHead == 0xF4 || btHead == 0xFB || btHead == 0xFA || btHead == 0x90 || btHead == 0xF3 || btHead == 0xF7 || btHead == 0x41)
+		if (btHead == 0x00 || btHead == 0xF4 || btHead == 0xFB || btHead == 0xFA || btHead == 0x50 || btHead == 0x9A || btHead == 0x5A || btHead == 0x53)
 		{
 			BYTE btSub = (lpMsg[0] == 0xC1 && iSize > 3) ? lpMsg[3] : ((lpMsg[0] == 0xC2 && iSize > 4) ? lpMsg[4] : 0xFF);
 
-			if (btHead != 0x41 || btSub == 0x04 || btSub == 0x08)
+			if (btHead != 0x53 || btSub == 0x01 || btSub == 0x03)
 			{
 				DLL_DBG_NET("S->C type=0x%02X head=0x%02X sub=0x%02X size=%d enc=%d", lpMsg[0], btHead, btSub, iSize, iEnc);
 			}
@@ -612,10 +612,10 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 			continue;
 		}
 
-		if (btHead == 0x90 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x02)
+		if (btHead == 0x50 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x01)
 		{
 			gProtocolParse.m_bAuthorized = true;
-			DLL_DBG_OK("Authorized via C1 90:02 (PMSG_JOINRESULT, size=%d)", iSize);
+			DLL_DBG_OK("Authorized via C1 50:01 (PMSG_JOINRESULT, size=%d)", iSize);
 		}
 
 		if (gGameProtocol.ProtocolCorePre(lpMsg, btHead, iSize, iEnc) == true)

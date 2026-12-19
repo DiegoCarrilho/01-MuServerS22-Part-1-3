@@ -374,7 +374,7 @@ void CReconnectSystem::SendRejoin()
 {
 	PMSG_REQ_CHARACTER_JOIN pMsg;
 
-	pMsg.h.set((LPBYTE)&pMsg, 0xB7, 0x15, sizeof(pMsg));
+	pMsg.h.set((LPBYTE)&pMsg, 0x81, 0x52, sizeof(pMsg));
 
 	memcpy(pMsg.szName, &this->m_btCharacterJoin[0], sizeof(pMsg.szName));
 	pMsg.btSlotIndex = this->m_btCharacterJoin[10];
@@ -563,7 +563,7 @@ void CReconnectSystem::OnLoginResult(BYTE* lpMsg)
 	{
 		PMSG_REQ_CHARACTER_LIST_B7 pMsg;
 
-		pMsg.h.set((LPBYTE)&pMsg, 0xB7, 0x16, sizeof(pMsg));
+		pMsg.h.set((LPBYTE)&pMsg, 0x81, 0x30, sizeof(pMsg));
 
 		gProtocolParse.DataSend((BYTE*)&pMsg, sizeof(pMsg), 1, 0);	// dump 10D777D0
 		return;
