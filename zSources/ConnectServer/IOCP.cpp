@@ -13,6 +13,7 @@
 #include "protocol.h"
 #include "ConnectServer.h"
 #include "Config.h"
+#include "ServerData.h"
 
 // dump 14008BB00: the accept thread (14008BD70) on the port
 bool CIOCP::CreateGIocp(int server_port)
@@ -240,6 +241,15 @@ DWORD CIOCP::IocpServerWorker()
 
 			LeaveCriticalSection(&this->criti);
 			SCConnectResultSend(ClientIndex);
+
+			// S22 Main can enter the server selection scene before sending F4:06.
+			// Push the server list on connect if at least one visible GameServer is active;
+			// subsequent F4:06 requests still refresh the list as usual.
+			SERVERLIST_ENTRY List[MAX_SERVER];
+			if ( g_ServerMng.MakeServerList(List) > 0 )
+			{
+				SCSendServerList(ClientIndex);
+			}
 		}
 	}
 
