@@ -1968,13 +1968,13 @@ BEGIN
     SET NOCOUNT ON;
     IF EXISTS (SELECT 1 FROM dbo.Character WHERE Name = @Name)
     BEGIN
-        SELECT CAST(1 AS INT) AS Result;
+        SELECT CAST(0 AS INT) AS Result;
         RETURN;
     END
 
     IF NOT EXISTS (SELECT 1 FROM dbo.DefaultClassType WHERE [Class] = @Class)
     BEGIN
-        SELECT CAST(2 AS INT) AS Result;
+        SELECT CAST(0 AS INT) AS Result;
         RETURN;
     END
 
@@ -1995,7 +1995,7 @@ BEGIN
     FROM dbo.DefaultClassType
     WHERE [Class] = @Class;
 
-    SELECT CAST(0 AS INT) AS Result;
+    SELECT CAST(1 AS INT) AS Result;
 END
 GO
 
