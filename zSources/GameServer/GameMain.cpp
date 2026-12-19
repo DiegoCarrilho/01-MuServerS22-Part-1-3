@@ -383,17 +383,38 @@ void GameMainInit(HWND hWnd)
 	char Path[60];
 	char IGCPath[60];
 	char ServerDataPath[60];
+	char ServerIGCDataPath[60];
 
 	wsprintf(Path, "..\\data-%d\\", g_ConfigRead.server.GetGameServerCode());
-	wsprintf(IGCPath, "..\\IGCData-%d\\", g_ConfigRead.server.GetGameServerCode());
 	wsprintf(ServerDataPath, "..\\data-%d", g_ConfigRead.server.GetGameServerCode());
+	wsprintf(ServerIGCDataPath, "..\\IGCData-%d", g_ConfigRead.server.GetGameServerCode());
 
 	WIN32_FIND_DATA wfd;
+	HANDLE hFind = FindFirstFile(ServerDataPath, &wfd);
 
-	if(FindFirstFile(ServerDataPath, &wfd) == INVALID_HANDLE_VALUE)	// a data folder of this server code
+	if (hFind == INVALID_HANDLE_VALUE)	// a data folder of this server code
 	{
 		wsprintf(Path, "..\\data\\");
-		wsprintf(IGCPath, "..\\IGCData\\");
+		if (GetFileAttributes("..\\IGCData") != INVALID_FILE_ATTRIBUTES)
+		{
+			wsprintf(IGCPath, "..\\IGCData\\");
+		}
+		else
+		{
+			wsprintf(IGCPath, "..\\Data\\");
+		}
+	}
+	else
+	{
+		FindClose(hFind);
+		if (GetFileAttributes(ServerIGCDataPath) != INVALID_FILE_ATTRIBUTES)
+		{
+			wsprintf(IGCPath, "..\\IGCData-%d\\", g_ConfigRead.server.GetGameServerCode());
+		}
+		else
+		{
+			wsprintf(IGCPath, "..\\data-%d\\", g_ConfigRead.server.GetGameServerCode());
+		}
 	}
 
 	// S22 GameServer.ini [Logs] channels (dump 1402A4ED0): path, <Name>Create and LogFileMaxSizeInMB
