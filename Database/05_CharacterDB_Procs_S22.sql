@@ -414,7 +414,7 @@ CREATE PROCEDURE dbo.[IGC_CharacterItemDropLoad]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [item_drop_id], CAST(0 AS INT) AS [item_drop_count];
+    SELECT CAST(0 AS INT) AS [item_drop_id], CAST(0 AS INT) AS [item_drop_count] WHERE 1 = 0;
 END
 GO
 
@@ -451,7 +451,7 @@ CREATE PROCEDURE dbo.[IGC_ClassQuest_MonsterKillLoad]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [QuestIndex], CAST(0 AS INT) AS [MonsterIndex_1], CAST(0 AS INT) AS [MonsterKillCount_1], CAST(0 AS INT) AS [MonsterIndex_2], CAST(0 AS INT) AS [MonsterKillCount_2], CAST(0 AS INT) AS [MonsterIndex_3], CAST(0 AS INT) AS [MonsterKillCount_3], CAST(0 AS INT) AS [MonsterIndex_4], CAST(0 AS INT) AS [MonsterKillCount_4], CAST(0 AS INT) AS [MonsterIndex_5], CAST(0 AS INT) AS [MonsterKillCount_5];
+    SELECT CAST(0 AS INT) AS [QuestIndex], CAST(0 AS INT) AS [MonsterIndex_1], CAST(0 AS INT) AS [MonsterKillCount_1], CAST(0 AS INT) AS [MonsterIndex_2], CAST(0 AS INT) AS [MonsterKillCount_2], CAST(0 AS INT) AS [MonsterIndex_3], CAST(0 AS INT) AS [MonsterKillCount_3], CAST(0 AS INT) AS [MonsterIndex_4], CAST(0 AS INT) AS [MonsterKillCount_4], CAST(0 AS INT) AS [MonsterIndex_5], CAST(0 AS INT) AS [MonsterKillCount_5] WHERE 1 = 0;
 END
 GO
 
@@ -1004,7 +1004,7 @@ CREATE PROCEDURE dbo.[IGC_LoadGuideQuestInfo]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [quest_id], CAST(0 AS INT) AS [count], CAST(0 AS INT) AS [state], CAST(0 AS BIGINT) AS [date];
+    SELECT CAST(0 AS INT) AS [quest_id], CAST(0 AS INT) AS [count], CAST(0 AS INT) AS [state], CAST(0 AS BIGINT) AS [date] WHERE 1 = 0;
 END
 GO
 
@@ -1016,7 +1016,7 @@ CREATE PROCEDURE dbo.[IGC_LoadItemBankInfo]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [bank_type], CAST(0 AS INT) AS [bank_level], CAST(0 AS INT) AS [cur_item_count];
+    SELECT CAST(0 AS INT) AS [bank_type], CAST(0 AS INT) AS [bank_level], CAST(0 AS INT) AS [cur_item_count] WHERE 1 = 0;
 END
 GO
 
@@ -1028,7 +1028,7 @@ CREATE PROCEDURE dbo.[IGC_LoadMonsterKillCountData]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [monster_id], CAST(0 AS INT) AS [kill_count];
+    SELECT CAST(0 AS INT) AS [monster_id], CAST(0 AS INT) AS [kill_count] WHERE 1 = 0;
 END
 GO
 
@@ -1040,7 +1040,7 @@ CREATE PROCEDURE dbo.[IGC_LoadMuQuestInfo]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [quest_id], CAST(0 AS INT) AS [state], CAST(0 AS INT) AS [objective], CAST(0 AS BIGINT) AS [date];
+    SELECT CAST(0 AS INT) AS [quest_id], CAST(0 AS INT) AS [state], CAST(0 AS INT) AS [objective], CAST(0 AS BIGINT) AS [date] WHERE 1 = 0;
 END
 GO
 
@@ -1101,7 +1101,7 @@ CREATE PROCEDURE dbo.[IGC_MonsterSoulConverterSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS INT) AS [ItemStatus], CAST(0 AS BIGINT) AS [SerialCode], CAST(0 AS INT) AS [ConverterLevel], CAST(0 AS INT) AS [ExpireDateConvert], CAST(0 AS INT) AS [GainType1], CAST(0 AS INT) AS [GainCount1], CAST(0 AS INT) AS [GainType2], CAST(0 AS INT) AS [GainCount2], CAST(0 AS INT) AS [GainType3], CAST(0 AS INT) AS [GainCount3], CAST(0 AS INT) AS [GainType4], CAST(0 AS INT) AS [GainCount4];
+    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS INT) AS [ItemStatus], CAST(0 AS BIGINT) AS [SerialCode], CAST(0 AS INT) AS [ConverterLevel], CAST(0 AS INT) AS [ExpireDateConvert], CAST(0 AS INT) AS [GainType1], CAST(0 AS INT) AS [GainCount1], CAST(0 AS INT) AS [GainType2], CAST(0 AS INT) AS [GainCount2], CAST(0 AS INT) AS [GainType3], CAST(0 AS INT) AS [GainCount3], CAST(0 AS INT) AS [GainType4], CAST(0 AS INT) AS [GainCount4] WHERE 1 = 0;
 END
 GO
 
@@ -1166,7 +1166,7 @@ CREATE PROCEDURE dbo.[IGC_MuunConditionInfoGetLoad]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [SlotIndex], CAST(0 AS INT) AS [ConditionType], CAST(0 AS INT) AS [Value];
+    SELECT CAST(0 AS INT) AS [SlotIndex], CAST(0 AS INT) AS [ConditionType], CAST(0 AS INT) AS [Value] WHERE 1 = 0;
 END
 GO
 
@@ -1209,7 +1209,7 @@ CREATE PROCEDURE dbo.[IGC_MuunPeriodSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [ItemType], CAST(0 AS BIGINT) AS [Serial], CAST(0 AS BIGINT) AS [ExpireDateConvert];
+    SELECT CAST(0 AS INT) AS [ItemType], CAST(0 AS BIGINT) AS [Serial], CAST(0 AS BIGINT) AS [ExpireDateConvert] WHERE 1 = 0;
 END
 GO
 
@@ -1255,7 +1255,7 @@ CREATE PROCEDURE dbo.[IGC_PentagramInfoSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [JewelIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [ItemIndex], CAST(0 AS INT) AS [MainAttribute], CAST(0 AS INT) AS [JewelLevel], CAST(0 AS INT) AS [Rank1], CAST(0 AS INT) AS [Rank1Level], CAST(0 AS INT) AS [Rank2], CAST(0 AS INT) AS [Rank2Level], CAST(0 AS INT) AS [Rank3], CAST(0 AS INT) AS [Rank3Level], CAST(0 AS INT) AS [Rank4], CAST(0 AS INT) AS [Rank4Level], CAST(0 AS INT) AS [Rank5], CAST(0 AS INT) AS [Rank5Level], CAST(0 AS INT) AS [SetOption];
+    SELECT CAST(0 AS INT) AS [JewelIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [ItemIndex], CAST(0 AS INT) AS [MainAttribute], CAST(0 AS INT) AS [JewelLevel], CAST(0 AS INT) AS [Rank1], CAST(0 AS INT) AS [Rank1Level], CAST(0 AS INT) AS [Rank2], CAST(0 AS INT) AS [Rank2Level], CAST(0 AS INT) AS [Rank3], CAST(0 AS INT) AS [Rank3Level], CAST(0 AS INT) AS [Rank4], CAST(0 AS INT) AS [Rank4Level], CAST(0 AS INT) AS [Rank5], CAST(0 AS INT) AS [Rank5Level], CAST(0 AS INT) AS [SetOption] WHERE 1 = 0;
 END
 GO
 
@@ -1270,7 +1270,7 @@ CREATE PROCEDURE dbo.[IGC_PentagramInfoSelectOne]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [JewelIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [ItemIndex], CAST(0 AS INT) AS [MainAttribute], CAST(0 AS INT) AS [JewelLevel], CAST(0 AS INT) AS [SetOption];
+    SELECT CAST(0 AS INT) AS [JewelIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [ItemIndex], CAST(0 AS INT) AS [MainAttribute], CAST(0 AS INT) AS [JewelLevel], CAST(0 AS INT) AS [SetOption] WHERE 1 = 0;
 END
 GO
 
@@ -1599,7 +1599,7 @@ CREATE PROCEDURE dbo.[IGC_SetSelectMuRummy]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [mTotalScore], CAST(0 AS INT) AS [mGameType], CAST(0 AS INT) AS [mSPUseCnt], CAST(0 AS INT) AS [mColor], CAST(0 AS INT) AS [mNumber], CAST(0 AS INT) AS [mPosition], CAST(0 AS INT) AS [mStatus], CAST(0 AS INT) AS [mSequence];
+    SELECT CAST(0 AS INT) AS [mTotalScore], CAST(0 AS INT) AS [mGameType], CAST(0 AS INT) AS [mSPUseCnt], CAST(0 AS INT) AS [mColor], CAST(0 AS INT) AS [mNumber], CAST(0 AS INT) AS [mPosition], CAST(0 AS INT) AS [mStatus], CAST(0 AS INT) AS [mSequence] WHERE 1 = 0;
 END
 GO
 
@@ -1660,7 +1660,7 @@ CREATE PROCEDURE dbo.[IGC_WingCoreInfoSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [CoreIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [CoreLevel], CAST(0 AS INT) AS [Option1], CAST(0 AS INT) AS [Option2];
+    SELECT CAST(0 AS INT) AS [CoreIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [CoreLevel], CAST(0 AS INT) AS [Option1], CAST(0 AS INT) AS [Option2] WHERE 1 = 0;
 END
 GO
 
@@ -1675,7 +1675,7 @@ CREATE PROCEDURE dbo.[IGC_WingCoreInfoSelectOne]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [CoreIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [CoreLevel], CAST(0 AS INT) AS [Option1], CAST(0 AS INT) AS [Option2];
+    SELECT CAST(0 AS INT) AS [CoreIndex], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [CoreLevel], CAST(0 AS INT) AS [Option1], CAST(0 AS INT) AS [Option2] WHERE 1 = 0;
 END
 GO
 

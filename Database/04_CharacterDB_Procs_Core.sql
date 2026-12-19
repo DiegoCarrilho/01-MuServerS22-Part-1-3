@@ -860,13 +860,30 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseChkLimitedCnt', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseChkLimitedCnt];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseChkLimitedCnt]
-    @p1 VARCHAR(128) = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 INT = NULL
+    @AccountID VARCHAR(10),
+    @Name      VARCHAR(10),
+    @GCType    INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    RETURN 0;
+
+    DECLARE @MaxCnt INT = CASE WHEN @GCType = 4 THEN 150 ELSE 50 END;
+
+    ;WITH Ranked AS
+    (
+        SELECT Id,
+               ROW_NUMBER() OVER (ORDER BY ReceiveDate DESC, Id DESC) AS rn
+        FROM dbo.IGC_GremoryCase
+        WHERE AccountID = @AccountID
+          AND StorageType = @GCType
+          AND UsedFlag = 0
+          AND (@GCType = 1 OR Name = @Name)
+    )
+    UPDATE gc
+    SET gc.UsedFlag = 3
+    FROM dbo.IGC_GremoryCase AS gc
+    INNER JOIN Ranked AS r ON r.Id = gc.Id
+    WHERE r.rn > @MaxCnt;
 END
 GO
 
@@ -874,19 +891,32 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseDelete', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseDelete];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseDelete]
-    @p1 INT = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 VARCHAR(128) = NULL,
-    @p4 INT = NULL,
-    @p5 INT = NULL,
-    @p6 INT = NULL,
-    @p7 INT = NULL,
-    @p8 INT = NULL,
-    @p9 INT = NULL
+    @GCType          INT,
+    @AccountID       VARCHAR(10),
+    @Name            VARCHAR(10),
+    @ItemType        INT,
+    @ItemIndex       INT,
+    @Level           INT,
+    @Serial          BIGINT,
+    @RecvDateConvert BIGINT,
+    @UsedInfo        INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [GCType], CAST(0 AS INT) AS [GiveType], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [ItemIndex], CAST(0 AS INT) AS [Level], CAST(0 AS INT) AS [ItemDur], CAST(0 AS INT) AS [Skill], CAST(0 AS INT) AS [Luck], CAST(0 AS INT) AS [Opt], CAST(0 AS INT) AS [SetOpt], CAST(0 AS INT) AS [ItemOptionEx], CAST(0 AS INT) AS [ItemJOHOption], CAST(0 AS INT) AS [NewOpt], CAST(0 AS INT) AS [BonusSocketOpt], CAST(0 AS INT) AS [SocketOpt1], CAST(0 AS INT) AS [SocketOpt2], CAST(0 AS INT) AS [SocketOpt3], CAST(0 AS INT) AS [SocketOpt4], CAST(0 AS INT) AS [SocketOpt5], CAST(0 AS INT) AS [OptSlot1], CAST(0 AS INT) AS [OptSlot2], CAST(0 AS INT) AS [OptSlot3], CAST(0 AS INT) AS [Serial], CAST(0 AS BIGINT) AS [RecvDateConvert], CAST(0 AS BIGINT) AS [RecvExpireDateConvert], CAST(0 AS BIGINT) AS [ItemExpireDateConvert], CAST(0 AS BIGINT) AS [ItemSerial];
+
+    UPDATE TOP (1) dbo.IGC_GremoryCase
+    SET UsedFlag = ISNULL(@UsedInfo, 2)
+    WHERE AccountID = @AccountID
+      AND StorageType = @GCType
+      AND (@GCType = 1 OR Name = @Name)
+      AND ItemType = @ItemType
+      AND ItemIndex = @ItemIndex
+      AND ItemLevel = @Level
+      AND Serial = @Serial
+      AND ReceiveDate = @RecvDateConvert
+      AND UsedFlag = 0;
+
+    SELECT CAST(0 AS INT) AS Result;
 END
 GO
 
@@ -894,13 +924,21 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseGetCnt', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseGetCnt];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseGetCnt]
-    @p1 VARCHAR(128) = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 INT = NULL
+    @AccountID VARCHAR(10),
+    @Name      VARCHAR(10),
+    @GCType    INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [EmptySpace];
+
+    DECLARE @MaxCnt INT = CASE WHEN @GCType = 4 THEN 150 ELSE 50 END;
+
+    SELECT CAST(CASE WHEN @MaxCnt - COUNT(*) > 0 THEN @MaxCnt - COUNT(*) ELSE 0 END AS INT) AS [EmptySpace]
+    FROM dbo.IGC_GremoryCase
+    WHERE AccountID = @AccountID
+      AND StorageType = @GCType
+      AND UsedFlag = 0
+      AND (@GCType = 1 OR Name = @Name);
 END
 GO
 
@@ -908,41 +946,65 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseInsert', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseInsert];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseInsert]
-    @p1 INT = NULL,
-    @p2 INT = NULL,
-    @p3 VARCHAR(128) = NULL,
-    @p4 VARCHAR(128) = NULL,
-    @p5 INT = NULL,
-    @p6 INT = NULL,
-    @p7 INT = NULL,
-    @p8 INT = NULL,
-    @p9 INT = NULL,
-    @p10 INT = NULL,
-    @p11 INT = NULL,
-    @p12 INT = NULL,
-    @p13 INT = NULL,
-    @p14 INT = NULL,
-    @p15 INT = NULL,
-    @p16 INT = NULL,
-    @p17 INT = NULL,
-    @p18 INT = NULL,
-    @p19 INT = NULL,
-    @p20 INT = NULL,
-    @p21 INT = NULL,
-    @p22 INT = NULL,
-    @p23 INT = NULL,
-    @p24 INT = NULL,
-    @p25 BIGINT = NULL,
-    @p26 INT = NULL,
-    @p27 INT = NULL,
-    @p28 BIGINT = NULL,
-    @p29 BIGINT = NULL,
-    @p30 BIGINT = NULL,
-    @p31 BIGINT = NULL
+    @GCType                INT,
+    @GiveType              INT,
+    @AccountID             VARCHAR(10),
+    @Name                  VARCHAR(10),
+    @ItemType              INT,
+    @ItemIndex             INT,
+    @Level                 INT,
+    @ItemDur               INT,
+    @Skill                 INT,
+    @Luck                  INT,
+    @Opt                   INT,
+    @SetOpt                INT,
+    @ItemOptionEx          INT,
+    @ItemJOHOption         INT,
+    @NewOpt                INT,
+    @BonusSocketOpt        INT,
+    @SocketOpt1            INT,
+    @SocketOpt2            INT,
+    @SocketOpt3            INT,
+    @SocketOpt4            INT,
+    @SocketOpt5            INT,
+    @OptSlot1              INT,
+    @OptSlot2              INT,
+    @OptSlot3              INT,
+    @Serial                BIGINT,
+    @RecvExpirePeriod      BIGINT,
+    @ItemExpirePeriod      BIGINT,
+    @RecvDateConvert       BIGINT,
+    @RecvExpireDateConvert BIGINT,
+    @ItemExpireDateConvert BIGINT,
+    @ItemSerial            BIGINT
 AS
 BEGIN
     SET NOCOUNT ON;
-    RETURN 0;
+
+    INSERT INTO dbo.IGC_GremoryCase
+    (
+        AccountID, Name, StorageType, RewardSource,
+        ItemType, ItemIndex, ItemLevel, ItemDur,
+        ItemSkill, ItemLuck, ItemOpt, ItemSet,
+        ItemOptEx, ItemJoH, NewOpt, ItemBonus,
+        SocketOpt1, SocketOpt2, SocketOpt3, SocketOpt4, SocketOpt5,
+        OptSlot1, OptSlot2, OptSlot3,
+        Serial, RecvExpirePeriod, ItemExpirePeriod,
+        ReceiveDate, ExpireDate, ItemExpireDate, ItemSerial, UsedFlag
+    )
+    VALUES
+    (
+        @AccountID, @Name, @GCType, @GiveType,
+        @ItemType, @ItemIndex, @Level, @ItemDur,
+        @Skill, @Luck, @Opt, @SetOpt,
+        @ItemOptionEx, @ItemJOHOption, @NewOpt, @BonusSocketOpt,
+        @SocketOpt1, @SocketOpt2, @SocketOpt3, @SocketOpt4, @SocketOpt5,
+        @OptSlot1, @OptSlot2, @OptSlot3,
+        @Serial, @RecvExpirePeriod, @ItemExpirePeriod,
+        @RecvDateConvert, @RecvExpireDateConvert, @ItemExpireDateConvert, @ItemSerial, 0
+    );
+
+    SELECT CAST(0 AS INT) AS Result;
 END
 GO
 
@@ -950,19 +1012,32 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseItemRecv', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseItemRecv];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseItemRecv]
-    @p1 INT = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 VARCHAR(128) = NULL,
-    @p4 INT = NULL,
-    @p5 INT = NULL,
-    @p6 INT = NULL,
-    @p7 INT = NULL,
-    @p8 INT = NULL,
-    @p9 INT = NULL
+    @GCType          INT,
+    @AccountID       VARCHAR(10),
+    @Name            VARCHAR(10),
+    @ItemType        INT,
+    @ItemIndex       INT,
+    @Level           INT,
+    @Serial          BIGINT,
+    @RecvDateConvert BIGINT,
+    @UsedInfo        INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    RETURN 0;
+
+    UPDATE TOP (1) dbo.IGC_GremoryCase
+    SET UsedFlag = ISNULL(@UsedInfo, 1)
+    WHERE AccountID = @AccountID
+      AND StorageType = @GCType
+      AND (@GCType = 1 OR Name = @Name)
+      AND ItemType = @ItemType
+      AND ItemIndex = @ItemIndex
+      AND ItemLevel = @Level
+      AND Serial = @Serial
+      AND ReceiveDate = @RecvDateConvert
+      AND UsedFlag = 0;
+
+    SELECT CAST(CASE WHEN @@ROWCOUNT > 0 THEN 0 ELSE 1 END AS INT) AS Result;
 END
 GO
 
@@ -970,13 +1045,48 @@ IF OBJECT_ID(N'dbo.IGC_GremoryCaseSelect', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GremoryCaseSelect];
 GO
 CREATE PROCEDURE dbo.[IGC_GremoryCaseSelect]
-    @p1 VARCHAR(128) = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 INT = NULL
+    @AccountID VARCHAR(10),
+    @Name      VARCHAR(10),
+    @GCType    INT
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [GremoryCaseIndex], CAST(0 AS BIGINT) AS [ItemSerial];
+
+    SELECT
+        CAST(ROW_NUMBER() OVER (ORDER BY Id ASC) - 1 AS INT) AS [GremoryCaseIndex],
+        CAST(StorageType AS INT) AS [GCType],
+        CAST(RewardSource AS INT) AS [GiveType],
+        CAST(ItemType AS INT) AS [ItemType],
+        CAST(ItemIndex AS INT) AS [ItemIndex],
+        CAST(ItemLevel AS INT) AS [Level],
+        CAST(ItemDur AS INT) AS [ItemDur],
+        CAST(ItemSkill AS INT) AS [Skill],
+        CAST(ItemLuck AS INT) AS [Luck],
+        CAST(ItemOpt AS INT) AS [Opt],
+        CAST(ItemSet AS INT) AS [SetOpt],
+        CAST(ItemOptEx AS INT) AS [ItemOptionEx],
+        CAST(ItemJoH AS INT) AS [ItemJOHOption],
+        CAST(NewOpt AS INT) AS [NewOpt],
+        CAST(ItemBonus AS INT) AS [BonusSocketOpt],
+        CAST(SocketOpt1 AS INT) AS [SocketOpt1],
+        CAST(SocketOpt2 AS INT) AS [SocketOpt2],
+        CAST(SocketOpt3 AS INT) AS [SocketOpt3],
+        CAST(SocketOpt4 AS INT) AS [SocketOpt4],
+        CAST(SocketOpt5 AS INT) AS [SocketOpt5],
+        CAST(OptSlot1 AS INT) AS [OptSlot1],
+        CAST(OptSlot2 AS INT) AS [OptSlot2],
+        CAST(OptSlot3 AS INT) AS [OptSlot3],
+        CAST(Serial AS BIGINT) AS [Serial],
+        CAST(ReceiveDate AS BIGINT) AS [RecvDateConvert],
+        CAST(ExpireDate AS BIGINT) AS [RecvExpireDateConvert],
+        CAST(ItemExpireDate AS BIGINT) AS [ItemExpireDateConvert],
+        CAST(ItemSerial AS BIGINT) AS [ItemSerial]
+    FROM dbo.IGC_GremoryCase
+    WHERE AccountID = @AccountID
+      AND StorageType = @GCType
+      AND UsedFlag = 0
+      AND (@GCType = 1 OR Name = @Name)
+    ORDER BY Id ASC;
 END
 GO
 
@@ -1162,7 +1272,7 @@ CREATE PROCEDURE dbo.[IGC_LuckyItemSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS BIGINT) AS [ItemSerial], CAST(0 AS INT) AS [DurabilitySmall];
+    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS BIGINT) AS [ItemSerial], CAST(0 AS INT) AS [DurabilitySmall] WHERE 1 = 0;
 END
 GO
 
@@ -1200,7 +1310,7 @@ CREATE PROCEDURE dbo.[IGC_MineSystem_Select_UPTUserInfo]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST('' AS VARCHAR(64)) AS [CharacterName], CAST(0 AS INT) AS [TwinkleType], CAST(0 AS INT) AS [CurrentStage];
+    SELECT CAST('' AS VARCHAR(64)) AS [CharacterName], CAST(0 AS INT) AS [TwinkleType], CAST(0 AS INT) AS [CurrentStage] WHERE 1 = 0;
 END
 GO
 
@@ -1273,7 +1383,7 @@ CREATE PROCEDURE dbo.[IGC_PeriodBuffSelect]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [BuffIndex], CAST(0 AS INT) AS [EffectType1], CAST(0 AS INT) AS [EffectType2], CAST(0 AS INT) AS [ExpireDate];
+    SELECT CAST(0 AS INT) AS [BuffIndex], CAST(0 AS INT) AS [EffectType1], CAST(0 AS INT) AS [EffectType2], CAST(0 AS INT) AS [ExpireDate] WHERE 1 = 0;
 END
 GO
 
@@ -1302,7 +1412,7 @@ CREATE PROCEDURE dbo.[IGC_PeriodItemExpiredItemSelectEx]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS BIGINT) AS [SerialCode];
+    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS BIGINT) AS [SerialCode] WHERE 1 = 0;
 END
 GO
 
@@ -1337,7 +1447,7 @@ CREATE PROCEDURE dbo.[IGC_PeriodItemSelectEx]
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [EffectType1], CAST(0 AS INT) AS [EffectType2], CAST(0 AS INT) AS [OptionType], CAST(0 AS BIGINT) AS [SerialCode], CAST(0 AS BIGINT) AS [BuyDateConvert], CAST(0 AS BIGINT) AS [ExpireDateConvert];
+    SELECT CAST(0 AS INT) AS [ItemCode], CAST(0 AS INT) AS [ItemType], CAST(0 AS INT) AS [EffectType1], CAST(0 AS INT) AS [EffectType2], CAST(0 AS INT) AS [OptionType], CAST(0 AS BIGINT) AS [SerialCode], CAST(0 AS BIGINT) AS [BuyDateConvert], CAST(0 AS BIGINT) AS [ExpireDateConvert] WHERE 1 = 0;
 END
 GO
 

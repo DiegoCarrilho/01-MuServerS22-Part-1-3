@@ -727,15 +727,56 @@ BEGIN
         ItemOptEx   TINYINT        NOT NULL CONSTRAINT DF_GC_IOptEx DEFAULT (0),
         ItemSocket  VARBINARY(16)  NULL,
         ItemBonus   TINYINT        NOT NULL CONSTRAINT DF_GC_IBonus DEFAULT (255),
+        NewOpt      INT            NOT NULL CONSTRAINT DF_GC_NewOpt DEFAULT (0),
+        SocketOpt1  TINYINT        NOT NULL CONSTRAINT DF_GC_Sock1 DEFAULT (255),
+        SocketOpt2  TINYINT        NOT NULL CONSTRAINT DF_GC_Sock2 DEFAULT (255),
+        SocketOpt3  TINYINT        NOT NULL CONSTRAINT DF_GC_Sock3 DEFAULT (255),
+        SocketOpt4  TINYINT        NOT NULL CONSTRAINT DF_GC_Sock4 DEFAULT (255),
+        SocketOpt5  TINYINT        NOT NULL CONSTRAINT DF_GC_Sock5 DEFAULT (255),
+        OptSlot1    TINYINT        NOT NULL CONSTRAINT DF_GC_OptS1 DEFAULT (255),
+        OptSlot2    TINYINT        NOT NULL CONSTRAINT DF_GC_OptS2 DEFAULT (255),
+        OptSlot3    TINYINT        NOT NULL CONSTRAINT DF_GC_OptS3 DEFAULT (255),
+        Serial      BIGINT         NOT NULL CONSTRAINT DF_GC_Serial DEFAULT (0),
+        RecvExpirePeriod BIGINT    NOT NULL CONSTRAINT DF_GC_RecvExpP DEFAULT (0),
+        ItemExpirePeriod BIGINT    NOT NULL CONSTRAINT DF_GC_ItemExpP DEFAULT (0),
         ItemSerial  BIGINT         NOT NULL CONSTRAINT DF_GC_Ser DEFAULT (0),
         ReceiveDate BIGINT         NOT NULL CONSTRAINT DF_GC_Recv DEFAULT (0),
         ExpireDate  BIGINT         NOT NULL CONSTRAINT DF_GC_Exp DEFAULT (0),
+        ItemExpireDate BIGINT      NOT NULL CONSTRAINT DF_GC_ItemExp DEFAULT (0),
         UsedFlag    TINYINT        NOT NULL CONSTRAINT DF_GC_Used DEFAULT (0),
         CONSTRAINT PK_IGC_GremoryCase PRIMARY KEY (Id)
     );
 
     CREATE INDEX IX_IGC_GremoryCase_Acc ON dbo.IGC_GremoryCase (AccountID, Name, StorageType, UsedFlag);
 END
+GO
+
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'NewOpt') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD NewOpt INT NOT NULL CONSTRAINT DF_GC_NewOpt DEFAULT (0);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'SocketOpt1') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD SocketOpt1 TINYINT NOT NULL CONSTRAINT DF_GC_Sock1 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'SocketOpt2') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD SocketOpt2 TINYINT NOT NULL CONSTRAINT DF_GC_Sock2 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'SocketOpt3') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD SocketOpt3 TINYINT NOT NULL CONSTRAINT DF_GC_Sock3 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'SocketOpt4') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD SocketOpt4 TINYINT NOT NULL CONSTRAINT DF_GC_Sock4 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'SocketOpt5') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD SocketOpt5 TINYINT NOT NULL CONSTRAINT DF_GC_Sock5 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'OptSlot1') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD OptSlot1 TINYINT NOT NULL CONSTRAINT DF_GC_OptS1 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'OptSlot2') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD OptSlot2 TINYINT NOT NULL CONSTRAINT DF_GC_OptS2 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'OptSlot3') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD OptSlot3 TINYINT NOT NULL CONSTRAINT DF_GC_OptS3 DEFAULT (255);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'Serial') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD Serial BIGINT NOT NULL CONSTRAINT DF_GC_Serial DEFAULT (0);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'RecvExpirePeriod') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD RecvExpirePeriod BIGINT NOT NULL CONSTRAINT DF_GC_RecvExpP DEFAULT (0);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'ItemExpirePeriod') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD ItemExpirePeriod BIGINT NOT NULL CONSTRAINT DF_GC_ItemExpP DEFAULT (0);
+IF COL_LENGTH(N'dbo.IGC_GremoryCase', N'ItemExpireDate') IS NULL
+    ALTER TABLE dbo.IGC_GremoryCase ADD ItemExpireDate BIGINT NOT NULL CONSTRAINT DF_GC_ItemExp DEFAULT (0);
 GO
 
 IF OBJECT_ID(N'dbo.IGC_PeriodItem', N'U') IS NULL
