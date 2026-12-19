@@ -258,3 +258,7 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
   - `0x41` → `0x53` (`C1`: `04->01`, `08->03`, `11->13`, `20->53`, `23->50`, `24->60`, `35->07`, `50->32`, `51->14`; `C2`: `04->01`)
   - `0x26` → `0x4D` (`ServerAddress`), `0xA2` → `0xB3` (`Damage`), `0xB2` → `0xA9` (`B2Value`), `0xDF` → `0x90` (`Life`), `0xC5:05` → `0x3C:63` (`StatInfo`)
   - `ProtocolCorePost`: `0x34:0C` → `0xC1:09`, `0x34:10` → `0xC1:01`, `0x71:15` → `0x51:A0`
+- **`CAntiHack::GetNextAttackKey` / `g_iAttackKeyTable` (`zSources/ClientDLL/AntiHack.cpp`):**
+  - `GetNextAttackKey`: `0x12639E10` (`CGAttack` `0x1263AB20` envia `0x55`, 12 bytes, `dwAttackKey` em `+0x08`).
+  - `GCCharacterInfoRecv` (`0x53:03`): `0x1263C990` lê a seed em `+0x70` (`112`) para `0x1296EA68`.
+  - Tabela `g_iAttackKeyTable` em `0x12967BE8` (10×4 `int`): corrigido `[5][1]` de `0x017B686C` (`24864876`) para **`0x0178341C`** (`24654876`), igualando `zSources/GameServer/user.cpp` (`g_AttackKeyStep`) e `KeyGenerater.h` (`KEY_GENERATE_FILTER`), eliminando o dessinc `[CGAttack] dwAttackKey does not match server key`.
