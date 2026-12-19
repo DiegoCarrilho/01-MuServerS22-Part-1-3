@@ -1,8 +1,8 @@
-# MU Online — Season 22 Part 1-1 (IGC Server Suite)
+# MU Online — Season 22 Part 1-3 (IGC Server Suite)
 
-Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Season 22 Part 1-1** (`22.1.1.0`, `GAMESERVER_UPDATE=2201`), baseado na arquitetura **IGC Server Suite** (originada da base 9.5 e portada/expandida para Season 22 Part 1-1).
+Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Season 22 Part 1-3** (`MuServer/` e `MuClient/` atualizados para Part 1-3: `IGC.dll` `22.13.0+13`, `main.exe` `1.21.25.0`, `Game Launcher.exe` `1.12.1.3`), baseado na arquitetura **IGC Server Suite**. O código-fonte C++ em `zSources/` e os dumps de referência REA atuais permanecem na base `22.1.1.0` (`GAMESERVER_UPDATE=2201`) em evolução para Part 1-3.
 
-> **Observação:** Este workspace atualmente **não** contém os executáveis compilados (`.exe`) dentro de `MuServer/`. É necessário compilar os projetos em `zSources/` antes de iniciar o servidor.
+> **Observação:** Os executáveis compilados do servidor (`.exe`) ficam em `C:\MuServer\` (fora do Git). Compile via `Tools\Sync-MuServer.ps1 -Build` ou `MSBuild.exe` antes de iniciar o servidor.
 
 ---
 
@@ -21,9 +21,13 @@ Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Sea
 │   ├── ConnectServer/             # Gateway de conexão TCP/UDP e auto-update (x64/Win32, ~11 .cpp / ~15 .h)
 │   ├── ClientDLL/                 # DLL injetada no main.exe do cliente (Win32 obrigatório, ~103 .cpp / ~198 .h) + FreeType/ + _port/
 │   ├── Library/                   # Dependências vendored (Boost, Cryptopp, Glee, iniparser, lua, lua54, LuaJIT, MinHook, mpir, Pugixml, Vld)
-│   └── dump/                      # Binário de referência (IGC_dump.dll, base 0x10D10000) usado com REA para atualizar IGC_DLL.sln
+│   └── dump/                      # Binário de referência Part 1-1 (IGC_dump.dll, base 0x10CF0000) usado com REA
 │
-├── MuServer/                      # Configurações, XMLs, INIs, bancos de itens/monstros e scripts do servidor
+├── Database/                      # Scripts SQL idempotentes (00..08_*.sql) + Install-Databases.ps1
+│
+├── Tools/                         # Utilitários locais (Sync-MuServer.ps1, ServerInfoEditorCpp/)
+│
+├── MuServer/                      # Configurações, XMLs, INIs, bancos de itens/monstros e scripts S22 Part 1-3 (saída runtime: C:\MuServer\)
 │   ├── 1. DataServer/             # Configuração do DataServer principal (Regular)
 │   ├── 1. DataServer_BattleCore/  # Configuração do DataServer dedicado ao BattleCore
 │   ├── 2. ConnectServer/          # Config.ini, ServerList.xml e News.dat
@@ -37,13 +41,15 @@ Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Sea
 │   ├── GameServer_Types.txt       # Resumo oficial dos 6 tipos de GameServer
 │   └── Data/                      # Dados globais (Common.ini, MapServerInfo.xml, Items/, Monsters/, Quests/, Scripts/, Plugins/, etc.)
 │
-└── MuClient/                      # Cliente MU Online Season 22 pré-montado
-    ├── main.exe                   # Executável principal do cliente (empacotado)
-    ├── unpacked_main.exe          # Dump desempacotado (~96,22 MB) usado em dev com REA para confirmar hooks/endereços da IGC.dll (não distribuir)
-    ├── IGC.dll                    # DLL customizada compilada a partir de zSources/ClientDLL/
+└── MuClient/                      # Cliente MU Online Season 22 Part 1-3 pré-montado
+    ├── main.exe                   # Executável principal do cliente S22 Part 1-3 (1.21.25.0, empacotado)
+    ├── unpacked_main.exe          # Dump desempacotado base Part 1-1 (~96,22 MB) usado em dev com REA (pendente re-dump para 1.21.25.0; não distribuir)
+    ├── Game Launcher.exe          # Launcher do cliente S22 Part 1-3 (1.12.1.3)
+    ├── IGC.dll                    # DLL do cliente S22 Part 1-3 (22.13.0+13) — compilação local em zSources/ gera base 22.1.1.0 T4
     ├── config.ini                 # Configurações de performance, gráficos, idioma, fonte e debug Lua
     ├── freetype.dll / DSETUP.dll / awesomium_process.exe / muplayer.exe / Popup.exe
-    └── Data/Custom/Scripts/       # Scripts LuaJIT do cliente (UI/*.usc, Game/*.gsc, ExpToolTip.lsc)
+    ├── Data/World148/ & Object148/# Assets do mapa Arcana Archive (S22 Part 1-3)
+    └── Data/Custom/Scripts/       # Scripts LuaJIT do cliente (UI/*.usc, Game/*.gsc, ExpToolTip.lsc; .lua em dev)
 
 └── wiki/                          # Catálogo de engenharia reversa (.exe e .dll) para consulta rápida
     ├── INDEX.md                   # Índice geral dos binários e status de mapeamento
@@ -68,7 +74,7 @@ Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Sea
 | **IGC.GameServer** | `zSources/GameServer/GameServer.vcxproj` | `x64` | `22.1.1.0` (`GAMESERVER_UPDATE=2201`) | `IGC.GameServer.exe` (Debug) / `IGC.GameServer_R.exe` (Release) | Lógica de jogo, combate, eventos, mapas, pacotes S22 e scripts Lua 5.4.8 |
 | **IGC.DataServer** | `zSources/DataServer/DataServer.vcxproj` | `x64` | `22.1.1.0` | `IGC.DataServer.exe` | Unifica JoinServer, DataServer e ExDataServer via ODBC (SQL Server) |
 | **IGC.ConnectServer** | `zSources/ConnectServer/ConnectServer.vcxproj` | `x64` / `Win32` | `21.2.3.4 S` | `IGC.ConnectServer.exe` | Lista de servidores, balanceamento/status via UDP e protocolo de auto-update |
-| **IGC DLL** | `zSources/ClientDLL/IGC_DLL.vcxproj` | `Win32` (x86) | `22.1.1.0 T4` (S22) | `IGC.dll` | Patches no `main.exe`, protocolo S22, OpenGL/FreeType, UI customizada e LuaJIT |
+| **IGC DLL** | `zSources/ClientDLL/IGC_DLL.vcxproj` | `Win32` (x86) | `22.1.1.0 T4` (src) / `22.13.0+13` (`MuClient/IGC.dll` Part 1-3) | `IGC.dll` | Patches no `main.exe`, protocolo S22, OpenGL/FreeType, UI customizada e LuaJIT |
 
 ### Instâncias do Servidor e Portas (`MuServer/`)
 
@@ -89,9 +95,10 @@ Workspace completo de servidor, código-fonte C++ e cliente para **MU Online Sea
 
 ---
 
-## Principais Recursos (Season 22 Part 1-1)
+## Principais Recursos (Season 22 Part 1-3)
 
 - **16 Classes Jogáveis:** Dark Wizard, Dark Knight, Fairy Elf, Magic Gladiator, Dark Lord, Summoner, Rage Fighter, Grow Lancer, Rune Wizard, Slayer, Gun Crusher, Light Wizard, Lemuria Mage, Illusion Knight, **Alchemist** e **Crusader**.
+- **Novidades S22 Part 1-3 (`MuServer/` e `MuClient/`):** novo mapa **Arcana Archive** (`147_ArcanaArchive.att`, `World148`/`Object148`, `Sound/Arcana_Archive`), `LastManStandingV2.xml`, `IceWindValleyV2.xml`, `SpeedServerPlus.xml`, `SkinShop` (`SkinShop.lua`/`SkinShop.xml`/`SkinShop.sql`/`SkinShop.xdc`), `Emoji` (`Emoji.lua`/`Emoji.xml`), `VipShop.xml`, `NPC(492)_Moss.xml`, `Commands.xml`, `ConsoleText.xml`, `AllowedClientType.xml`, `DropCountLimit.xml`, `MasteryBonusOptions.xml` e `BeAttackHitLimit.xml`.
 - **Progressão e Sistemas S22:** Nível Normal até `400`, Master Level até `1400`, 4th/5th Class Quest (`4thQuestArea.xml`, `5thQuestArea.xml`), 4th Skill Tree (`SkillTree4th.cpp`), Artifact (`ArtifactSystem.cpp`), Ability Card (`AbilityCard.cpp`), Pentagram & Mastery Pentagram, Wing Core & Wing Graded Options, Earring Attribute, Harmony Option Renewal, Socket Mix, Item Decomposition, MuHelper Plus e Hunting Record.
 - **Eventos e Instâncias:** Castle Siege, Crywolf, Arca Battle, Blood Castle, Devil Square, Chaos Castle / Chaos Castle Final, Illusion Temple Renewal / League, Imperial Guardian, DoppelGanger, Labyrinth of Dimensions, Nixies Lake, God of Darkness, Season Pass, BaseBall, BombGame, JewelBingo, BlessingBox, EvoMon, MuRummy e Boss Battle.
 - **Plugins & UI Customizada (`MuServer/Data/Plugins/PluginSettings.ini`):** Painel de comandos (`F1`: Reset, Clear Inventory, OffTrade, OffLevelling, Event Timer, Add Stats, Ranking Panel, Item Bank, Daily Rewards), Câmera 3D e sistema de janelas/mapas/monstros em Lua.
@@ -130,7 +137,7 @@ O projeto utiliza **dois runtimes Lua distintos e independentes**:
 
 ### Aviso Importante sobre `OutDir` e ABI
 
-1. **Diretório de saída (`<OutDir>`) nos `.vcxproj`:** os quatro `.vcxproj` estão configurados por padrão para gravar fora deste workspace (`..\..\..\01_Files Server Test Season 22\...` e `..\..\..\00_Files Cliente Test Season 22\`), pastas que não existem aqui. Ao compilar via `MSBuild.exe`, passe `/p:OutDir="..."` apontando para as pastas locais do workspace (sempre com barra invertida `\` no final).
+1. **Diretório de saída (`<OutDir>`) nos `.vcxproj`:** os 3 projetos do servidor (`DataServer`, `ConnectServer`, `GameServer`) gravam em `C:\MuServer\` (com `<PostBuildEvent>` espelhando os `.exe` para `1. DataServer_BattleCore\` e `4..9. GameServer_*`), enquanto `IGC_DLL.vcxproj` grava em `MuClient\IGC.dll`.
 2. **`IGC.DLL` (`ClientDLL`) — Regra crítica:** compilar **sempre** para `Win32` (x86). Tanto `Debug` quanto `Release` utilizam `/MD` (`MultiThreadedDLL`) e `NDEBUG` porque o `main.exe` passa objetos `std::string` em layout Release pelos hooks. Não altere para `/MDd`. Além disso, não sobrescreva `IntDir` ao compilar `IGC_DLL.vcxproj`, pois `BuildLuaJIT.ps1` valida o caminho intermediário exato `zSources\ClientDLL\<Configuration>\LuaJIT`.
 
 ### Comandos de Build via PowerShell (`MSBuild.exe`)
@@ -138,26 +145,31 @@ O projeto utiliza **dois runtimes Lua distintos e independentes**:
 Execute a partir da raiz do workspace (`d:\WorkSpace\MuOnline\01-MuServerS22 Part 1-1`):
 
 ```powershell
-$msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
+# Compilar servidor (Release|x64) -> C:\MuServer\..., copiar dados de MuServer\ e validar SHA-256 + 9 .exe
+powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Sync-MuServer.ps1" -Build
 
-# 1. DataServer (x64)
-& $msbuild "zSources\DataServer\DataServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\1. DataServer\"
+# MSBuild direto (garantindo toolset v143)
+$msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find "MSBuild\**\Bin\MSBuild.exe" | Where-Object {
+    $root = Split-Path (Split-Path (Split-Path $_ -Parent) -Parent) -Parent
+    Get-ChildItem -Path (Join-Path $root "Microsoft\VC") -Filter "v143" -Directory -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+} | Select-Object -First 1
 
-# 2. ConnectServer (x64)
-& $msbuild "zSources\ConnectServer\ConnectServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\2. ConnectServer\"
+# 1. DataServer (x64 -> C:\MuServer\1. DataServer\ + espelho em 1. DataServer_BattleCore\)
+& $msbuild "zSources\DataServer\DataServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
 
-# 3. GameServer (x64) -> gera IGC.GameServer_R.exe em Release (ou IGC.GameServer.exe em Debug)
-& $msbuild "zSources\GameServer\GameServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64 /p:OutDir="$PWD\MuServer\3. GameServer_Regular\"
+# 2. ConnectServer (x64 -> C:\MuServer\2. ConnectServer\)
+& $msbuild "zSources\ConnectServer\ConnectServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
+
+# 3. GameServer (x64 -> C:\MuServer\3. GameServer_Regular\ + espelhos em 4..9. GameServer_*)
+& $msbuild "zSources\GameServer\GameServer.vcxproj" /m /p:Configuration=Release /p:Platform=x64
 
 # 4. ClientDLL (Win32 obrigatório) -> gera IGC.dll
 & $msbuild "zSources\ClientDLL\IGC_DLL.vcxproj" /m /p:Configuration=Release /p:Platform=Win32 /p:OutDir="$PWD\MuClient\"
 ```
 
-> Para popular todas as instâncias em `MuServer/`, copie `IGC.DataServer.exe` para `1. DataServer_BattleCore\` e `IGC.GameServer_R.exe` para `4. GameServer_Arca\`, `5. GameServer_Siege\`, `6. GameServer_Market\`, `8. GameServer_Instance\` e `9. GameServer_BattleCore\`.
-
 ### Atualização da `IGC_DLL.sln` com REA e Wiki de Binários
 
-- Os binários `zSources/dump/IGC_dump.dll` (base `0x10D10000`) e `MuClient/unpacked_main.exe` (~96,22 MB) servem como referência conjunta para atualizar, confirmar hooks/endereços/structs e manter paridade da `ClientDLL` (`zSources/IGC_DLL.sln`) utilizando o fluxo de engenharia reversa com **REA** (`reverse-engineer-anything`).
+- Os binários `zSources/dump/IGC_dump.dll` (base `0x10CF0000`, `22.1.1.0 S`) e `MuClient/unpacked_main.exe` (~96,22 MB, Part 1-1) servem como referência conjunta para atualizar, confirmar hooks/endereços/structs e manter paridade da `ClientDLL` (`zSources/IGC_DLL.sln`) utilizando o fluxo de engenharia reversa com **REA** (`reverse-engineer-anything`). Os binários atualizados do pacote Part 1-3 (`MuClient/IGC.dll` `22.13.0+13` e `MuClient/main.exe` `1.21.25.0`) ainda aguardam novo dump/validação cruzada via REA.
 - Consulte sempre [wiki/INDEX.md](wiki/INDEX.md) antes de iniciar uma análise para reaproveitar endereços, offsets, structs e hooks já localizados, e registre em `wiki/` ([wiki/IGC_DLL.md](wiki/IGC_DLL.md) e [wiki/Main_EXE.md](wiki/Main_EXE.md)) todas as novas confirmações e descobertas relacionadas a `.exe` e `.dll` seguindo [wiki/TEMPLATE.md](wiki/TEMPLATE.md).
 - Ao atualizar funções ou hooks em `zSources/ClientDLL/`, confirme o alvo em `MuClient/unpacked_main.exe`, mantenha os comentários com os endereços correspondentes do dump (`// dump ...`) para rastreabilidade e valide a compilação em `Win32` (`/MD`, `NDEBUG`) via `MSBuild.exe`.
 
@@ -171,10 +183,10 @@ Antes de rodar o servidor em ambiente real ou de testes, revise os seguintes pla
    - `MuServer/1. DataServer/config.ini` (`ChatServerIP`)
    - `MuServer/2. ConnectServer/ServerList.xml` (`IP="..."`)
    - `MuServer/Data/MapServerInfo.xml` (`IP="..."`)
-2. **Banco de Dados SQL Server (`SQL_INSTANCE\IP`, `DB_USER`, `DB_PASSWD`):** configure em:
-   - `MuServer/1. DataServer/config.ini`
-   - `MuServer/1. DataServer_BattleCore/config.ini`
-   - `MuServer/7. ChatServer/config.ini` *(salvar em **UTF-8 sem BOM**)*
+2. **Banco de Dados SQL Server (`SQL_INSTANCE\IP`, `DB_USER`, `DB_PASSWD`, `Driver`):**
+   - Crie os bancos executando `Database\Install-Databases.ps1` (e os scripts opcionais `CoinExchange.sql` / `SkinShop.sql` em `MuServer/Data/Plugins/LuaAPI/SQL Scripts/`).
+   - Configure credenciais (e opcionalmente `Driver =` para forçar o driver ODBC) em `MuServer/1. DataServer/config.ini`, `MuServer/1. DataServer_BattleCore/config.ini` e `MuServer/7. ChatServer/config.ini` *(salvar em **UTF-8 sem BOM**)*.
+   - Em `1. DataServer/config.ini` e `1. DataServer_BattleCore/config.ini`, `AutoCreateAccount = 1` habilita criação automática de contas no primeiro login (use `0` em produção).
 3. **Versão e Serial do Cliente:** mantenha `ClientVersion = 1.00.00` e `ClientSerial = PoweredByIGCN800` em `MuServer/Data/Common.ini` sincronizados com o `ServerInfo.bmd` do cliente.
 4. **Chaves de Script Lua (`MuServer/Data/Plugins/PluginSettings.ini`):** configure `LuaUIScriptKey` e `LuaGameScriptKey` (32 caracteres) com as mesmas chaves usadas para criptografar os `.usc` e `.gsc` do cliente. Em produção, defina `ClientDevMode = 0` e limpe `DevModeAccounts`.
 5. **Regra de XML:** os arquivos XML da suíte IGCN não toleram comentários dentro de tags (`STRICTLY NO COMMENTS INSIDE TAGS`).

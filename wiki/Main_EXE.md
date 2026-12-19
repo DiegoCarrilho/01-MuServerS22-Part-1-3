@@ -1,14 +1,14 @@
 # Main_EXE (`MuClient/main.exe`)
 
-Catálogo de endereços, estruturas, offsets e pontos de hook do executável principal do cliente **MU Online Season 22 Part 1-1**.
+Catálogo de endereços, estruturas, offsets e pontos de hook do executável principal do cliente **MU Online Season 22 Part 1-3** (endereços confirmados abaixo referem-se ao dump `unpacked_main.exe` da base Part 1-1).
 
 ---
 
 ## Metadados do Binário
 
-- **Arquivo empacotado (produção):** `MuClient/main.exe` (36.896.608 bytes / ~35,19 MB)
-- **Arquivo desempacotado (alvo REA):** `MuClient/unpacked_main.exe` (100.895.232 bytes / ~96,22 MB) — **use este arquivo no REA** para confirmar endereços, prólogos, structs, vtables, hooks e patches aplicados pela `IGC.dll` (`zSources/ClientDLL/`)
-- **Versão / Build:** Season 22 Part 1-1 (`2245:` em `0x0205DFF8`, serial `IB7754Ie0fWROsA9` em `0x0205E000`)
+- **Arquivo empacotado (produção — S22 Part 1-3):** `MuClient/main.exe` (`1.21.25.0`, 36.819.296 bytes / ~35,11 MB)
+- **Arquivo desempacotado (alvo REA atual — base Part 1-1):** `MuClient/unpacked_main.exe` (100.895.232 bytes / ~96,22 MB) — os endereços e hooks confirmados abaixo vêm deste dump (`22.1.1.0`); pendente unpack e revalidação via REA para o `main.exe` `1.21.25.0`
+- **Versão / Build:** S22 Part 1-3 (`MuClient/main.exe` `1.21.25.0`) / dump REA base Part 1-1 (`2245:` em `0x0205DFF8`, serial `IB7754Ie0fWROsA9` em `0x0205E000`)
 - **Arquitetura / ABI:** `Win32` (x86), `ImageBase = 0x00400000`, `EntryPointVA = 0x016FA6C0`, ABI Release `/MD` (passa `std::string` em layout Release para hooks da `IGC.dll`). No dump desempacotado, a `IGC.dll` live estava carregada em `0x10F10000` (delta `+0x220000` sobre `zSources/dump/IGC_dump.dll`).
 - **Proteção:** O `main.exe` inicia empacotado/protegido e realiza unpack em memória antes da inicialização completa (`WinMain`). `unpacked_main.exe` é o dump desempacotado para análise estática no REA.
 

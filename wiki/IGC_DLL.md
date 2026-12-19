@@ -1,14 +1,15 @@
 # IGC_DLL (`IGC.dll` ↔ `zSources/dump/IGC_dump.dll`)
 
-Catálogo de endereços, objetos globais e inicialização da DLL do cliente **Season 22 Part 1-1**.
+Catálogo de endereços, objetos globais e inicialização da DLL do cliente **Season 22 Part 1-3** (mapeamento REA atual baseado no dump `22.1.1.0` / Part 1-1).
 
 ---
 
 ## Metadados do Binário
 
-- **Binário de referência (DLL):** `zSources/dump/IGC_dump.dll` (~30 MB)
-- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (~96,22 MB) — todos os hooks, patches e endereços do cliente referenciados pela `IGC.dll` devem ser confirmados via REA neste executável e registrados de forma cruzada em [Main_EXE.md](Main_EXE.md)
-- **Versão / Build:** `22.1.1.0 T4`
+- **Binário entregue (S22 Part 1-3):** `MuClient/IGC.dll` (`22.13.0+13`, 13.613.584 bytes) — ainda não re-dumpado/re-analisado no REA
+- **Binário de referência (DLL / dump REA atual):** `zSources/dump/IGC_dump.dll` (~30 MB, `22.1.1.0 S` / `T4` — base Part 1-1)
+- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (~96,22 MB, dump Part 1-1) — todos os hooks, patches e endereços do cliente referenciados pela `IGC.dll` devem ser confirmados via REA neste executável e registrados de forma cruzada em [Main_EXE.md](Main_EXE.md)
+- **Versão / Build:** `22.13.0+13` (pacote `MuClient/` Part 1-3) / `22.1.1.0 T4` (`22.1.1.0 S` no dump REA e código-fonte `zSources/ClientDLL/`)
 - **Arquitetura / ABI:** `Win32` (x86), `/MD` (`MultiThreadedDLL`), `NDEBUG` (obrigatório para compatibilidade de `std::string` com `main.exe`)
 - **Image Base (atual `zSources/dump/IGC_dump.dll`):** `0x10CF0000` (SHA-256 `66cd5bb4253e0194d174679cc53c71f2640878fdfaf23c61ca37a7cbf46dc155`, 30.047.744 bytes)
   - *Nota sobre bases:* o código-fonte anterior citava um dump com base `0x10D10000` (`+0x20000` / ~`-0x1E000` conforme build). O `IGC_dump.dll` atual no repositório tem base `0x10CF0000` (`?Init@@YAHXZ` em `0x10D53560`, RVA `0x63560`), e no `MuClient/unpacked_main.exe` a `IGC.dll` live estava carregada em `0x10F10000` (`+0x220000` sobre `0x10CF0000`).

@@ -7,7 +7,7 @@ Catálogo de endereços de referência S22 e pontos-chave do **GameServer** (`zS
 ## Metadados do Binário
 
 - **Projeto C++:** `zSources/GameServer/GameServer.vcxproj` (`zSources/GameServer.sln`)
-- **Versão / Build:** `22.1.1.0` (`GAMESERVER_UPDATE=2201`)
+- **Versão / Build:** `22.1.1.0` (`GAMESERVER_UPDATE=2201`) — *dados/configs em `MuServer/` atualizados para **Season 22 Part 1-3**, enquanto o projeto C++ permanece na base `22.1.1.0`*
 - **Arquitetura / ABI:** `x64`, `/MT`, CallingConvention `FastCall` (`/Gr`), Lua `5.4.8` compilada embutida (`lua54_lib.c`)
 - **Referência de dump citada nos fontes:** `IGC.GameServer_R_dump.exe` (S22, endereços `0x140...`)
 

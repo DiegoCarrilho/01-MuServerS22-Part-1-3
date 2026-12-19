@@ -1,6 +1,6 @@
 # AGENTS.md — Guia para Agentes de IA
 
-Instruções operacionais e invariantes técnicos para trabalhar no workspace **MU Online Season 22 Part 1-1 (IGC Server Suite)**.
+Instruções operacionais e invariantes técnicos para trabalhar no workspace **MU Online Season 22 Part 1-3 (IGC Server Suite)** (`MuServer/` e `MuClient/` atualizados para Part 1-3; `zSources/` e os dumps REA atuais permanecem na base `22.1.1.0` / Part 1-1 pendentes de porting/re-dump).
 
 ---
 
@@ -11,7 +11,7 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 - **Escopo de buscas (`rg` / `Get-ChildItem`):** ao pesquisar texto/código no repositório, ignore diretórios de assets binários e bibliotecas de terceiros para evitar ruído e estouro de contexto:
   - Excluir de buscas textuais: `MuClient/Data/` (exceto `MuClient/Data/Custom/Scripts/`), `zSources/Library/` e `zSources/dump/` (binário PE de ~30 MB — não o remova nem o ignore em análises via REA).
 - **Binários de referência, porting e runtime sem código-fonte:**
-  - `zSources/dump/IGC_dump.dll` (dump da `IGC.dll` S22 `22.1.1.0 T4`, image base `0x10D10000`) e `MuClient/unpacked_main.exe` (~96,22 MB, dump desempacotado de `MuClient/main.exe`) são os **binários de referência ativos** usados via **REA** (`reverse-engineer-anything`) para analisar, confirmar e atualizar o código-fonte de `zSources/IGC_DLL.sln` (`zSources/ClientDLL/`).
+  - `zSources/dump/IGC_dump.dll` (dump REA atual base Part 1-1: `22.1.1.0 S` / `T4`, image base `0x10CF0000`) e `MuClient/unpacked_main.exe` (~96,22 MB, dump desempacotado base Part 1-1) são os **binários de referência atuais** usados via **REA** (`reverse-engineer-anything`) para analisar, confirmar e atualizar o código-fonte de `zSources/IGC_DLL.sln` (`zSources/ClientDLL/`). Os binários entregues no pacote S22 Part 1-3 (`MuClient/IGC.dll` `22.13.0+13` e `MuClient/main.exe` `1.21.25.0`) ainda aguardam novo dump e validação cruzada via REA.
   - `zSources/GameServer/_port/` (`callgraph/`, `tools/`) e `zSources/ClientDLL/_port/` (`tools/`) são artefatos auxiliares de porting/engenharia reversa. Nem eles nem `zSources/dump/IGC_dump.dll` ou `MuClient/unpacked_main.exe` devem ser empacotados/distribuídos no cliente final de produção (`MuClient/` de entrega aos jogadores).
   - `wiki/` é a **base de conhecimento persistente** de todos os `.exe` e `.dll` (endereços, offsets, structs, hooks e evidências REA). Sempre inclua e priorize `wiki/` nas buscas de engenharia reversa, e não a empacote em produção.
   - `MuServer/7. ChatServer/` contém apenas runtime/configuração (`config.ini`, `Data/`); **não há** código-fonte do ChatServer em `zSources/`.
@@ -29,13 +29,13 @@ Instruções operacionais e invariantes técnicos para trabalhar no workspace **
 | **DataServer (x64)** | `zSources/DataServer/` | `DataServer.cpp`, `Config.cpp`, `ProtocolCore.cpp`, `DSprotocol.cpp`, `DSprotocol2.cpp`, `DSprotocolExt*.cpp`, `EDSprotocol.cpp`, `Sprotocol.cpp`, `Fprotocol.cpp`, `Query.cpp` |
 | **ConnectServer** | `zSources/ConnectServer/` | `ConnectServer.cpp`, `protocol.cpp`, `ServerData.cpp`, `Config.cpp`, `IOCP.cpp`, `wsUdp.cpp` |
 | **ClientDLL (Win32)** | `zSources/ClientDLL/` | `dllmain.cpp`, `MainPatch.cpp`, `ProtocolParse.cpp`, `GameProtocol.cpp`, `HookManager.cpp`, `Engine.cpp`, `Config.cpp`, `ServerInfo.cpp`, `LuaManager.cpp`, `LuaGame*.cpp`, `LuaUI*.cpp`, `CustomMap.cpp`, `CustomMonster.cpp` |
-| **Dump / Referência S22** | `zSources/dump/IGC_dump.dll` | Binário de referência (base `0x10D10000`) usado com REA para atualizar `zSources/IGC_DLL.sln` (`ClientDLL`) |
-| **Main Desempacotado S22** | `MuClient/unpacked_main.exe` | Dump desempacotado do `main.exe` (~96,22 MB) usado com REA para confirmar hooks, endereços, structs e patches da `IGC.dll` |
+| **Dump / Referência S22** | `zSources/dump/IGC_dump.dll` | Dump REA base Part 1-1 (`22.1.1.0 S`, base `0x10CF0000`) usado com REA para atualizar `zSources/IGC_DLL.sln` (`ClientDLL`) |
+| **Main Desempacotado S22** | `MuClient/unpacked_main.exe` | Dump desempacotado base Part 1-1 (~96,22 MB) usado com REA (pendente re-dump para `main.exe` `1.21.25.0` Part 1-3) |
 | **Wiki de Binários (.exe/.dll)** | `wiki/` | `INDEX.md`, `TEMPLATE.md`, `IGC_DLL.md`, `Main_EXE.md`, `GameServer_EXE.md`, `DataServer_EXE.md`, `ConnectServer_EXE.md` — consultar antes do REA e atualizar a cada descoberta |
 | **Configs do Servidor** | `MuServer/` | `1. DataServer/config.ini`, `1. DataServer_BattleCore/config.ini`, `2. ConnectServer/ServerList.xml`, `2. ConnectServer/Config.ini`, `3..9. GameServer_*/GameServer.ini`, `7. ChatServer/config.ini` |
 | **Dados & Scripts Server** | `MuServer/Data/` | `Common.ini`, `MapServerInfo.xml`, `Plugins/PluginSettings.ini`, `Scripts/` (Lua 5.4.8), `Plugins/LuaAPI/` |
 | **Banco de Dados (SQL)** | `Database/` | `00..08_*.sql` + `Install-Databases.ps1` + `README.md` — scripts idempotentes SQL Server 2012+ para `MuOnline`, `Events`, `Ranking`, `BattleCore` e `Me_MuOnline` |
-| **Cliente & Scripts UI/Game** | `MuClient/` | `config.ini`, `Data/Custom/Scripts/UI/` (`.usc`), `Data/Custom/Scripts/Game/` (`.gsc`) |
+| **Cliente & Scripts UI/Game** | `MuClient/` | Cliente S22 Part 1-3 (`main.exe` `1.21.25.0`, `IGC.dll` `22.13.0+13`, `Game Launcher.exe` `1.12.1.3`), `config.ini`, `Data/Custom/Scripts/UI/` (`.usc`), `Data/Custom/Scripts/Game/` (`.gsc`) |
 
 ---
 
@@ -90,7 +90,7 @@ $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere
    - Em `zSources/ClientDLL/dllmain.cpp`, `InitThread` aguarda `MAIN_INIT_CHECK` (`0x0205DFEC`) tornar-se `0x32` (após unpack do protetor do `main.exe`) antes de chamar `Setup()`. Não remova esse aguardo nem reordene `Setup()` sem validar os hooks.
 
 2. **Protocolo de Rede Season 22:**
-   - Os opcodes C2S/S2C do Season 22 Part 1-1 foram remapeados em relação à base 9.5 — consulte `zSources/GameServer/ProtocolCodes.h` como referência canônica.
+   - Os opcodes C2S/S2C do Season 22 (base Part 1-1 em `zSources/`, dados/cliente em Part 1-3) foram remapeados em relação à base 9.5 — consulte `zSources/GameServer/ProtocolCodes.h` como referência canônica.
    - Qualquer mudança de struct ou opcode de pacote deve ser mantida em paridade estrita (tamanhos, alinhamento/packing e endianness) entre `ClientDLL`, `GameServer`, `DataServer` e `ConnectServer`.
 
 3. **Dois Runtimes Lua Incompatíveis:**
