@@ -20,6 +20,7 @@
 #define DLLCONSOLE_COLOR_TEXT		15			// dump 10D2EDAB: white
 #define DLLCONSOLE_COLOR_BACK		0			// dump 10D2EDA9: black
 #define DLLCONSOLE_MOUSE_TEXT		"[MouseX: %d MouseY: %d]"	// dump 10E8DA6C / 10E8DD70 / 10E8E0DC / 10E8E738 (the same text)
+#define DLLCONSOLE_LOG_FILE			".\\IGC_DebugConsole.txt"
 
 class Console
 {
@@ -63,6 +64,9 @@ public:
 
 private:
 	CRITICAL_SECTION m_csLock;
+#ifdef IGC_DEBUG_CONSOLE
+	FILE* m_lpLogFile;
+#endif
 };
 
 extern CDllConsole gDllConsole;	// dump 10F95F20

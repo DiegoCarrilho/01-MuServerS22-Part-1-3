@@ -225,3 +225,8 @@ As demais 66 funções com salto para `.winlice` em `0x10CF1000..0x10DA0280` já
 - **`Setup()`:** **34/34** subsistemas presentes em `zSources/ClientDLL/dllmain.cpp`.
 - **`HookManager` (`0x10D58CC0..0x10D590A0`):** **351/354** alvos únicos presentes em `zSources/ClientDLL/` (os únicos **3** ausentes são os 3 hooks `.xtt`/`.xap`/`.xbj` de `CCustomMap`).
 - **Conclusão:** não há nenhuma outra função ativa ou subsistema de gameplay/rede/UI faltando portar da `IGC_dump.dll` para `zSources/ClientDLL/`.
+
+### 5. Correção Confirmada em `CProtocolParse::RecvParse` (`0x10D5F270`, base `0x10CF0000`)
+
+- Quando `m_bHandshake == false && btHead != 0xF4` e `CheckHandshake` (`0x10D5F0E0`) retorna `false`, o dump (`0x10D5F3FD..0x10D5F407`) chama `CloseSessions()` (`0x10D5EC90`) e **prossegue diretamente** para `0x10D5F407` (sem `continue;`), permitindo que o greeting `C1 04 00 01` do `ConnectServer` chegue ao `main.exe`.
+- O `continue;` indevido em `zSources/ClientDLL/ProtocolParse.cpp` foi removido para manter paridade estrita com o dump.

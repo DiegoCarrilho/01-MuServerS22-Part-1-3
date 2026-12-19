@@ -2,6 +2,7 @@
 // DllConsole.cpp
 #include "stdafx.h"
 #include "DllConsole.h"
+#include <stdio.h>
 #include <time.h>
 
 CDllConsole gDllConsole;
@@ -108,6 +109,9 @@ void Console::SetColor(int iText, int iBack)
 CDllConsole::CDllConsole()
 {
 	this->m_lpConsole = NULL;
+#ifdef IGC_DEBUG_CONSOLE
+	this->m_lpLogFile = NULL;
+#endif
 	InitializeCriticalSection(&this->m_csLock);
 }
 
@@ -120,6 +124,14 @@ CDllConsole::~CDllConsole()
 
 		this->m_lpConsole = NULL;
 	}
+
+#ifdef IGC_DEBUG_CONSOLE
+	if (this->m_lpLogFile != NULL)
+	{
+		fclose(this->m_lpLogFile);
+		this->m_lpLogFile = NULL;
+	}
+#endif
 
 	DeleteCriticalSection(&this->m_csLock);
 }
@@ -134,6 +146,11 @@ void CDllConsole::Init(const char* lpszTitle)
 
 #ifdef IGC_DEBUG_CONSOLE
 	this->m_lpConsole = new Console("Main [IGC.dll DEBUG]", 0, 0, DLLCONSOLE_WIDTH, DLLCONSOLE_HEIGHT);
+
+	if (this->m_lpLogFile == NULL)
+	{
+		fopen_s(&this->m_lpLogFile, DLLCONSOLE_LOG_FILE, "a");
+	}
 
 	HWND hCon = GetConsoleWindow();
 	if (hCon != NULL)
@@ -188,6 +205,14 @@ void CDllConsole::WriteLine(int iColor, const char* lpszLine)
 		this->m_lpConsole->Refresh();
 		this->m_lpConsole->SetColor(DLLCONSOLE_COLOR_TEXT, DLLCONSOLE_COLOR_BACK);
 	}
+
+#ifdef IGC_DEBUG_CONSOLE
+	if (this->m_lpLogFile != NULL)
+	{
+		fprintf(this->m_lpLogFile, "%s\n", lpszLine);
+		fflush(this->m_lpLogFile);
+	}
+#endif
 
 	LeaveCriticalSection(&this->m_csLock);
 }

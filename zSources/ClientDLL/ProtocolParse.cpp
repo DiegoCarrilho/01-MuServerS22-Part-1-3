@@ -593,9 +593,17 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 				continue;
 			}
 
-			DLL_DBG_ERR("Handshake C1 FB FAILED (type=0x%02X head=0x%02X size=%d) -> closing sessions", lpMsg[0], btHead, iSize);
+			// dump 10D5F3FD..10D5F407: close C3/C4 sessions and fall through so ConnectServer's C1 04 00 01 reaches main.exe
 			gProtocolParse.CloseSessions();
-			continue;
+
+			if (lpMsg[0] == 0xC1 && iSize == 4 && btHead == 0x00)
+			{
+				DLL_DBG_NET("ConnectServer greeting C1 00:%02X (no GS handshake -> forwarding to main)", lpMsg[3]);
+			}
+			else
+			{
+				DLL_DBG_WARN("Pre-handshake non-FB packet (type=0x%02X head=0x%02X size=%d) -> closed C3/C4 sessions, forwarding", lpMsg[0], btHead, iSize);
+			}
 		}
 
 		if (iMode == 1)
