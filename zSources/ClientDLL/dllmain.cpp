@@ -55,12 +55,16 @@ static BYTE GetMainInitByte()
 static void Setup()
 {
 	gDllConsole.Init(DLLCONSOLE_TITLE);	// dump 10D2EE60 (10F95F20)
+	DLL_DBG_INFO("Setup() started (MAIN_INIT_CHECK=0x%02X)", GetMainInitByte());
 	g_ServerInfo.Load(SERVERINFO_FILE);	// dump 10D7F610 (10FDAF68)
+	DLL_DBG_OK("ServerInfo loaded: IP=%s Port=%u Ver=%.5s Serial=%.16s Launcher=%d Runner=%d", g_ServerInfo.GetIp(), g_ServerInfo.GetPort(), g_ServerInfo.GetVersion(), g_ServerInfo.GetSerial(), (int)g_ServerInfo.GetLauncher(), (int)g_ServerInfo.GetRunner());
 	gLangExtension.Init();				// dump 10D77080 (10FDA4B8, virtualized: its native part 10D77010)
 	g_MainPatch.Init();					// dump 10D6D330 (10EDFA50)
+	DLL_DBG_OK("MainPatch initialized");
 	gWindowProc.Init();					// dump 10DBBD10 (10FE4D58)
 	gFontRenderer.Init(g_Config.GetFontSize());	// dump 10DB6390 (10FE3908, [InstallFont] Size 10EFB6BC)
 	gProtocolParse.Init();				// dump 10D7D720 (10FDAE98)
+	DLL_DBG_OK("ProtocolParse hooks initialized");
 	gAntiHack.Init();					// dump 10D165E0 (10EEB3F0)
 	gFontWatch.Init();					// dump 10D8A570 (10FE1BE0)
 	gCameraNew.Init();					// dump 10D185D0 (10EEB438, virtualized: by emulation)
@@ -80,6 +84,7 @@ static void Setup()
 	gServerListDisplay.Init();			// dump 10D80990 (10FDB46C)
 	gGensExt.Init();					// dump 10D72380 (10FB16F0)
 	gReconnectSystem.Init();			// dump 10D7E260 (10FDAEDC)
+	DLL_DBG_OK("ReconnectSystem initialized");
 	gIGCDashboard.Init();				// S22 IGC_dump.dll sub_10D366D0 (10F98E74).
 	gItemBankMng.Init();				// dump 10D37770 (10F9A608, virtualized: rebuilt loader)
 	gDailyReward.Init();				// dump 10D2E9D0 (10F95DD8, virtualized: rebuilt loader)
@@ -88,6 +93,7 @@ static void Setup()
 	gCustomMonster.Init();				// dump 10D2B430 (10EC6068): level hook, CustomMonster.xdc and the custom-monster/Game hooks
 	gModelView.Init();					// dump 10D68A40 (10FA34C0)
 	gPlayerSkin.Init();					// dump 10D49970 (10F91FA8, S22 Setup #34)
+	DLL_DBG_OK("Setup() completed (34 subsystems ready)");
 }
 
 // dump 10D71D20

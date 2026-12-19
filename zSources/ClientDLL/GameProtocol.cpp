@@ -42,6 +42,7 @@
 #include "CameraNew.h"
 #include "ExpToolTip.h"
 #include "LuaManager.h"
+#include "DllConsole.h"
 #include "..\Library\Cryptopp\sha.h"
 #include "..\Library\Cryptopp\hmac.h"
 #include <wbemidl.h>
@@ -1128,6 +1129,7 @@ void GameProtocol::GCPluginConfigRecv(PMSG_CLIENT_PLUGIN_CONFIG* lpMsg)
 void GameProtocol::GCSessionDataRecv(PMSG_ANS_PLATFORM_HANDSHAKE* lpMsg)
 {
 	memcpy(this->m_SessionData, lpMsg->SessionData, sizeof(this->m_SessionData));
+	DLL_DBG_OK("Received FA:01 SessionData (16 bytes)");
 }
 
 // the C1 F3:03 the dump builds in 10D77D60, 10D7E380 and 10D7CDD0 (the same 111 bytes in the three, one helper here)
@@ -1158,6 +1160,7 @@ void GameProtocol::SendJoinIdPass(const char* lpszId, const char* lpszPass, DWOR
 // dump 10D77D60
 void GameProtocol::CGJoinIdPassRequest(PMSG_IDPASS_MAIN* lpMsg)
 {
+	DLL_DBG_INFO("Sending F3:03 login request (tick=%u)", lpMsg->TickCount);
 	this->SendJoinIdPass(lpMsg->Id, lpMsg->Pass, lpMsg->TickCount, lpMsg->CliVersion, lpMsg->CliSerial);
 
 	gReconnectSystem.SetAccount(lpMsg->Id);
@@ -1213,6 +1216,7 @@ void GameProtocol::CGLiveClient(PMSG_CLIENTTIME_MAIN* lpMsg)
 
 	GetHWID(btHWID);
 	pMsg.dwHWIDCrc = CEncDec::ComputeCRC(btHWID, sizeof(btHWID));
+	DLL_DBG_NET("Sending B0 live keepalive (ver=%s, agi=%u, atkSpd=%u, magSpd=%u)", pMsg.Version, pMsg.Agility, pMsg.AttackSpeed, pMsg.MagicSpeed);
 	pMsg.dwLiveValue1 = gAntiHack.GetLiveValue1();
 	pMsg.dwLiveValue2 = gAntiHack.GetLiveValue2();
 

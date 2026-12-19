@@ -10,6 +10,7 @@
 #include "CustomRank.h"
 #include "UIItemRender.h"
 #include "NewUIManager.h"
+#include "DllConsole.h"
 
 CMainPatch g_MainPatch;
 
@@ -363,6 +364,7 @@ void CMainPatch::SetConnectionInfo()
 	SetWord(MAIN_CS_PORT, g_ServerInfo.GetPort());
 	// Local correction (unpacked_main.exe CWsctlc::Connect 0x01048427): bypass 127.0.0.1 loopback block (75 20 jne -> EB 20 jmp short 0x010484ED).
 	MemSet(0x010484CB, ASM_JMPS, 1);
+	DLL_DBG_INFO("Patched main connection: host=%s port=%u (loopback 0x010484CB->EB20)", g_ServerInfo.GetIp(), g_ServerInfo.GetPort());
 
 	SetByte(MAIN_CLIENT_VERSION + 0, lpszVersion[0] + 1);
 	SetByte(MAIN_CLIENT_VERSION + 1, lpszVersion[1] + 2);

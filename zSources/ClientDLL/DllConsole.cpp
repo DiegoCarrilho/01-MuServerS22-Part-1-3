@@ -108,6 +108,7 @@ void Console::SetColor(int iText, int iBack)
 CDllConsole::CDllConsole()
 {
 	this->m_lpConsole = NULL;
+	InitializeCriticalSection(&this->m_csLock);
 }
 
 // dump 10D2EE40
@@ -119,6 +120,8 @@ CDllConsole::~CDllConsole()
 
 		this->m_lpConsole = NULL;
 	}
+
+	DeleteCriticalSection(&this->m_csLock);
 }
 
 // dump 10D2EE60
@@ -129,7 +132,19 @@ void CDllConsole::Init(const char* lpszTitle)
 		return;
 	}
 
+#ifdef IGC_DEBUG_CONSOLE
+	this->m_lpConsole = new Console("Main [IGC.dll DEBUG]", 0, 0, DLLCONSOLE_WIDTH, DLLCONSOLE_HEIGHT);
+
+	HWND hCon = GetConsoleWindow();
+	if (hCon != NULL)
+	{
+		ShowWindow(hCon, SW_SHOW);
+	}
+
+	this->LogColor(14, "=== IGC.dll DEBUG CONSOLE (%s %s) ===", __DATE__, __TIME__);
+#else
 	this->m_lpConsole = new Console(lpszTitle, 0, 0, DLLCONSOLE_WIDTH, DLLCONSOLE_HEIGHT);
+#endif
 }
 
 // part of 10D2ECE0 / 10D2EEF0: "hh:mm:ss " (wsprintfA of asctime + 11) followed by the text (vsprintf in the dump, bounded
@@ -158,6 +173,25 @@ void CDllConsole::FormatLine(char* lpszLine, int iSize, const char* lpszFormat, 
 	strncat_s(lpszLine, iSize, szText, _TRUNCATE);
 }
 
+void CDllConsole::WriteLine(int iColor, const char* lpszLine)
+{
+	EnterCriticalSection(&this->m_csLock);
+
+	if (this->m_lpConsole != NULL && this->m_lpConsole->m_bEnabled != false)
+	{
+		DWORD dwWritten = 0;
+		char cNewLine = '\n';
+
+		this->m_lpConsole->SetColor(iColor, DLLCONSOLE_COLOR_BACK);
+		WriteConsoleA(Console::m_hOutput, lpszLine, (DWORD)strlen(lpszLine), &dwWritten, NULL);
+		WriteConsoleA(Console::m_hOutput, &cNewLine, 1, &dwWritten, NULL);
+		this->m_lpConsole->Refresh();
+		this->m_lpConsole->SetColor(DLLCONSOLE_COLOR_TEXT, DLLCONSOLE_COLOR_BACK);
+	}
+
+	LeaveCriticalSection(&this->m_csLock);
+}
+
 // dump 10D2ECE0: the dump reads the console without a check (Init always creates it); it is checked here
 void CDllConsole::Log(const char* lpszFormat, ...)
 {
@@ -176,25 +210,27 @@ void CDllConsole::Log(const char* lpszFormat, ...)
 
 	va_end(lpArgs);
 
-	this->m_lpConsole->SetColor(DLLCONSOLE_COLOR_TEXT, DLLCONSOLE_COLOR_BACK);
+	this->WriteLine(DLLCONSOLE_COLOR_TEXT, szLine);
+}
 
-	DWORD dwWritten = 0;
-
-	if (this->m_lpConsole->m_bEnabled != false)
+void CDllConsole::LogColor(int iColor, const char* lpszFormat, ...)
+{
+	if (this->m_lpConsole == NULL)
 	{
-		WriteConsoleA(Console::m_hOutput, szLine, strlen(szLine), &dwWritten, NULL);
-
-		this->m_lpConsole->Refresh();
+		return;
 	}
 
-	char cNewLine = '\n';
+	char szLine[DLLCONSOLE_TEXT_SIZE];
 
-	if (this->m_lpConsole->m_bEnabled != false)
-	{
-		WriteConsoleA(Console::m_hOutput, &cNewLine, 1, &dwWritten, NULL);
+	va_list lpArgs;
 
-		this->m_lpConsole->Refresh();
-	}
+	va_start(lpArgs, lpszFormat);
+
+	this->FormatLine(szLine, sizeof(szLine), lpszFormat, lpArgs);
+
+	va_end(lpArgs);
+
+	this->WriteLine(iColor, szLine);
 }
 
 // dump 10D2EEF0: the dump reads the console without a check; it is checked here

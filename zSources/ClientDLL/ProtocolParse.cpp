@@ -11,6 +11,7 @@
 #include "ReconnectSystem.h"
 #include "CharacterInfo.h"
 #include "CameraNew.h"
+#include "DllConsole.h"
 #include <wincrypt.h>
 #pragma comment(lib, "advapi32.lib")
 
@@ -198,18 +199,21 @@ void CProtocolParse::OnConnect()
 	*(BYTE*)(MAIN_PACKET_SERIAL_SEND) = 0;
 	gProtocolParse.m_bHandshake = false;
 	gProtocolParse.m_bAuthorized = false;
+	DLL_DBG_NET("OnConnect: reset serials, handshake=0, auth=0");
 }
 
 // dump 10D7DAC0 -> 10D7DC20
 void CProtocolParse::OnSocketOpen(int iSocket)
 {
 	OpenSessions(iSocket);
+	DLL_DBG_NET("Socket OPEN fd=%d (C3/C4 sessions opened)", iSocket);
 }
 
 // dump 10D7D820 / 10D7D800 -> 10D7D2B0
 void CProtocolParse::OnSocketClose(int iSocket)
 {
 	CloseSessions(iSocket);
+	DLL_DBG_WARN("Socket CLOSE fd=%d (C3/C4 sessions closed)", iSocket);
 }
 
 // dump 10D7D7D0: packets the client may send before C1 90:02
@@ -250,6 +254,7 @@ void CProtocolParse::DataSend(BYTE* lpMsg, int iSize, int iEnc, int iC4)
 {
 	if (IsCompletePlainPacket(lpMsg, iSize) == false)
 	{
+		DLL_DBG_ERR("DataSend dropped: invalid frame (size=%d, c=0x%02X)", iSize, (lpMsg != NULL && iSize > 0) ? lpMsg[0] : 0);
 		return;
 	}
 
@@ -269,11 +274,13 @@ void CProtocolParse::DataSend(BYTE* lpMsg, int iSize, int iEnc, int iC4)
 
 	if (this->m_bHandshake == false && btHead != 0xF4 && btHead != 0xFB)
 	{
+		DLL_DBG_WARN("DataSend blocked pre-handshake: head=0x%02X sub=0x%02X size=%d", btHead, btSub, iSize);
 		return;
 	}
 
 	if (this->m_bAuthorized == false && IsPreAuthPacket(btHead, btSub) == false)
 	{
+		DLL_DBG_WARN("DataSend blocked pre-auth: head=0x%02X sub=0x%02X size=%d", btHead, btSub, iSize);
 		return;
 	}
 
@@ -287,6 +294,11 @@ void CProtocolParse::DataSend(BYTE* lpMsg, int iSize, int iEnc, int iC4)
 	else if (lpMsg[0] == 0xC2 && lpMsg[3] != 0xF4)
 	{
 		g_EncDec.EncXor32(&lpMsg[4], 4, iSize - 4);
+	}
+
+	if (btHead == 0xF4 || btHead == 0xFB || btHead == 0xF3 || btHead == 0xF7 || btHead == 0xB0 || btHead == 0xFA || (btHead == 0xB7 && btSub == 0x15))
+	{
+		DLL_DBG_NET("C->S head=0x%02X sub=0x%02X size=%d enc=%d c4=%d", btHead, btSub, iSize, iEnc, iC4);
 	}
 
 	if (iEnc != 1)
@@ -313,6 +325,7 @@ void CProtocolParse::DataSend(BYTE* lpMsg, int iSize, int iEnc, int iC4)
 
 	if (iEncSize <= 0 || iEncSize > PROTOCOL_MAX_PACKET_SIZE - 3)
 	{
+		DLL_DBG_ERR("DataSend encrypt failed: fd=%d head=0x%02X plain=%d enc=%d", GetSocket(), btHead, iPlain, iEncSize);
 		return;
 	}
 
@@ -523,6 +536,7 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 			// frame length. Failure must never reuse a preceding packet's head.
 			if (iDec < 2 || iDec > PROTOCOL_MAX_PACKET_SIZE - iPlainHeader || (bLongHeader == false && iDec > 0xFF - 1))
 			{
+				DLL_DBG_ERR("RecvParse decrypt failed: fd=%d type=0x%02X size=%d dec=%d", GetSocket(), lpMsg[0], iSize, iDec);
 				continue;
 			}
 
@@ -530,6 +544,7 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 
 			if (*(BYTE*)(MAIN_PACKET_SERIAL_RECV) != btSerial)
 			{
+				DLL_DBG_ERR("RecvParse serial mismatch: expected=%u got=%u", *(BYTE*)(MAIN_PACKET_SERIAL_RECV), btSerial);
 				gAntiHack.SendReport(50000);
 				continue;
 			}
@@ -558,15 +573,27 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 			continue;
 		}
 
+		if (btHead == 0x00 || btHead == 0xF4 || btHead == 0xFB || btHead == 0xFA || btHead == 0x90 || btHead == 0xF3 || btHead == 0xF7 || btHead == 0x41)
+		{
+			BYTE btSub = (lpMsg[0] == 0xC1 && iSize > 3) ? lpMsg[3] : ((lpMsg[0] == 0xC2 && iSize > 4) ? lpMsg[4] : 0xFF);
+
+			if (btHead != 0x41 || btSub == 0x04 || btSub == 0x08)
+			{
+				DLL_DBG_NET("S->C type=0x%02X head=0x%02X sub=0x%02X size=%d enc=%d", lpMsg[0], btHead, btSub, iSize, iEnc);
+			}
+		}
+
 		if (gProtocolParse.m_bHandshake == false && btHead != 0xF4)
 		{
 			if (gProtocolParse.CheckHandshake(lpMsg, iSize) == true)
 			{
 				gProtocolParse.m_bHandshake = true;
+				DLL_DBG_OK("Handshake C1 FB verified and response sent");
 				gReconnectSystem.OnHandshake();
 				continue;
 			}
 
+			DLL_DBG_ERR("Handshake C1 FB FAILED (type=0x%02X head=0x%02X size=%d) -> closing sessions", lpMsg[0], btHead, iSize);
 			gProtocolParse.CloseSessions();
 			continue;
 		}
@@ -580,6 +607,7 @@ void __cdecl CProtocolParse::RecvParse(void* lpStream, int iMode, int iArg)
 		if (btHead == 0x90 && lpMsg[0] == 0xC1 && iSize >= 4 && lpMsg[3] == 0x02)
 		{
 			gProtocolParse.m_bAuthorized = true;
+			DLL_DBG_OK("Authorized via C1 90:02 (PMSG_JOINRESULT, size=%d)", iSize);
 		}
 
 		if (gGameProtocol.ProtocolCorePre(lpMsg, btHead, iSize, iEnc) == true)
@@ -688,6 +716,7 @@ bool CProtocolParse::SendHandshake()
 	GetHandshakeKey(btKey);
 	if (CalcHandshakeHmac(btKey, sizeof(btKey), this->m_btHandshakeNonce, sizeof(this->m_btHandshakeNonce), btHmac, sizeof(btHmac)) == false)
 	{
+		DLL_DBG_ERR("SendHandshake: CalcHandshakeHmac failed");
 		return false;
 	}
 
@@ -701,6 +730,7 @@ bool CProtocolParse::SendHandshake()
 	memcpy(pMsg.Hmac, btHmac, sizeof(pMsg.Hmac));
 	memcpy(pMsg.Version, g_ServerInfo.GetVersion(), sizeof(pMsg.Version));
 
+	DLL_DBG_OK("SendHandshake: sending C1 FB (platform=0, ver=%.5s)", g_ServerInfo.GetVersion());
 	this->DataSend((BYTE*)&pMsg, sizeof(pMsg), 0, 0);
 	return true;
 }

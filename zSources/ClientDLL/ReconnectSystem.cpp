@@ -12,6 +12,7 @@
 #include "Language.h"
 #include "WindowProc.h"
 #include "CharacterInfo.h"
+#include "DllConsole.h"
 #include <WS2tcpip.h>
 #include <thread>
 #include <chrono>
@@ -444,6 +445,8 @@ void CReconnectSystem::OnServerSelect()
 // dump 10D7E700
 void CReconnectSystem::OnConnectionClosed()
 {
+	DLL_DBG_WARN("OnConnectionClosed (disabled=%d, reconnecting=%d, state=%u)", (int)this->m_bDisabled, (int)this->m_bReconnecting, (unsigned int)this->m_btState);
+
 	if (this->m_bDisabled == true)
 	{
 		*(DWORD*)(MAIN_CONNECTION_CLOSED_FLAG) = 1;	// the instruction replaced by the hook
@@ -515,6 +518,7 @@ void CReconnectSystem::OnCharacterList()
 // dump 10D7CDD0 (C1 90:02)
 void CReconnectSystem::OnJoinResult(BYTE* lpMsg)
 {
+	DLL_DBG_INFO("ReconnectSystem::OnJoinResult (autoSelect=%d, reconnecting=%d)", (int)this->m_bAutoServerSelect, (int)this->m_bReconnecting);
 	gWindowProc.UpdateTitle(0, 0, 0, 0, false);	// dump 10D7CDF8
 
 	if (this->m_bAutoServerSelect == true && this->m_bReconnecting == false)
@@ -548,6 +552,8 @@ void CReconnectSystem::OnJoinResult(BYTE* lpMsg)
 // dump 10D79F40 (C1 90:FE)
 void CReconnectSystem::OnLoginResult(BYTE* lpMsg)
 {
+	DLL_DBG_INFO("ReconnectSystem::OnLoginResult (result=%u, reconnecting=%d)", (unsigned int)lpMsg[4], (int)this->m_bReconnecting);
+
 	if (this->m_bReconnecting == false)
 	{
 		return;
@@ -663,6 +669,7 @@ void CReconnectSystem::SaveServerAddress(char* lpszIp, WORD wPort)
 	strncpy(this->m_szServerIp, szIp, 15);
 	this->m_szServerIp[15] = 0;
 	this->m_wServerPort = wPort;
+	DLL_DBG_INFO("Saved GameServer target %s:%u", this->m_szServerIp, this->m_wServerPort);
 }
 
 // dump 10D77800: C1 B7:15 sent by the main

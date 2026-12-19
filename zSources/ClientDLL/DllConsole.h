@@ -51,14 +51,33 @@ public:
 
 	void Init(const char* lpszTitle);				// dump 10D2EE60
 	void Log(const char* lpszFormat, ...);			// dump 10D2ECE0
+	void LogColor(int iColor, const char* lpszFormat, ...);
 	bool SetTitle(const char* lpszFormat, ...);		// dump 10D2EEF0
 
 private:
 	static void FormatLine(char* lpszLine, int iSize, const char* lpszFormat, va_list lpArgs);	// part of 10D2ECE0 / 10D2EEF0
+	void WriteLine(int iColor, const char* lpszLine);
 
 public:
 	Console* m_lpConsole;	// +0x04
+
+private:
+	CRITICAL_SECTION m_csLock;
 };
 
 extern CDllConsole gDllConsole;	// dump 10F95F20
+
+#ifdef IGC_DEBUG_CONSOLE
+#define DLL_DBG_INFO(fmt, ...)	gDllConsole.LogColor(11, "[INFO] " fmt, ##__VA_ARGS__)
+#define DLL_DBG_OK(fmt, ...)	gDllConsole.LogColor(10, "[OK]   " fmt, ##__VA_ARGS__)
+#define DLL_DBG_WARN(fmt, ...)	gDllConsole.LogColor(14, "[WARN] " fmt, ##__VA_ARGS__)
+#define DLL_DBG_ERR(fmt, ...)	gDllConsole.LogColor(12, "[ERR]  " fmt, ##__VA_ARGS__)
+#define DLL_DBG_NET(fmt, ...)	gDllConsole.LogColor(15, "[NET]  " fmt, ##__VA_ARGS__)
+#else
+#define DLL_DBG_INFO(fmt, ...)	((void)0)
+#define DLL_DBG_OK(fmt, ...)	((void)0)
+#define DLL_DBG_WARN(fmt, ...)	((void)0)
+#define DLL_DBG_ERR(fmt, ...)	((void)0)
+#define DLL_DBG_NET(fmt, ...)	((void)0)
+#endif
 #endif
