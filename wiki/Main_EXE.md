@@ -75,6 +75,7 @@ Todos os 4 alvos de `call 0x007423A1` (`GetLevel` de `CHARACTER_ATTRIBUTE*`) e o
 | `0x00995A53` | `e8 49 c9 da ff` (`call 0x007423A1`) | `CCharacterInfo::GetShownLevel` (`0x10CFADB0`) | 3º ponto de `PatchNotAddMasterLevel` |
 | `0x00996877` | `e8 25 bb da ff` (`call 0x007423A1`) | `CCharacterInfo::GetShownLevel` (`0x10CFADB0`) | **4º ponto adicionado no Lote 3** (faltava em `CharacterInfo.cpp`) |
 | `0x01024319` | `25 00 00 00 ff c1 e8 18` | `SetByte` `0x0102431C/1D/20` (`MainPatch.cpp`) | Correção local da máscara/shift do nível `W` (mantida) |
+| `0x010484CB` | `75 20` (`jne 0x010484ED` em `CWsctlc::Connect` `0x01048427`) | `MemSet(0x010484CB, ASM_JMPS, 1)` (`EB 20`, `jmp short 0x010484ED`, `MainPatch.cpp`) | Correção local: `0x010484C4..0x010484E8` rejeita explicitamente `127.0.0.1` (`7F 00 00 01`) retornando `FALSE` antes de chamar `connect()` |
 
 ### Hooks Virtualizados (`CustomMap` `.xtt`/`.xap`/`.xbj`) — Fronteira Protegida
 
