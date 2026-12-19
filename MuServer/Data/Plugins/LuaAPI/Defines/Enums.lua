@@ -1317,13 +1317,15 @@ Enums.ItemActionBlock = {
 
 ------------------------------------------------------------------
 -- Database query numbers - name every id here, one table per server.
--- QueryDS: DataServer (DB.QueryDS), range 1000-1999.
--- QueryJS: JoinServer (DB.QueryJS), range 2000-2999.
+-- QueryDS: DataServer (DB.QueryDS, DB.CallDS), range 1000-1999.
+-- QueryJS: JoinServer (DB.QueryJS, DB.CallJS), range 2000-2999.
 ------------------------------------------------------------------
 Enums.QueryDS = {
 	EXCHANGE_LOAD_DAILY = 1020,
 	EXCHANGE_LOAD_HISTORY = 1021,
 	EXCHANGE_SAVE = 1022,
+	SKINSHOP_LOAD = 1030,
+	SKINSHOP_SAVE = 1031,
 }
 
 Enums.QueryJS = {
