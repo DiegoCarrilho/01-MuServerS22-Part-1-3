@@ -1,0 +1,132 @@
+
+{
+	"Billboarding" : 0,
+	"Blending" : 2,
+	"Components" : 
+	[
+		
+		{
+			"Components" : 
+			[
+				
+				{
+					"Cylinder" : false,
+					"EmitFromShell" : false,
+					"Height" : 8.0,
+					"Radius" : 0.0,
+					"RandomDirection" : false,
+					"Shape" : 1,
+					"Tangent" : 0.6812334060668945,
+					"Type" : 0
+				},
+				
+				{
+					"AlphaGradation" : null,
+					"BrightnessGradation" : null,
+					"ColorGradation" : null,
+					"MaxBrightness" : 0.9799999594688416,
+					"MaxColor" : [ 1.0, 1.0, 1.0, 0.04199999943375587 ],
+					"MinBrightness" : 0.9799999594688416,
+					"MinColor" : [ 1.0, 1.0, 1.0, 0.04199999943375587 ],
+					"Type" : 1
+				},
+				
+				{
+					"Curve" : null,
+					"Max" : 0.50,
+					"Min" : 0.50,
+					"Type" : 2
+				},
+				
+				{
+					"Max" : 6.283185482025146,
+					"Min" : -6.283185482025146,
+					"Type" : 3
+				},
+				
+				{
+					"Curve" : null,
+					"Max" : 2.50,
+					"Min" : 2.50,
+					"Type" : 4
+				},
+				
+				{
+					"Curve" : null,
+					"Max" : 10.0,
+					"Min" : 1.0,
+					"Type" : 5
+				}
+			],
+			"CurveEmissionCount" : null,
+			"Delay" : 0.50,
+			"Frequency" : 1,
+			"MaxDelay" : 0.0,
+			"MaxEmissionCount" : 1,
+			"MinDelay" : 0.0,
+			"MinEmissionCount" : 1,
+			"Type" : 0
+		},
+		
+		{
+			"AlphaGradation" : null,
+			"ColorGradation" : null,
+			"Type" : 1
+		},
+		
+		{
+			"Constant" : [ 0.0, 0.0, 5.0 ],
+			"CurveX" : null,
+			"CurveY" : null,
+			"CurveZ" : null,
+			"Type" : 2
+		},
+		
+		{
+			"Curve" : null,
+			"Max" : 0.7853981852531433,
+			"Min" : -0.7853981852531433,
+			"Type" : 3
+		},
+		
+		{
+			"Curve" : 
+			[
+				
+				{
+					"Tangent" : 0.5862965583801270,
+					"Time" : 0.0,
+					"Value" : 0.3871900141239166
+				},
+				
+				{
+					"Tangent" : 0.0,
+					"Time" : 1.0,
+					"Value" : 2.167410135269165
+				}
+			],
+			"Type" : 4
+		},
+		
+		{
+			"Curve" : null,
+			"Type" : 5
+		}
+	],
+	"Duration" : 10.0,
+	"LengthScale" : 0.8999999761581421,
+	"Looping" : true,
+	"MaxParticle" : 15,
+	"Name" : "so_smoke07-green21",
+	"Position" : [ 0.0, 0.0, 0.0 ],
+	"Rotation" : [ 0.0, 0.0, 0.0 ],
+	"Scale" : 0.50,
+	"SpaceIsLocal" : true,
+	"SpeedScale" : 1.0,
+	"Texture" : "Data\\Effect\\backLight.OZJ",
+	"Type" : 0,
+	"maxduration" : 0.0,
+	"minduration" : 0.0,
+	"parentduration" : false,
+	"randomduration" : false
+}

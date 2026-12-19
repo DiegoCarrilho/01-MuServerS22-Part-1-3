@@ -32,6 +32,14 @@ MuClient/awesomium.log
 MuClient/CrashLog.txt
 MuClient/CrashDumps/*
 MuClient/Screenshots/*
+MuClient/MuError.log
+MuClient/IGC_DebugConsole.txt
+MuClient/game_loader.log
+MuClient/LauncherOption.if
+MuClient/*.bsc
+MuClient/*.pdb
+MuClient/**/*.bak
+MuClient/**/*.tmp
 
 # --- Logs e dumps de runtime do servidor ---
 MuServer/*/Log/
@@ -48,5 +56,4 @@ Desktop.ini
 .DS_Store
 /Tools/ServerInfoEditorCpp/obj
 /Tools/ServerInfoEditorCpp/bin
-/MuClient
 /Part

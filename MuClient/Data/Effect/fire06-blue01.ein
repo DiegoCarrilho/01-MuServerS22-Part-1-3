@@ -57,7 +57,7 @@
 										},
 										
 										{
-											"Max" : 6.283185482025147,
+											"Max" : 6.283185482025146,
 											"Min" : 0.0,
 											"Type" : 3
 										},
@@ -79,7 +79,9 @@
 									"CurveEmissionCount" : null,
 									"Delay" : 0.0,
 									"Frequency" : 4,
+									"MaxDelay" : 0.0,
 									"MaxEmissionCount" : 1,
+									"MinDelay" : 0.0,
 									"MinEmissionCount" : 1,
 									"Type" : 0
 								},
@@ -184,8 +186,8 @@
 								
 								{
 									"Curve" : null,
-									"Max" : 6.283185482025147,
-									"Min" : -6.283185482025147,
+									"Max" : 6.283185482025146,
+									"Min" : -6.283185482025146,
 									"Type" : 3
 								}
 							],
@@ -200,7 +202,11 @@
 							"SpaceIsLocal" : true,
 							"SpeedScale" : 0.0,
 							"Texture" : "Data\\Effect\\Spark01.OZJ",
-							"Type" : 0
+							"Type" : 0,
+							"maxduration" : 0.0,
+							"minduration" : 0.0,
+							"parentduration" : false,
+							"randomduration" : false
 						}
 					],
 					"Components" : 
@@ -237,7 +243,7 @@
 								},
 								
 								{
-									"Max" : 6.283185482025147,
+									"Max" : 6.283185482025146,
 									"Min" : 0.0,
 									"Type" : 3
 								},
@@ -259,7 +265,9 @@
 							"CurveEmissionCount" : null,
 							"Delay" : 0.0,
 							"Frequency" : 2,
+							"MaxDelay" : 0.0,
 							"MaxEmissionCount" : 1,
+							"MinDelay" : 0.0,
 							"MinEmissionCount" : 1,
 							"Type" : 0
 						},
@@ -298,7 +306,11 @@
 					"SpaceIsLocal" : true,
 					"SpeedScale" : 0.0,
 					"Texture" : "Data\\Effect\\smoke01.OZJ",
-					"Type" : 0
+					"Type" : 0,
+					"maxduration" : 0.0,
+					"minduration" : 0.0,
+					"parentduration" : false,
+					"randomduration" : false
 				},
 				
 				{
@@ -359,7 +371,7 @@
 										},
 										
 										{
-											"Max" : 6.283185482025147,
+											"Max" : 6.283185482025146,
 											"Min" : 0.0,
 											"Type" : 3
 										},
@@ -381,7 +393,9 @@
 									"CurveEmissionCount" : null,
 									"Delay" : 0.0,
 									"Frequency" : 2,
+									"MaxDelay" : 0.0,
 									"MaxEmissionCount" : 1,
+									"MinDelay" : 0.0,
 									"MinEmissionCount" : 1,
 									"Type" : 0
 								},
@@ -420,7 +434,11 @@
 							"SpaceIsLocal" : true,
 							"SpeedScale" : 0.0,
 							"Texture" : "Data\\Effect\\smoke01.OZJ",
-							"Type" : 0
+							"Type" : 0,
+							"maxduration" : 0.0,
+							"minduration" : 0.0,
+							"parentduration" : false,
+							"randomduration" : false
 						}
 					],
 					"Components" : 
@@ -469,7 +487,7 @@
 								},
 								
 								{
-									"Max" : 6.283185482025147,
+									"Max" : 6.283185482025146,
 									"Min" : 0.0,
 									"Type" : 3
 								},
@@ -491,7 +509,9 @@
 							"CurveEmissionCount" : null,
 							"Delay" : 0.0,
 							"Frequency" : 2,
+							"MaxDelay" : 0.0,
 							"MaxEmissionCount" : 1,
+							"MinDelay" : 0.0,
 							"MinEmissionCount" : 1,
 							"Type" : 0
 						},
@@ -533,7 +553,11 @@
 					"SpaceIsLocal" : true,
 					"SpeedScale" : 0.05000000074505806,
 					"Texture" : "Data\\Effect\\firehik_mono03.OZJ",
-					"Type" : 0
+					"Type" : 0,
+					"maxduration" : 0.0,
+					"minduration" : 0.0,
+					"parentduration" : false,
+					"randomduration" : false
 				}
 			],
 			"Components" : 
@@ -570,7 +594,7 @@
 						},
 						
 						{
-							"Max" : 6.283185482025147,
+							"Max" : 6.283185482025146,
 							"Min" : 0.0,
 							"Type" : 3
 						},
@@ -592,7 +616,9 @@
 					"CurveEmissionCount" : null,
 					"Delay" : 0.0,
 					"Frequency" : 3,
+					"MaxDelay" : 0.0,
 					"MaxEmissionCount" : 1,
+					"MinDelay" : 0.0,
 					"MinEmissionCount" : 1,
 					"Type" : 0
 				},
@@ -634,7 +660,11 @@
 			"SpaceIsLocal" : true,
 			"SpeedScale" : 0.05000000074505806,
 			"Texture" : "Data\\Effect\\firehik_mono03.OZJ",
-			"Type" : 0
+			"Type" : 0,
+			"maxduration" : 0.0,
+			"minduration" : 0.0,
+			"parentduration" : false,
+			"randomduration" : false
 		},
 		
 		{
@@ -677,7 +707,7 @@
 						},
 						
 						{
-							"Max" : 6.283185482025147,
+							"Max" : 6.283185482025146,
 							"Min" : 0.0,
 							"Type" : 3
 						},
@@ -699,7 +729,9 @@
 					"CurveEmissionCount" : null,
 					"Delay" : 0.0,
 					"Frequency" : 2,
+					"MaxDelay" : 0.0,
 					"MaxEmissionCount" : 1,
+					"MinDelay" : 0.0,
 					"MinEmissionCount" : 1,
 					"Type" : 0
 				},
@@ -759,7 +791,11 @@
 			"SpaceIsLocal" : true,
 			"SpeedScale" : 0.05000000074505806,
 			"Texture" : "Data\\Effect\\firehik_mono03.OZJ",
-			"Type" : 0
+			"Type" : 0,
+			"maxduration" : 0.0,
+			"minduration" : 0.0,
+			"parentduration" : false,
+			"randomduration" : false
 		}
 	],
 	"Components" : 
@@ -793,13 +829,13 @@
 				
 				{
 					"Curve" : null,
-					"Max" : 3.0,
+					"Max" : 1.0,
 					"Min" : 0.8000000119209290,
 					"Type" : 2
 				},
 				
 				{
-					"Max" : 6.283185482025147,
+					"Max" : 6.283185482025146,
 					"Min" : 0.0,
 					"Type" : 3
 				},
@@ -821,7 +857,9 @@
 			"CurveEmissionCount" : null,
 			"Delay" : 0.0,
 			"Frequency" : 10,
+			"MaxDelay" : 0.0,
 			"MaxEmissionCount" : 1,
+			"MinDelay" : 0.0,
 			"MinEmissionCount" : 1,
 			"Type" : 0
 		},
@@ -873,7 +911,7 @@
 	"Duration" : 5.0,
 	"LengthScale" : 5.0,
 	"Looping" : true,
-	"MaxParticle" : 30,
+	"MaxParticle" : 1,
 	"Name" : "fire06-blue01",
 	"Position" : [ 0.0, 0.0, 0.0 ],
 	"Rotation" : [ 0.0, 0.0, 0.0 ],
@@ -881,5 +919,9 @@
 	"SpaceIsLocal" : true,
 	"SpeedScale" : 0.05000000074505806,
 	"Texture" : "Data\\Effect\\firehik_mono01.OZJ",
-	"Type" : 0
+	"Type" : 0,
+	"maxduration" : 0.0,
+	"minduration" : 0.0,
+	"parentduration" : false,
+	"randomduration" : false
 }
