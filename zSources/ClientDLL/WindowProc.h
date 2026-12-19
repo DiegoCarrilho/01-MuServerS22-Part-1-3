@@ -19,24 +19,24 @@
 #ifndef WINDOWPROC_H
 #define WINDOWPROC_H
 
-#define MAIN_FRAME_HOOK			0x00CA69CD	// call 0x148B092 (SEASON3B::CNewUINameWindow) in the main loop
-#define MAIN_FRAME_CALL			0x0148B092
-#define MAIN_CREATE_WINDOW_HOOK	0x00FB890F	// call 0xFBBD12 in WinMain
-#define MAIN_CREATE_WINDOW		0x00FBBD12	// HWND __cdecl (HINSTANCE): registers the class and creates the window
-#define MAIN_WNDPROC_IMM		0x00FBBD81	// imm32 of wc.lpfnWndProc in 0xFBBD12
-#define MAIN_WNDPROC			0x00FBA544	// WndProc of the main (constructor 10DBB940: initial value of +0x08)
-#define MAIN_SCENE_HOOK			0x0162FCE8	// call 0x1067C3E in the scene render
-#define MAIN_SCENE_CALL			0x01067C3E
-#define MAIN_SCREEN_SCALE_X		0x07330200	// float: window width / 640
-#define MAIN_SCREEN_SCALE_Y		0x07330204	// float: window height / 480
-#define MAIN_EARTH_QUAKE		0x0C128D90	// float EarthQuake of the main (S5 ZzzEffect, rand() % 3 - 3 ...)
-#define MAIN_MOUSE_X			0x0C138FE0	// int mouse of the main (640 x 480), written by its WM_MOUSEMOVE
-#define MAIN_MOUSE_Y			0x0C138FE4
-#define MAIN_LBUTTON_STATE1		0x0C138EA0	// BYTE left button state of the main (cleared with MAIN_LBUTTON_STATE2 when a
-#define MAIN_LBUTTON_STATE2		0x0C138E85	// click forwarded to the main goes to a DLL window, dump 10DBD51D)
-#define MAIN_INPUT_OBJECT		0x0080C1A5	// object of the main that keeps the mouse position (its WndProc uses it too)
-#define MAIN_INPUT_SET_MOUSE	0x00FBDE7E	// thiscall (x, y) 640 x 480 -> +0x2E0 / +0x2E4
-#define MAIN_INPUT_SET_MOUSE_RAW	0x00FBDE17	// thiscall (x, y) window pixels -> +0x2E8 / +0x2EC
+#define MAIN_FRAME_HOOK			0x00CBA563	// call 0x148B092 (SEASON3B::CNewUINameWindow) in the main loop
+#define MAIN_FRAME_CALL			0x014B3B0E
+#define MAIN_CREATE_WINDOW_HOOK	0x00FCE534	// call 0xFBBD12 in WinMain
+#define MAIN_CREATE_WINDOW		0x00FD1979	// HWND __cdecl (HINSTANCE): registers the class and creates the window
+#define MAIN_WNDPROC_IMM		0x00FD19E8	// imm32 of wc.lpfnWndProc in 0xFBBD12
+#define MAIN_WNDPROC			0x00FD01AB	// WndProc of the main (constructor 10DBB940: initial value of +0x08)
+#define MAIN_SCENE_HOOK			0x016630BB	// call 0x1067C3E in the scene render
+#define MAIN_SCENE_CALL			0x0107D439
+#define MAIN_SCREEN_SCALE_X		0x0747741C	// float: window width / 640
+#define MAIN_SCREEN_SCALE_Y		0x07477420	// float: window height / 480
+#define MAIN_EARTH_QUAKE		0x0C270000	// float EarthQuake of the main (S5 ZzzEffect, rand() % 3 - 3 ...)
+#define MAIN_MOUSE_X			0x0C280250	// int mouse of the main (640 x 480), written by its WM_MOUSEMOVE
+#define MAIN_MOUSE_Y			0x0C280254
+#define MAIN_LBUTTON_STATE1		0x0C2800F1	// BYTE left button state of the main (cleared with MAIN_LBUTTON_STATE2 when a
+#define MAIN_LBUTTON_STATE2		0x0C2800D6	// click forwarded to the main goes to a DLL window, dump 10DBD51D)
+#define MAIN_INPUT_OBJECT		0x0080E568	// object of the main that keeps the mouse position (its WndProc uses it too)
+#define MAIN_INPUT_SET_MOUSE	0x00FD3885	// thiscall (x, y) 640 x 480 -> +0x2E0 / +0x2E4
+#define MAIN_INPUT_SET_MOUSE_RAW	0x00FD381E	// thiscall (x, y) window pixels -> +0x2E8 / +0x2EC
 
 #define WINDOWPROC_EARTH_QUAKE		15.0f	// dump 10DBCB81 / 10DBCB9A: -15 / +15 every 50 ms
 #define WINDOWPROC_EARTH_QUAKE_STEP	100		// dump 10DBCBB2: ms of one -15 / +15 cycle

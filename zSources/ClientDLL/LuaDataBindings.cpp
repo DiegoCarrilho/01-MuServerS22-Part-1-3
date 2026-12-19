@@ -6,6 +6,7 @@
 #include "stdafx.h"
 #include "LuaDataBindings.h"
 #include "Language.h"
+#include "MuCrypto.h"
 #include "..\Library\Pugixml\src\pugixml.hpp"
 #include <cstdio>
 
@@ -60,7 +61,38 @@ static void PushXmlNode(lua_State* lpLua, const pugi::xml_node& Node, int iDepth
 	lua_setfield(lpLua, -2, "kids");
 }
 
-// dump 10D4AB40
+// dump 1262DD70: shared XML parse & push helper for Data.LoadBmd / Data.LoadXdc
+static int PushXmlBuffer(lua_State* lpLua, const void* lpData, size_t iSize, const char* lpszFunc, const char* lpszPath)
+{
+	pugi::xml_document Document;
+	pugi::xml_parse_result Result = Document.load_buffer(lpData, iSize, pugi::parse_default);
+
+	if (!Result)
+	{
+		lua_pushnil(lpLua);
+		lua_pushfstring(lpLua, "%s: '%s' is corrupted (%s)", lpszFunc, lpszPath, Result.description());
+		return 2;
+	}
+
+	pugi::xml_node Root = Document.first_child();
+
+	while (Root && Root.type() != pugi::node_element)
+	{
+		Root = Root.next_sibling();
+	}
+
+	if (!Root)
+	{
+		lua_pushnil(lpLua);
+		lua_pushfstring(lpLua, "%s: '%s' has no root element", lpszFunc, lpszPath);
+		return 2;
+	}
+
+	PushXmlNode(lpLua, Root, 0);
+	return 1;
+}
+
+// dump 10D4AB40 / 1262E170
 static int LuaDataLoadBmd(lua_State* lpLua)
 {
 	const char* lpszPath = luaL_checkstring(lpLua, 1);
@@ -99,32 +131,33 @@ static int LuaDataLoadBmd(lua_State* lpLua)
 		vtData[i] ^= g_btBmdXorKey[i & 31];
 	}
 
-	pugi::xml_document Document;
-	pugi::xml_parse_result Result = Document.load_buffer(vtData.data(), vtData.size(), pugi::parse_default);
+	return PushXmlBuffer(lpLua, vtData.data(), vtData.size(), "Data.LoadBmd", lpszPath);
+}
 
-	if (!Result)
+// dump 1262E360: S22 Part 1-3 Data.LoadXdc (reads IGC File Encrypt .xdc XML)
+static int LuaDataLoadXdc(lua_State* lpLua)
+{
+	const char* lpszPath = luaL_checkstring(lpLua, 1);
+	std::string strPath(lpszPath);
+	std::vector<BYTE> vtData;
+
+	if (ReadEncryptedFile(strPath, vtData) == false)
 	{
 		lua_pushnil(lpLua);
-		lua_pushfstring(lpLua, "Data.LoadBmd: '%s' is corrupted (%s)", lpszPath, Result.description());
+		lua_pushfstring(lpLua, "Data.LoadXdc: cannot open '%s'", lpszPath);
 		return 2;
 	}
 
-	pugi::xml_node Root = Document.first_child();
-
-	while (Root && Root.type() != pugi::node_element)
-	{
-		Root = Root.next_sibling();
-	}
-
-	if (!Root)
+	if (vtData.empty())
 	{
 		lua_pushnil(lpLua);
-		lua_pushfstring(lpLua, "Data.LoadBmd: '%s' has no root element", lpszPath);
+		lua_pushfstring(lpLua, "Data.LoadXdc: '%s' is empty", lpszPath);
 		return 2;
 	}
 
-	PushXmlNode(lpLua, Root, 0);
-	return 1;
+	int iRet = PushXmlBuffer(lpLua, vtData.data(), vtData.size(), "Data.LoadXdc", lpszPath);
+	memset(vtData.data(), 0, vtData.size());
+	return iRet;
 }
 
 // dump 10D4AE20
@@ -149,6 +182,8 @@ void RegisterLuaDataBindings(lua_State* lpLua)
 	lua_createtable(lpLua, 0, 0);
 	lua_pushcclosure(lpLua, LuaDataLoadBmd, 0);
 	lua_setfield(lpLua, -2, "LoadBmd");
+	lua_pushcclosure(lpLua, LuaDataLoadXdc, 0);
+	lua_setfield(lpLua, -2, "LoadXdc");
 	lua_setfield(lpLua, LUA_GLOBALSINDEX, "Data");
 
 	lua_createtable(lpLua, 0, 0);

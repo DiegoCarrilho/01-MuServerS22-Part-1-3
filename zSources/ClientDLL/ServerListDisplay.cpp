@@ -17,7 +17,7 @@ typedef char* (__thiscall* tGlobalText)(void* lpThis, int iIndex);
 
 static char g_szBattleTag[SERVER_DISPLAY_TAG_SIZE] = "Battle";	// dump 10FDB408
 
-static DWORD g_dwServerTextNext = 0x00E0C3A0;		// dump 10EDFCE4
+static DWORD g_dwServerTextNext = 0x00E1FEA6;		// dump 10EDFCE4
 static DWORD g_dwGetColors = (DWORD)&CServerListDisplay::GetColors;
 
 // dump 10D80580 (jmp at 0xE0C365): entry [ebp - 0x94], item [ebp - 0x88] + [ebp - 0x98] * 0xE0 + 0x1620, default
@@ -155,10 +155,10 @@ void CServerListDisplay::InitHooks()
 {
 	DWORD dwBattleTag = (DWORD)g_szBattleTag;
 
-	SetOp(0x00E0848E, ASM_CALL, (DWORD)&CServerListDisplay::AddServer);
-	SetOp(0x00E0C365, ASM_JMP, (DWORD)&ServerTextHook);
-	SetMemory(0x00E0C623, &dwBattleTag, 4);
-	SetMemory(0x00E0CEE4, &dwBattleTag, 4);
+	SetOp(0x00E1BF94, ASM_CALL, (DWORD)&CServerListDisplay::AddServer);
+	SetOp(0x00E1FE6B, ASM_JMP, (DWORD)&ServerTextHook);
+	SetMemory(0x00E20129, &dwBattleTag, 4);
+	SetMemory(0x00E209EA, &dwBattleTag, 4);
 }
 
 // dump 10D804F0

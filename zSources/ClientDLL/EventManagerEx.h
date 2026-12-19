@@ -17,9 +17,9 @@
 #define EVENT_MAP_FIRST				0x2D		// dump 10D720D0: Cursed Temple 1
 #define EVENT_MAP_LAST				0x32		// dump 10D720DD: Cursed Temple 6
 
-#define MAIN_EVENT_OBJECT			0x0073BF20	// returns the event object (state at +8)
-#define MAIN_MUSIC_PLAY				0x00FB9917	// (std::string*) cdecl
-#define MAIN_MUSIC_STOP				0x00FB98B5	// (std::string*) cdecl
+#define MAIN_EVENT_OBJECT			0x0073D6F1	// returns the event object (state at +8)
+#define MAIN_MUSIC_PLAY				0x00FCF57E	// (std::string*) cdecl
+#define MAIN_MUSIC_STOP				0x00FCF51C	// (std::string*) cdecl
 
 enum eEventMusicState
 {

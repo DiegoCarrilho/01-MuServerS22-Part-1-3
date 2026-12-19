@@ -39,7 +39,7 @@
 #include "PlayerSkin.h"
 #include "IGCDashboard.h"
 
-#define MAIN_INIT_CHECK		0x0205DFEC	// first version byte of the main: '1' + 1 once the protector unpacked the main data
+#define MAIN_INIT_CHECK		0x02099FF8	// first version byte of the main: '1' + 1 once the protector unpacked the main data
 #define MAIN_INIT_VALUE		0x32
 
 static BYTE GetMainInitByte()
@@ -89,10 +89,10 @@ static void Setup()
 	gItemBankMng.Init();				// dump 10D37770 (10F9A608, virtualized: rebuilt loader)
 	gDailyReward.Init();				// dump 10D2E9D0 (10F95DD8, virtualized: rebuilt loader)
 	gSpecialShop.Init();				// dump 10D34AC0 (10F98C38)
-	gCustomMap.Init();	// S22 IGC_dump.dll sub_10D28340; resources keep main owners.
-	gCustomMonster.Init();				// dump 10D2B430 (10EC6068): level hook, CustomMonster.xdc and the custom-monster/Game hooks
-	gModelView.Init();					// dump 10D68A40 (10FA34C0)
-	gPlayerSkin.Init();					// dump 10D49970 (10F91FA8, S22 Setup #34)
+	gCustomMap.Init();					// S22 IGC_dump.dll sub_125EAA50 (Setup #31); resources keep main owners.
+	gPlayerSkin.Init();					// dump 125F0190 (S22 Part 1-3 Setup #32: SkinShop.xdc)
+	gCustomMonster.Init();				// dump 125EDE50 (S22 Part 1-3 Setup #33)
+	gModelView.Init();					// dump 1262D600 (S22 Part 1-3 Setup #34)
 	DLL_DBG_OK("Setup() completed (34 subsystems ready)");
 }
 

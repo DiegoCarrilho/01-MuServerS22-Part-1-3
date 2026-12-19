@@ -10,12 +10,12 @@
 #ifndef CUSTOMJEWELS_H
 #define CUSTOMJEWELS_H
 
-#define MAIN_JEWEL_APPLY_CALL1		0x00822416	// call of the jewel check of the main (cdecl, 3 arguments)
-#define MAIN_JEWEL_APPLY_CALL2		0x0081FB63
-#define MAIN_JEWEL_TYPE_HOOK		0x014B4BF4	// jmp -> TypeHook (jewel type of [ebp - 0x40])
-#define MAIN_ITEM_CHECK3			0x006C5743	// bool __thiscall (item, n)
-#define MAIN_ITEM_CHECK4			0x00A3C5FC	// bool __thiscall (item, n)
-#define MAIN_ITEM_CHECK5			0x00A3DBE1	// bool __thiscall (item)
+#define MAIN_JEWEL_APPLY_CALL1		0x008247D9	// call of the jewel check of the main (cdecl, 3 arguments)
+#define MAIN_JEWEL_APPLY_CALL2		0x00821F26
+#define MAIN_JEWEL_TYPE_HOOK		0x014DD658	// jmp -> TypeHook (jewel type of [ebp - 0x40])
+#define MAIN_ITEM_CHECK3			0x006C5914	// bool __thiscall (item, n)
+#define MAIN_ITEM_CHECK4			0x00A3EC58	// bool __thiscall (item, n)
+#define MAIN_ITEM_CHECK5			0x00A4025B	// bool __thiscall (item)
 
 class CCustomJewels
 {

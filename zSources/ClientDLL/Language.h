@@ -26,8 +26,8 @@ namespace pugi
 #define LANGUAGE_CUSTOM_SECTION		1000	// dump 10D464BE: id of the first custom section
 #define LANGUAGE_CONVERT_SIZE		0x200	// dump 10D45E2D: buffer of the code page conversion (511 chars + 0)
 #define LANGUAGE_UTF8_SIZE			0x1000	// dump 10D76F7F / 10D76B67: buffers of the UTF-8 conversion
-#define MAIN_GLOBAL_TEXT			0x0069B689	// thiscall (MAIN_GLOBAL_TEXT_OBJECT, index) -> text of the main
-#define MAIN_GLOBAL_TEXT_OBJECT		0x0732DFB0
+#define MAIN_GLOBAL_TEXT			0x0069B85A	// thiscall (MAIN_GLOBAL_TEXT_OBJECT, index) -> text of the main
+#define MAIN_GLOBAL_TEXT_OBJECT		0x074751D0
 #define LANGUAGE_MISSING_SIZE		128		// dump 10D454F0: buffer of the missing text (the dump passes 129 as its size)
 
 // dump 10E87210: ids of the fixed sections (child names of <Language> in the table)

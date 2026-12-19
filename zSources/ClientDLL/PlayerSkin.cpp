@@ -1,535 +1,292 @@
 //////////////////////////////////////////////////////////////////////
 // PlayerSkin.cpp
-// S22 Player Skin on Monsters, dump IGC_dump.dll (base 0x10CF0000):
-// Object 0x10F91FA8, Setup call #34 (0x10D49970),
-// confirmed against MuClient/unpacked_main.exe.
+// S22 Part 1-3 SkinShop custom player-skin models (.xdc),
+// dump IGC_dump.dll 22.13.0+13 (base 0x12590000):
+// Init 0x125F0190, Load 0x125F01C0, ParseModel 0x125F0D90,
+// Hook 0x125F0110, Render 0x125F19A0.
+// Confirmed against MuClient/unpacked_main.exe 1.21.25.0.
 //////////////////////////////////////////////////////////////////////
 #include "stdafx.h"
 #include "PlayerSkin.h"
 #include "HookManager.h"
-#include <cstdarg>
+#include "MuCrypto.h"
+#include "..\Library\Pugixml\src\pugixml.hpp"
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
-CPlayerSkin gPlayerSkin;	// dump 10F91FA8
+CPlayerSkin gPlayerSkin;	// dump 12A16220
 
-static DWORD g_dwAnimSpeedRet = MAIN_PLAYER_SKIN_ANIM_SPEED_RET;			// dump 10EC0AC4
-static DWORD g_dwChangeCharExtRet = MAIN_PLAYER_SKIN_CHANGE_CHAR_RET;		// dump 10EC0ACC
-static DWORD g_dwPostRenderRet = MAIN_PLAYER_SKIN_POST_RENDER_RET;			// dump 10EC0AD0
-static BYTE* g_lpLastRenderedChar = NULL;									// dump 10F92014
+static DWORD g_dwSkinShopRenderDone = MAIN_SKINSHOP_RENDER_DONE;	// dump 12967868
+static DWORD g_dwSkinShopRenderNext = MAIN_SKINSHOP_RENDER_NEXT;	// dump 1296786C
 
-typedef void* (__cdecl* tGetMainMgr)();
-typedef BYTE* (__thiscall* tFindCharByKey)(void*, int);
-typedef BYTE* (__thiscall* tGetModel)(void*, int);
-typedef BYTE(__cdecl* tDecodeItemLevel)(int);
-typedef void(__cdecl* tDecodeWingCharSet)(const BYTE*, BYTE*);
-typedef void(__cdecl* tRenderPartObject)(float, float, float, BYTE*, BYTE*, int, int, int, int, int, int, int);
-typedef bool(__cdecl* tOrigRenderEquip)(BYTE*, BYTE*, int);
+static BYTE* g_lpSkinChar = NULL;		// dump 12A16284
+static BYTE* g_lpSkinObj = NULL;		// dump 12A16288
+static BYTE* g_lpSkinArg3 = NULL;		// dump 12A1628C
+static DWORD g_dwSkinArg4 = 0;			// dump 12A16290
 
-// dump 10D4A030
-void CPlayerSkin::Log(const char* lpszFmt, ...)
-{
-	FILE* fp = NULL;
+typedef void(__cdecl* tRenderSkinModel)(
+	BYTE* lpObj,
+	DWORD dwModelType,
+	DWORD dwZero1,
+	BYTE* lpExtraVec,
+	float fScale,
+	DWORD dwZ0,
+	DWORD dwZ1,
+	DWORD dwZ2,
+	DWORD dwZ3,
+	DWORD dwZ4,
+	BYTE* lpArg3,
+	DWORD dwArg4,
+	int iTwo,
+	int iMinusOne1,
+	int iMinusOne2,
+	DWORD dwZero2);
 
-	if (fopen_s(&fp, "PlayerSkin.log", "a") == 0 && fp != NULL)
-	{
-		va_list args;
-		va_start(args, lpszFmt);
-		vfprintf(fp, lpszFmt, args);
-		va_end(args);
-		fputc('\n', fp);
-		fclose(fp);
-	}
-}
-
-// dump 10D4A080 (prologue of 0x011520C3, jmp to 0x011520C9)
-static float __declspec(naked) __cdecl CallOrigCalcAnimSpeed(BYTE* lpChar)
+// dump 125F0110 (jmp at 0x01148A3C)
+static void __declspec(naked) SkinShopRenderHook()
 {
 	__asm
 	{
-		PUSH EBP;
-		MOV EBP, ESP;
-		SUB ESP, 0x1C;
-		JMP DWORD PTR DS:[g_dwAnimSpeedRet];
+		MOV EAX, DWORD PTR SS:[EBP + 0x08];
+		MOV g_lpSkinChar, EAX;
+		MOV EAX, DWORD PTR SS:[EBP + 0x0C];
+		MOV g_lpSkinObj, EAX;
+		MOV EAX, DWORD PTR SS:[EBP + 0x10];
+		MOV g_lpSkinArg3, EAX;
+		MOV EAX, DWORD PTR SS:[EBP - 0x8B1];
+		MOV g_dwSkinArg4, EAX;
+		PUSH g_lpSkinArg3;
+		PUSH g_dwSkinArg4;
+		PUSH g_lpSkinObj;
+		PUSH g_lpSkinChar;
+		LEA ECX, gPlayerSkin;
+		CALL CPlayerSkin::RenderSkinModel;
+		MOVZX ECX, AL;
+		TEST ECX, ECX;
+		JE NOT_HANDLED;
+		JMP DWORD PTR DS:[g_dwSkinShopRenderDone];
+	NOT_HANDLED:
+		MOV EAX, DWORD PTR SS:[EBP + 0x08];
+		MOVZX EAX, BYTE PTR DS:[EAX + 0x0E];
+		TEST EAX, EAX;
+		JE CONTINUE_VANILLA;
+		JMP DWORD PTR DS:[g_dwSkinShopRenderDone];
+	CONTINUE_VANILLA:
+		JMP DWORD PTR DS:[g_dwSkinShopRenderNext];
 	}
 }
 
-// dump 10D49690 (hook at 0x011520C3)
-static float __cdecl CalcAttackSpeedHook(BYTE* lpChar)
+static bool IsRelativeClientPath(const std::string& strPath)
 {
-	if (lpChar != NULL && lpChar[0x0E] != 0 && lpChar[0x3297] == 1)
+	if (strPath.empty())
 	{
-		DWORD* lpModel = reinterpret_cast<DWORD*>(lpChar + 0x32B8);
+		return false;
+	}
 
-		if (*lpModel != MAIN_PLAYER_SKIN_MODEL_PLAYER)
+	if (strPath[0] == '\\' || strPath[0] == '/')
+	{
+		return false;
+	}
+
+	if (strPath.find(':') != std::string::npos)
+	{
+		return false;
+	}
+
+	if (strPath.find("..\\") != std::string::npos || strPath.find("../") != std::string::npos)
+	{
+		return false;
+	}
+
+	return true;
+}
+
+static bool SkinFileExists(const std::string& strPath)
+{
+	DWORD dwAttr = GetFileAttributesA(strPath.c_str());
+	return (dwAttr != INVALID_FILE_ATTRIBUTES && (dwAttr & FILE_ATTRIBUTE_DIRECTORY) == 0);
+}
+
+// dump 125F0D90
+bool CPlayerSkin::ParseSkinModel(const void* lpXmlNode, SKINSHOP_MODEL_INFO& OutInfo, std::string& strError)
+{
+	const pugi::xml_node& SkinNode = *static_cast<const pugi::xml_node*>(lpXmlNode);
+	pugi::xml_node ModelNode = SkinNode.child("Model");
+
+	if (!ModelNode)
+	{
+		return false;
+	}
+
+	OutInfo.iMonster = SkinNode.attribute("Monster").as_int(0);
+	OutInfo.iPlayer = SkinNode.attribute("Player").as_int(0);
+	OutInfo.fScale = ModelNode.attribute("Scale").as_float(1.0f);
+	OutInfo.iHiddenMesh = ModelNode.attribute("HiddenMesh").as_int(-1);
+	OutInfo.iBlendMesh = ModelNode.attribute("BlendMesh").as_int(-1);
+	OutInfo.fAnimSpeed = ModelNode.attribute("AnimSpeed").as_float(0.25f);
+	OutInfo.strPath = ModelNode.attribute("Path").as_string("");
+	OutInfo.strFile = ModelNode.attribute("File").as_string("");
+
+	if (OutInfo.iMonster < SKINSHOP_MIN_MONSTER || OutInfo.iMonster > SKINSHOP_MAX_MONSTER)
+	{
+		char szBuf[128];
+		sprintf_s(szBuf, "Monster of a skin with a Model must be %d-%d", SKINSHOP_MIN_MONSTER, SKINSHOP_MAX_MONSTER);
+		strError = szBuf;
+		return false;
+	}
+
+	if (OutInfo.strFile.empty() || OutInfo.strFile.length() > SKINSHOP_MAX_FILE_LEN ||
+		OutInfo.strFile.find_first_of("\\/:") != std::string::npos)
+	{
+		char szBuf[128];
+		sprintf_s(szBuf, "Model File must be a file name without .bmd, up to %d characters", SKINSHOP_MAX_FILE_LEN);
+		strError = szBuf;
+		return false;
+	}
+
+	if (!IsRelativeClientPath(OutInfo.strPath))
+	{
+		strError = "Model Path must be relative to the client folder";
+		return false;
+	}
+
+	char cLast = OutInfo.strPath.back();
+	std::string strNormPath = OutInfo.strPath;
+	if (cLast != '\\' && cLast != '/')
+	{
+		strNormPath += '\\';
+	}
+
+	std::string strRelBmd = strNormPath + OutInfo.strFile + ".bmd";
+	if (strRelBmd.length() > SKINSHOP_MAX_PATH_LEN)
+	{
+		char szBuf[128];
+		sprintf_s(szBuf, "Model Path + File + .bmd must be at most %d characters", SKINSHOP_MAX_PATH_LEN);
+		strError = szBuf;
+		return false;
+	}
+
+	if (!SkinFileExists(strRelBmd) && !SkinFileExists(std::string("Data\\") + strRelBmd))
+	{
+		strError = strRelBmd + " not found";
+		return false;
+	}
+
+	OutInfo.strPath = strNormPath;
+	OutInfo.strFullPath = strRelBmd;
+	return true;
+}
+
+// dump 125F01C0
+bool CPlayerSkin::Load()
+{
+	this->m_mapModels.clear();
+	this->m_bHasPlayerModel = false;
+
+	std::vector<BYTE> vtData;
+	if (!ReadEncryptedFile(std::string(SKINSHOP_FILE), vtData))
+	{
+		return false;
+	}
+
+	pugi::xml_document Doc;
+	pugi::xml_parse_result Res = Doc.load_buffer(vtData.data(), vtData.size(), pugi::parse_default);
+	if (!Res)
+	{
+		return false;
+	}
+
+	std::string strErrors;
+	pugi::xml_node SkinNode = Doc.child("SkinShop").child("Skins").child("Skin");
+
+	for (; SkinNode; SkinNode = SkinNode.next_sibling("Skin"))
+	{
+		if (!SkinNode.child("Model"))
 		{
-			DWORD dwOrig = *lpModel;
-			*lpModel = MAIN_PLAYER_SKIN_MODEL_PLAYER;
-			float fSpeed = CallOrigCalcAnimSpeed(lpChar);
-			*lpModel = dwOrig;
-			return fSpeed;
+			continue;
 		}
+
+		SKINSHOP_MODEL_INFO Info{};
+		std::string strError;
+		int iSkinID = SkinNode.attribute("ID").as_int(0);
+
+		if (!this->ParseSkinModel(&SkinNode, Info, strError))
+		{
+			char szLine[256];
+			sprintf_s(szLine, "Skin %d: %s\n", iSkinID, strError.c_str());
+			strErrors += szLine;
+			continue;
+		}
+
+		if (this->m_mapModels.find(Info.iMonster) != this->m_mapModels.end())
+		{
+			char szLine[256];
+			sprintf_s(szLine, "Skin %d: Monster %d already has a Model in another skin\n", iSkinID, Info.iMonster);
+			strErrors += szLine;
+			continue;
+		}
+
+		if (Info.iPlayer == 1)
+		{
+			this->m_bHasPlayerModel = true;
+		}
+
+		this->m_mapModels.insert(std::make_pair(Info.iMonster, Info));
 	}
 
-	return CallOrigCalcAnimSpeed(lpChar);
+	if (!strErrors.empty())
+	{
+		MessageBoxA(NULL, strErrors.c_str(), "SkinShop.xdc", MB_ICONERROR);
+	}
+
+	return true;
 }
 
-// dump 10D4A090
-static bool __cdecl OnChangeCharacterExt(int iKey, BYTE* lpCharSet, BYTE* lpChar, int iArg4)
+// dump 125F19A0
+bool CPlayerSkin::RenderSkinModel(BYTE* lpChar, BYTE* lpObj, BYTE* lpArg3, DWORD dwArg4)
 {
-	(void)iArg4;
-
-	if (lpChar == NULL)
+	if (lpChar == NULL || lpObj == NULL)
 	{
-		void* lpMgr = reinterpret_cast<tGetMainMgr>(0x0069BD81)();
-		lpChar = reinterpret_cast<tFindCharByKey>(0x006DF2A0)(lpMgr, iKey);
+		return false;
 	}
 
-	if (lpCharSet != NULL && gPlayerSkin.IsPlayerSkin(lpChar))
+	if (*reinterpret_cast<DWORD*>(lpObj + 0x5C) != SKINSHOP_MODEL_PLAYER_TYPE ||
+		*reinterpret_cast<BYTE*>(lpObj + 0x3B) != 1)
 	{
-		gPlayerSkin.DecodeEquipment(lpChar, lpCharSet);
-		return true;
+		return false;
 	}
 
-	return false;
+	DWORD dwModelType = *reinterpret_cast<DWORD*>(lpObj + 0x60);
+	std::unordered_map<int, SKINSHOP_MODEL_INFO>::const_iterator it = this->m_mapModels.find(static_cast<int>(dwModelType));
+
+	if (it == this->m_mapModels.end())
+	{
+		return false;
+	}
+
+	float fScale = *reinterpret_cast<float*>(lpObj + 0xDC);
+	tRenderSkinModel fnRender = reinterpret_cast<tRenderSkinModel>(MAIN_SKINSHOP_RENDER_MODEL);
+
+	fnRender(
+		lpObj,
+		dwModelType,
+		0,
+		lpChar + 0x1C0,
+		fScale,
+		0, 0, 0, 0, 0,
+		lpArg3,
+		dwArg4,
+		2, -1, -1, 0);
+
+	return true;
 }
 
-// dump 10D498C0 (hook at 0x0113622E)
-static void __declspec(naked) ChangeCharacterExtHook()
-{
-	__asm
-	{
-		PUSH DWORD PTR SS:[ESP + 0x10];
-		PUSH DWORD PTR SS:[ESP + 0x10];
-		PUSH DWORD PTR SS:[ESP + 0x10];
-		PUSH DWORD PTR SS:[ESP + 0x10];
-		CALL OnChangeCharacterExt;
-		ADD ESP, 0x10;
-		TEST AL, AL;
-		JNE Done;
-		PUSH EBP;
-		MOV EBP, ESP;
-		PUSH 0xFFFFFFFF;
-		JMP DWORD PTR DS:[g_dwChangeCharExtRet];
-	Done:
-		RET;
-	}
-}
-
-// dump 10D4A640 (hook call at 0x01124C70)
-static bool __cdecl RenderEquipCallHook(BYTE* lpChar, BYTE* lpObj, int iFlag)
-{
-	if (gPlayerSkin.IsPlayerSkin(lpChar))
-	{
-		gPlayerSkin.RenderEquipment(lpChar, lpObj, iFlag);
-		g_lpLastRenderedChar = lpChar;
-		return true;
-	}
-
-	return reinterpret_cast<tOrigRenderEquip>(MAIN_PLAYER_SKIN_RENDER_EQUIP_ORIG)(lpChar, lpObj, iFlag);
-}
-
-static void __cdecl OnPostMonsterRender(BYTE* lpChar, BYTE* lpObj, int iFlag)
-{
-	if (g_lpLastRenderedChar == lpChar)
-	{
-		g_lpLastRenderedChar = NULL;
-		return;
-	}
-
-	if (gPlayerSkin.IsPlayerSkin(lpChar))
-	{
-		gPlayerSkin.RenderEquipment(lpChar, lpObj, iFlag);
-	}
-}
-
-// dump 10D498F0 (hook at 0x01133518)
-static void __declspec(naked) PostMonsterRenderHook()
-{
-	__asm
-	{
-		MOVZX EAX, BYTE PTR SS:[EBP - 0x989];
-		PUSH EAX;
-		PUSH DWORD PTR SS:[EBP + 0x0C];
-		PUSH DWORD PTR SS:[EBP + 0x08];
-		CALL OnPostMonsterRender;
-		ADD ESP, 0x0C;
-		MOV ECX, 0x020913A0;
-		JMP DWORD PTR DS:[g_dwPostRenderRet];
-	}
-}
-
-// dump 10D49970
+// dump 125F0190 (S22 Part 1-3 Setup #32)
 void CPlayerSkin::Init()
 {
-	SetOp(MAIN_PLAYER_SKIN_CHANGE_CHAR_HOOK, ASM_JMP, reinterpret_cast<DWORD>(&ChangeCharacterExtHook));
-	SetOp(MAIN_PLAYER_SKIN_RENDER_EQUIP_CALL, ASM_CALL, reinterpret_cast<DWORD>(&RenderEquipCallHook));
-	SetOp(MAIN_PLAYER_SKIN_POST_RENDER_HOOK, ASM_JMP, reinterpret_cast<DWORD>(&PostMonsterRenderHook));
-	SetOp(MAIN_PLAYER_SKIN_ANIM_SPEED_HOOK, ASM_JMP, reinterpret_cast<DWORD>(&CalcAttackSpeedHook));
-}
-
-// dump 10D4A680
-void CPlayerSkin::SetMonsters(const std::unordered_set<int>& setMonsters)
-{
-	this->m_setMonsters = setMonsters;
-	Log("SetPlayerSkins: %d monsters", static_cast<int>(this->m_setMonsters.size()));
-}
-
-// dump 10D499D0
-bool CPlayerSkin::IsPlayerSkin(const BYTE* lpChar) const
-{
-	if (lpChar == NULL || lpChar[0x0E] == 0 || lpChar[0x3297] != 1)
+	if (this->Load() && this->m_bHasPlayerModel)
 	{
-		return false;
+		SetOp(MAIN_SKINSHOP_RENDER_HOOK, ASM_JMP, reinterpret_cast<DWORD>(&SkinShopRenderHook));
 	}
-
-	if (*reinterpret_cast<const DWORD*>(lpChar + 0x32B8) == MAIN_PLAYER_SKIN_MODEL_PLAYER)
-	{
-		return false;
-	}
-
-	int iMonster = static_cast<int>(*reinterpret_cast<const short*>(lpChar + 0x14E));
-	return this->m_setMonsters.count(iMonster) != 0;
-}
-
-// dump 10D496F0
-void CPlayerSkin::DecodeEquipment(BYTE* lpChar, const BYTE* lpCharSet)
-{
-	PLAYER_SKIN_EQUIP& equip = this->m_mapEquip[lpChar];
-	equip.bLogged = false;
-
-	DWORD dwLevelBits = (static_cast<DWORD>(lpCharSet[5]) << 16)
-		| (static_cast<DWORD>(lpCharSet[6]) << 8)
-		| static_cast<DWORD>(lpCharSet[7]);
-
-	int iIdx[2] =
-	{
-		((lpCharSet[0x0B] & 0xF0) << 4) | lpCharSet[0],
-		((lpCharSet[0x0C] & 0xF0) << 4) | lpCharSet[1],
-	};
-
-	for (int i = 0; i < 2; ++i)
-	{
-		equip.wItem[i] = (iIdx[i] == 0x0FFF) ? 0xFFFF : static_cast<WORD>(iIdx[i] + MAIN_PLAYER_SKIN_MODEL_ITEM);
-		equip.btLevel[i] = reinterpret_cast<tDecodeItemLevel>(0x0115204F)(static_cast<int>((dwLevelBits >> (i * 3)) & 7));
-		equip.btExc[i] = (lpCharSet[9] >> (2 - i)) & 1;
-		equip.btSet[i] = (lpCharSet[10] >> (2 - i)) & 1;
-	}
-
-	// Decode wing slot temporarily using lpChar+0x21AC, then restore original bytes
-	WORD wSaveWing = *reinterpret_cast<WORD*>(lpChar + 0x21AC);
-	BYTE btSaveWingLevel = lpChar[0x21AE];
-	BYTE btSaveWingExc = lpChar[0x21AF];
-	BYTE btSaveWingSet = lpChar[0x21B0];
-
-	reinterpret_cast<tDecodeWingCharSet>(0x01137373)(lpCharSet, lpChar);
-
-	equip.wItem[2] = *reinterpret_cast<WORD*>(lpChar + 0x21AC);
-	equip.btLevel[2] = lpChar[0x21AE];
-	equip.btExc[2] = lpChar[0x21AF];
-	equip.btSet[2] = lpChar[0x21B0];
-
-	*reinterpret_cast<WORD*>(lpChar + 0x21AC) = wSaveWing;
-	lpChar[0x21AE] = btSaveWingLevel;
-	lpChar[0x21AF] = btSaveWingExc;
-	lpChar[0x21B0] = btSaveWingSet;
-
-	Log("Decode: monster %d model %d right %d left %d wing %d",
-		static_cast<int>(*reinterpret_cast<const short*>(lpChar + 0x14E)),
-		static_cast<int>(*reinterpret_cast<const DWORD*>(lpChar + 0x32B8)),
-		static_cast<int>(equip.wItem[0]),
-		static_cast<int>(equip.wItem[1]),
-		static_cast<int>(equip.wItem[2]));
-}
-
-// dump 10D49A50
-const PLAYER_SKIN_LINKS& CPlayerSkin::ResolveModelLinks(int iModel)
-{
-	static const PLAYER_SKIN_LINKS s_EmptyLinks =
-	{
-		{ -1, -1, -1 },
-		{
-			{ { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } },
-			{ { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } },
-			{ { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } },
-		}
-	};
-
-	std::unordered_map<int, PLAYER_SKIN_LINKS>::const_iterator it = this->m_mapLinks.find(iModel);
-	if (it != this->m_mapLinks.end())
-	{
-		return it->second;
-	}
-
-	void* lpModelMgr = reinterpret_cast<tGetMainMgr>(0x006A37D2)();
-	BYTE* lpModel = reinterpret_cast<tGetModel>(0x00C2E987)(lpModelMgr, iModel);
-	BYTE* lpPlayer = reinterpret_cast<tGetModel>(0x00C2E987)(lpModelMgr, MAIN_PLAYER_SKIN_MODEL_PLAYER);
-
-	if (lpModel == NULL
-		|| *reinterpret_cast<BYTE**>(lpModel + 0x2C) == NULL
-		|| *reinterpret_cast<short*>(lpModel + 0x22) <= 0
-		|| lpPlayer == NULL
-		|| *reinterpret_cast<BYTE**>(lpPlayer + 0x2C) == NULL)
-	{
-		int iModelBones = (lpModel != NULL) ? static_cast<int>(*reinterpret_cast<short*>(lpModel + 0x22)) : -1;
-		Log("Links: model %d not ready (model %p bones %d, player %p)", iModel, lpModel, iModelBones, lpPlayer);
-		return s_EmptyLinks;
-	}
-
-	PLAYER_SKIN_LINKS& links = this->m_mapLinks[iModel];
-	links = s_EmptyLinks;
-
-	int iModelBones = static_cast<int>(*reinterpret_cast<short*>(lpModel + 0x22));
-	BYTE* lpModelBones = *reinterpret_cast<BYTE**>(lpModel + 0x2C);
-	int iPlayerBones = static_cast<int>(*reinterpret_cast<short*>(lpPlayer + 0x22));
-	BYTE* lpPlayerBones = *reinterpret_cast<BYTE**>(lpPlayer + 0x2C);
-	BYTE* lpActions = *reinterpret_cast<BYTE**>(lpPlayer + 0x30);
-	bool bHasAction0 = (*reinterpret_cast<short*>(lpPlayer + 0x26) > 0
-		&& lpActions != NULL
-		&& *reinterpret_cast<short*>(lpActions + 8) > 0);
-
-	static const int kPlayerLinkBones[3] = { 0x21, 0x2A, 0x2F };
-	const size_t kBoneStride = 0x8C;
-
-	for (int i = 0; i < 3; ++i)
-	{
-		int iLinkBone = kPlayerLinkBones[i];
-		if (iLinkBone >= iPlayerBones)
-		{
-			Log("Links: player link bone %d out of %d", iLinkBone, iPlayerBones);
-			continue;
-		}
-
-		BYTE* lpLinkBone = lpPlayerBones + static_cast<size_t>(iLinkBone) * kBoneStride;
-		BYTE btDummy = lpLinkBone[0x22];
-		short sParent = *reinterpret_cast<short*>(lpLinkBone + 0x20);
-
-		if (btDummy != 0 || sParent < 0 || sParent >= iPlayerBones)
-		{
-			Log("Links: player link bone %d dummy %d parent %d", iLinkBone, static_cast<int>(btDummy), static_cast<int>(sParent));
-			continue;
-		}
-
-		const char* lpszParentName = reinterpret_cast<const char*>(lpPlayerBones + static_cast<size_t>(sParent) * kBoneStride);
-		const char* lpszParentSpace = strchr(lpszParentName, ' ');
-		int iMatched = -1;
-
-		for (int iPass = 0; iPass < 2 && iMatched < 0; ++iPass)
-		{
-			if (iPass == 1 && lpszParentSpace == NULL)
-			{
-				break;
-			}
-
-			for (int b = 0; b < iModelBones; ++b)
-			{
-				BYTE* lpBone = lpModelBones + static_cast<size_t>(b) * kBoneStride;
-				if (lpBone[0x22] != 0)
-				{
-					continue;
-				}
-
-				const char* lpszBoneName = reinterpret_cast<const char*>(lpBone);
-				if (iPass == 0)
-				{
-					if (strcmp(lpszBoneName, lpszParentName) == 0)
-					{
-						iMatched = b;
-						break;
-					}
-				}
-				else
-				{
-					const char* lpszBoneSpace = strchr(lpszBoneName, ' ');
-					if (lpszBoneSpace != NULL && strcmp(lpszBoneSpace, lpszParentSpace) == 0)
-					{
-						iMatched = b;
-						break;
-					}
-				}
-			}
-		}
-
-		links.iBone[i] = iMatched;
-
-		if (iMatched >= 0 && bHasAction0)
-		{
-			BYTE* lpBoneMat = *reinterpret_cast<BYTE**>(lpLinkBone + 0x24);
-			if (lpBoneMat != NULL)
-			{
-				const float* lpPos = *reinterpret_cast<const float**>(lpBoneMat + 0x00);
-				const float* lpQuat = *reinterpret_cast<const float**>(lpBoneMat + 0x08);
-				if (lpPos != NULL && lpQuat != NULL)
-				{
-					double x = lpQuat[0];
-					double y = lpQuat[1];
-					double z = lpQuat[2];
-					double w = lpQuat[3];
-
-					links.fMatrix[i][0][0] = static_cast<float>(1.0 - 2.0 * (y * y + z * z));
-					links.fMatrix[i][0][1] = static_cast<float>(2.0 * (x * y - z * w));
-					links.fMatrix[i][0][2] = static_cast<float>(2.0 * (x * z + y * w));
-					links.fMatrix[i][0][3] = lpPos[0];
-
-					links.fMatrix[i][1][0] = static_cast<float>(2.0 * (x * y + z * w));
-					links.fMatrix[i][1][1] = static_cast<float>(1.0 - 2.0 * (x * x + z * z));
-					links.fMatrix[i][1][2] = static_cast<float>(2.0 * (y * z - x * w));
-					links.fMatrix[i][1][3] = lpPos[1];
-
-					links.fMatrix[i][2][0] = static_cast<float>(2.0 * (x * z - y * w));
-					links.fMatrix[i][2][1] = static_cast<float>(2.0 * (y * z + x * w));
-					links.fMatrix[i][2][2] = static_cast<float>(1.0 - 2.0 * (x * x + y * y));
-					links.fMatrix[i][2][3] = lpPos[2];
-				}
-			}
-		}
-
-		Log("Links: model %d link %d '%s' under '%s' -> bone %d, offset %.2f %.2f %.2f",
-			iModel,
-			iLinkBone,
-			reinterpret_cast<const char*>(lpLinkBone),
-			lpszParentName,
-			links.iBone[i],
-			links.fMatrix[i][0][3],
-			links.fMatrix[i][1][3],
-			links.fMatrix[i][2][3]);
-	}
-
-	return links;
-}
-
-// dump 10D4A0E0
-BYTE* CPlayerSkin::GetPartSlot(BYTE* lpChar, int iSlot)
-{
-	return (iSlot < 2) ? (lpChar + 0x19B4 + iSlot * 0x3FC) : (lpChar + 0x21AC);
-}
-
-// dump 10D4A110
-void CPlayerSkin::RenderEquipment(BYTE* lpChar, BYTE* lpObj, int iFlag)
-{
-	std::unordered_map<BYTE*, PLAYER_SKIN_EQUIP>::iterator it = this->m_mapEquip.find(lpChar);
-	if (it == this->m_mapEquip.end())
-	{
-		return;
-	}
-
-	PLAYER_SKIN_EQUIP& equip = it->second;
-	int iModel = *reinterpret_cast<int*>(lpObj + 0x5C);
-	void* lpModelMgr = reinterpret_cast<tGetMainMgr>(0x006A37D2)();
-	BYTE* lpModel = reinterpret_cast<tGetModel>(0x00C2E987)(lpModelMgr, iModel);
-	float* lpOrigBones = *reinterpret_cast<float**>(lpObj + 0x318);
-
-	if (lpModel == NULL || lpOrigBones == NULL)
-	{
-		return;
-	}
-
-	int iNumBones = static_cast<int>(*reinterpret_cast<short*>(lpModel + 0x22));
-	if (iNumBones <= 0)
-	{
-		return;
-	}
-
-	const PLAYER_SKIN_LINKS& links = this->ResolveModelLinks(iModel);
-	this->m_vtBoneBuffer.resize(static_cast<size_t>(iNumBones) * 12);
-	memcpy(this->m_vtBoneBuffer.data(), lpOrigBones, static_cast<size_t>(iNumBones) * 12 * sizeof(float));
-
-	for (int i = 0; i < 3; ++i)
-	{
-		int iBone = links.iBone[i];
-		if (iBone >= 0 && iBone < iNumBones)
-		{
-			const float* lpA = lpOrigBones + static_cast<size_t>(iBone) * 12;
-			float* lpOut = this->m_vtBoneBuffer.data() + static_cast<size_t>(iBone) * 12;
-
-			for (int r = 0; r < 3; ++r)
-			{
-				lpOut[r * 4 + 0] = lpA[r * 4 + 0] * links.fMatrix[i][0][0]
-					+ lpA[r * 4 + 1] * links.fMatrix[i][1][0]
-					+ lpA[r * 4 + 2] * links.fMatrix[i][2][0];
-				lpOut[r * 4 + 1] = lpA[r * 4 + 0] * links.fMatrix[i][0][1]
-					+ lpA[r * 4 + 1] * links.fMatrix[i][1][1]
-					+ lpA[r * 4 + 2] * links.fMatrix[i][2][1];
-				lpOut[r * 4 + 2] = lpA[r * 4 + 0] * links.fMatrix[i][0][2]
-					+ lpA[r * 4 + 1] * links.fMatrix[i][1][2]
-					+ lpA[r * 4 + 2] * links.fMatrix[i][2][2];
-				lpOut[r * 4 + 3] = lpA[r * 4 + 0] * links.fMatrix[i][0][3]
-					+ lpA[r * 4 + 1] * links.fMatrix[i][1][3]
-					+ lpA[r * 4 + 2] * links.fMatrix[i][2][3]
-					+ lpA[r * 4 + 3];
-			}
-		}
-	}
-
-	if (!equip.bLogged)
-	{
-		equip.bLogged = true;
-		Log("Render: monster %d model %d bones %d links %d %d %d",
-			static_cast<int>(*reinterpret_cast<const short*>(lpChar + 0x14E)),
-			iModel,
-			iNumBones,
-			links.iBone[0],
-			links.iBone[1],
-			links.iBone[2]);
-	}
-
-	*reinterpret_cast<float**>(lpObj + 0x318) = this->m_vtBoneBuffer.data();
-
-	for (int i = 0; i < 3; ++i)
-	{
-		if (static_cast<unsigned int>(links.iBone[i]) > 0xFF)
-		{
-			continue;
-		}
-
-		WORD wItem = equip.wItem[i];
-		if (wItem == 0xFFFF || wItem == 0x12F0 || wItem == 0x12F8)
-		{
-			continue;
-		}
-
-		if (i == 2 && *reinterpret_cast<const BYTE*>(MAIN_PLAYER_SKIN_RENDER_EQUIP_ORIG) == 0xC3)
-		{
-			continue;
-		}
-
-		BYTE* lpPart = GetPartSlot(lpChar, i);
-		WORD wSaveItem = *reinterpret_cast<WORD*>(lpPart);
-		BYTE btSave[4] = { lpPart[2], lpPart[3], lpPart[4], lpPart[5] };
-		float fSaveScale = *reinterpret_cast<float*>(lpPart + 0x14);
-
-		*reinterpret_cast<WORD*>(lpPart) = wItem;
-		lpPart[2] = equip.btLevel[i];
-		lpPart[3] = equip.btExc[i];
-		lpPart[4] = equip.btSet[i];
-		lpPart[5] = static_cast<BYTE>(links.iBone[i]);
-
-		if (i == 2)
-		{
-			*reinterpret_cast<float*>(lpPart + 0x14) = 0.25f;
-		}
-
-		reinterpret_cast<tRenderPartObject>(0x01077410)(
-			0.0f,
-			0.0f,
-			(i == 2) ? 15.0f : 0.0f,
-			lpObj,
-			lpPart,
-			static_cast<short>(wItem),
-			static_cast<signed char>(equip.btLevel[i]),
-			static_cast<int>(equip.btExc[i]),
-			0,
-			iFlag,
-			0,
-			1);
-
-		*reinterpret_cast<WORD*>(lpPart) = wSaveItem;
-		lpPart[2] = btSave[0];
-		lpPart[3] = btSave[1];
-		lpPart[4] = btSave[2];
-		lpPart[5] = btSave[3];
-		*reinterpret_cast<float*>(lpPart + 0x14) = fSaveScale;
-	}
-
-	*reinterpret_cast<float**>(lpObj + 0x318) = lpOrigBones;
 }

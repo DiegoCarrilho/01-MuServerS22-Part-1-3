@@ -36,23 +36,23 @@ class UIItemBank;
 #define NEWUI_RELEASE_DELAY			120			// dump 10DA436C: ms after the main capture before the windows get the mouse
 #define NEWUI_TAB_DELAY				250			// dump 10DA5B37: ms after a field loses the keyboard
 
-#define MAIN_NEWUI_SYSTEM			0x00CB2680	// CNewUISystem::GetInstance of the main
-#define MAIN_CHECK_MOUSE_USE		0x00CB2054	// bool CNewUISystem::CheckMouseUse (thiscall)
-#define MAIN_IS_PRESS				0x00C4A8FF	// bool IsPress(int key) (cdecl)
-#define MAIN_MOUSE_USE_HOOK1		0x01481376	// call MAIN_CHECK_MOUSE_USE
-#define MAIN_MOUSE_USE_HOOK2		0x0148CF28
-#define MAIN_MOUSE_USE_HOOK3		0x01497A1D
-#define MAIN_MOUSE_USE_HOOK4		0x01499C33
-#define MAIN_MOUSE_USE_HOOK5		0x01634C88
-#define MAIN_TAB_HOOK				0x00C802E5	// push 9 / call MAIN_IS_PRESS / pop ecx
-#define MAIN_TAB_NEXT				0x00C802ED	// after the pop
-#define MAIN_TAB_SKIP				0x00C81901	// epilogue of that function (al = 0)
-#define MAIN_LAYER_HOOK				0x016370F3	// call MAIN_LAYER_CALL
-#define MAIN_LAYER_CALL				0x00811DE8
-#define MAIN_UI_PROC_HOOK			0x00FBA9C4	// call MAIN_UI_PROC
-#define MAIN_UI_PROC				0x0083A07D	// thiscall (0x2096090, hWnd, uMsg, wParam, lParam), ret 0x10
+#define MAIN_NEWUI_SYSTEM			0x00CC6217	// CNewUISystem::GetInstance of the main
+#define MAIN_CHECK_MOUSE_USE		0x00CC5BEB	// bool CNewUISystem::CheckMouseUse (thiscall)
+#define MAIN_IS_PRESS				0x00C5E4BB	// bool IsPress(int key) (cdecl)
+#define MAIN_MOUSE_USE_HOOK1		0x014A9F9B	// call MAIN_CHECK_MOUSE_USE
+#define MAIN_MOUSE_USE_HOOK2		0x014B5943
+#define MAIN_MOUSE_USE_HOOK3		0x014C0484
+#define MAIN_MOUSE_USE_HOOK4		0x014C269A
+#define MAIN_MOUSE_USE_HOOK5		0x016680DC
+#define MAIN_TAB_HOOK				0x00C93EA9	// push 9 / call MAIN_IS_PRESS / pop ecx
+#define MAIN_TAB_NEXT				0x00C93EB1	// after the pop
+#define MAIN_TAB_SKIP				0x00C954C5	// epilogue of that function (al = 0)
+#define MAIN_LAYER_HOOK				0x0166A548	// call MAIN_LAYER_CALL
+#define MAIN_LAYER_CALL				0x008141AB
+#define MAIN_UI_PROC_HOOK			0x00FD062B	// call MAIN_UI_PROC
+#define MAIN_UI_PROC				0x0083C624	// thiscall (0x2096090, hWnd, uMsg, wParam, lParam), ret 0x10
 #define MAIN_UI_PROC_FAR_MOUSE		0x7FFF7FFF	// dump 10DA48F4: lParam of the WM_MOUSEMOVE
-#define MAIN_UI_MOUSE_FLAG			0x0B7A9A77	// BYTE of the main: a click went to an interface (cleared by the WndProc
+#define MAIN_UI_MOUSE_FLAG			0x0B8F1C75	// BYTE of the main: a click went to an interface (cleared by the WndProc
 												// before it gives a click to the main, set by the main and the DLL windows)
 
 // C1 FA:20 GS -> client: the windows of the DLL UI (dump 10D7ACD0 copies the first 14 bytes to 10DA4910)

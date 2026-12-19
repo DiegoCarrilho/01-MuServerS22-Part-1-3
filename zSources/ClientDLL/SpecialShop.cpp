@@ -263,7 +263,7 @@ void CSpecialShop::RenderItems()
 // dump 10D34E40: texts of the tab when the shop window is visible
 void CSpecialShop::UpdateTexts()
 {
-	BYTE* lpScript = ((tShopGetChild)MAIN_SHOP_SCRIPT)(((tShopGetObject)0x0080C1A5)());
+	BYTE* lpScript = ((tShopGetChild)MAIN_SHOP_SCRIPT)(((tShopGetObject)0x0080E568)());
 
 	if (lpScript == NULL || ((tShopCheck)MAIN_SCRIPT_VISIBLE)(lpScript) == 0)
 	{

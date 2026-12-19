@@ -23,8 +23,8 @@
 struct IDWriteFactory;
 struct IDWriteFontFamily;
 
-#define MAIN_WINDOW_WIDTH			0x0205E604	// int WindowWidth of the main
-#define MAIN_WINDOW_HEIGHT			0x0205E608	// int WindowHeight of the main
+#define MAIN_WINDOW_WIDTH			0x0209A5EC	// int WindowWidth of the main
+#define MAIN_WINDOW_HEIGHT			0x0209A5F0	// int WindowHeight of the main
 
 #define FONT_DEFAULT_FILE			L"ARIALUNI.TTF"	// dump 10E8EA80 / 10E8EDBC: next to the main
 #define FONT_NAME_NONE				L"-1"			// dump 10E8EA9C / 10E8EDD8: [InstallFont] Name unset

@@ -252,35 +252,35 @@ void CAntiLag::Switch(int iIndex)
 	{
 		case 0:	// dump 10D16D80
 			bOn = (this->m_bSwitch[0] == false);
-			SetEntry(0x0115A4A6, bOn);
+			SetEntry(0x0117F17B, bOn);
 			this->m_bSwitch[0] = bOn;
 			iText = 0;
 			break;
 
 		case 1:	// dump 10D16B80
 			bOn = (this->m_bSwitch[1] == false);
-			SetEntry(0x01361BC8, bOn);
-			SetWord(0x01467EAE, (bOn != false) ? 0 : 0x3E8);
-			SetEntry(0x014AEE84, bOn);
-			SetEntry(0x015D1D1E, bOn);
-			SetEntry(0x014B5453, bOn);
-			SetEntry(0x014B8A91, bOn);
-			SetEntry(0x00ABAFC9, bOn);
-			SetEntryRetn(0x00956D33, bOn, 0x18);
-			SetEntry(0x0135A185, bOn);
-			SetEntry(0x014B5FB0, bOn);
-			SetEntry(0x013076A5, bOn);
-			SetEntry(0x0135DDA2, bOn);
-			SetEntry(0x015DAA5D, bOn);
+			SetEntry(0x01387B5B, bOn);
+			SetWord(0x01490AE5, (bOn != false) ? 0 : 0x3E8);
+			SetEntry(0x014D78E8, bOn);
+			SetEntry(0x01604A88, bOn);
+			SetEntry(0x014DDEB7, bOn);
+			SetEntry(0x014E14F5, bOn);
+			SetEntry(0x00AC4180, bOn);
+			SetEntryRetn(0x00959315, bOn, 0x18);
+			SetEntry(0x013800E0, bOn);
+			SetEntry(0x014DEA14, bOn);
+			SetEntry(0x0132CDF0, bOn);
+			SetEntry(0x01383D10, bOn);
+			SetEntry(0x0160D9BB, bOn);
 			this->m_bSwitch[1] = bOn;
 			iText = 1;
 			break;
 
 		case 2:	// dump 10D16B30 / 10D16B60: the byte value is the state
 			bOn = (this->m_bSwitch[2] == false);
-			SetByte(0x015C4EE7, bOn);
-			SetByte(0x015C4E56, bOn);
-			SetByte(0x015C476E, bOn);
+			SetByte(0x015F6E4B, bOn);
+			SetByte(0x015F6DBA, bOn);
+			SetByte(0x015F66D2, bOn);
 			this->m_bSwitch[2] = bOn;
 			iText = 2;
 			break;
@@ -290,13 +290,13 @@ void CAntiLag::Switch(int iIndex)
 
 			if (bOn != false)
 			{
-				MemSet(0x01637D2F, ASM_NOP, 5);
-				MemSet(0x01637D51, ASM_NOP, 5);
+				MemSet(0x0166B184, ASM_NOP, 5);
+				MemSet(0x0166B1A6, ASM_NOP, 5);
 			}
 			else
 			{
-				SetOp(0x01637D2F, ASM_CALL, 0x00A0768F);
-				SetOp(0x01637D51, ASM_CALL, 0x0071A809);
+				SetOp(0x0166B184, ASM_CALL, 0x00A09D09);
+				SetOp(0x0166B1A6, ASM_CALL, 0x0071BFA4);
 			}
 
 			this->m_bSwitch[3] = bOn;
@@ -305,14 +305,14 @@ void CAntiLag::Switch(int iIndex)
 
 		case 4:	// dump 10D16C50
 			bOn = (this->m_bSwitch[4] == false);
-			SetEntry(0x015D2C57, bOn);
+			SetEntry(0x01605A30, bOn);
 			this->m_bSwitch[4] = bOn;
 			iText = 6;
 			break;
 
 		case 5:	// dump 10D16AD0
 			bOn = (this->m_bSwitch[5] == false);
-			SetEntry(0x015C902A, bOn);
+			SetEntry(0x015FAF8E, bOn);
 			this->m_bSwitch[5] = bOn;
 			iText = 7;
 			break;
@@ -322,11 +322,11 @@ void CAntiLag::Switch(int iIndex)
 
 			if (bOn != false)
 			{
-				MemSet(0x00DC8A2F, ASM_NOP, 5);
+				MemSet(0x00DDC535, ASM_NOP, 5);
 			}
 			else
 			{
-				SetOp(0x00DC8A2F, ASM_CALL, 0x015C902A);
+				SetOp(0x00DDC535, ASM_CALL, 0x015FAF8E);
 			}
 
 			this->m_bSwitch[6] = bOn;
@@ -335,15 +335,15 @@ void CAntiLag::Switch(int iIndex)
 
 		case 7:	// dump 10D16D50
 			bOn = (this->m_bSwitch[7] == false);
-			SetEntry(0x014AEB00, bOn);
-			SetEntry(0x014B029C, bOn);
+			SetEntry(0x014D7564, bOn);
+			SetEntry(0x014D8D00, bOn);
 			this->m_bSwitch[7] = bOn;
 			iText = 8;
 			break;
 
 		case 8:	// dump 10D16B00
 			bOn = (this->m_bSwitch[8] == false);
-			SetEntry(0x015C104C, bOn);
+			SetEntry(0x015F2DEC, bOn);
 			this->m_bSwitch[8] = bOn;
 			iText = 5;
 			break;

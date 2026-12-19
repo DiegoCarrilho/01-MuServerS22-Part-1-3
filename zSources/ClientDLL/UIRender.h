@@ -28,7 +28,7 @@
 #define UI_BITMAP_FLAG_ADDITIVE	0x01	// dump 10D73586: glBlendFunc(GL_SRC_ALPHA, GL_ONE) instead of GL_ONE_MINUS_SRC_ALPHA
 #define UI_BITMAP_FLAG_LINEAR	0x02	// dump 10D7361D: GL_LINEAR filter instead of GL_NEAREST
 
-#define MAIN_BIND_TEXTURE		0x016288D1	// void (int bitmap) of the main (S5 BindTexture)
+#define MAIN_BIND_TEXTURE		0x0165BCA4	// void (int bitmap) of the main (S5 BindTexture)
 #define MAIN_TEXTURE_WIDTH		0x204		// float of the texture of MAIN_GET_TEXTURE
 #define MAIN_TEXTURE_HEIGHT		0x208		// float
 #define MAIN_TEXTURE_ID			0x215		// GLuint (not aligned)

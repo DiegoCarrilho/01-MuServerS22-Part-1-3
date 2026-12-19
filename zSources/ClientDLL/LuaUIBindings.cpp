@@ -8,7 +8,6 @@
 #include "NewUIManager.h"
 #include "UIRender.h"
 #include "FontRenderer.h"
-#include "PlayerSkin.h"
 #include <new>
 #include <algorithm>
 #include <unordered_set>
@@ -86,7 +85,6 @@ void CLuaUIManager::RegisterBindings()
 		{ "GameInvoke", CLuaUIManager::GameInvoke },
 		{ "OnGameWindowRender", CLuaUIManager::OnGameWindowRender },
 		{ "GameWindowNames", CLuaUIManager::GameWindowNames },
-		{ "SetPlayerSkins", CLuaUIManager::SetPlayerSkins },
 		{ NULL, NULL },
 	};
 
@@ -1601,27 +1599,5 @@ int CLuaUIManager::TextInputSetAlign(lua_State* lpLua)
 	LuaUITextInput* lpInput = static_cast<LuaUITextInput*>(CLuaUIManager::CheckControl(lpLua, "LuaUITextInput"));
 
 	lpInput->m_iAlign = static_cast<int>(luaL_checkinteger(lpLua, 2));
-	return 0;
-}
-
-// dump 10D41B00
-int CLuaUIManager::SetPlayerSkins(lua_State* lpLua)
-{
-	luaL_checktype(lpLua, 1, LUA_TTABLE);
-
-	std::unordered_set<int> setMonsters;
-	size_t iCount = lua_objlen(lpLua, 1);
-
-	for (size_t i = 1; i <= iCount; ++i)
-	{
-		lua_rawgeti(lpLua, 1, static_cast<int>(i));
-		if (lua_isnumber(lpLua, -1))
-		{
-			setMonsters.insert(static_cast<int>(lua_tointeger(lpLua, -1)));
-		}
-		lua_pop(lpLua, 1);
-	}
-
-	gPlayerSkin.SetMonsters(setMonsters);
 	return 0;
 }

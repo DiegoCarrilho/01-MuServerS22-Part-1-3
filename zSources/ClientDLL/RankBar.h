@@ -18,9 +18,9 @@
 #define RANKBAR_HEIGHT			30.0f	// dump 10D71B10 (0x41F00000)
 #define RANKBAR_LEFT			50		// dump 10D71B18: x - 50
 
-#define MAIN_SCENE				0x020913A0	// int SceneFlag of the main (6 = main scene)
+#define MAIN_SCENE				0x020CD6C8	// int SceneFlag of the main (6 = main scene)
 #define MAIN_SCENE_MAIN			6
-#define MAIN_PROJECTION			0x01627DA7	// Projection(vec3* position, int* x, int* y) (cdecl)
+#define MAIN_PROJECTION			0x0165B17A	// Projection(vec3* position, int* x, int* y) (cdecl)
 
 typedef void (__cdecl* tMainProjection)(float* lpPosition, int* lpX, int* lpY);
 

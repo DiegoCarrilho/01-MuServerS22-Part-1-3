@@ -23,13 +23,13 @@
 #define BUFF_TOOLTIP_TITLE_COLOR	0xFFD8BC65
 #define BUFF_TOOLTIP_LINE_COLOR		0xFFFFFFFF
 
-#define MAIN_BUFF_TOOLTIP_HOOK		0x008E5732
-#define MAIN_BUFF_TOOLTIP_NEXT		0x008E57E2	// dump 10EC6040
-#define MAIN_TOOLTIP_LINE_SET		0x006ACD61	// cdecl (line, text, color, bold, 1)
-#define MAIN_TOOLTIP_LINE_ADD		0x0067FBF8	// cdecl (tooltip + 0x10, line)
-#define MAIN_BUFF_LINE_COUNT		0x006A7160	// thiscall (buff line list)
-#define MAIN_BUFF_LINE_GET			0x00686F99	// thiscall (buff line list, index)
-#define MAIN_BUFF_LINE_TEXT			0x006228E0	// thiscall (line) -> text
+#define MAIN_BUFF_TOOLTIP_HOOK		0x008E7CDF
+#define MAIN_BUFF_TOOLTIP_NEXT		0x008E7D8F	// dump 10EC6040
+#define MAIN_TOOLTIP_LINE_SET		0x006ACF32	// cdecl (line, text, color, bold, 1)
+#define MAIN_TOOLTIP_LINE_ADD		0x0067FD28	// cdecl (tooltip + 0x10, line)
+#define MAIN_BUFF_LINE_COUNT		0x006A7331	// thiscall (buff line list)
+#define MAIN_BUFF_LINE_GET			0x006870C9	// thiscall (buff line list, index)
+#define MAIN_BUFF_LINE_TEXT			0x006229D0	// thiscall (line) -> text
 
 #pragma pack(1)
 struct PMSG_BUFF_SET_BONUS_RECV		// C1 FA:B3 GS -> client

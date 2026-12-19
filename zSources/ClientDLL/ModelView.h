@@ -14,9 +14,9 @@
 
 #include "MainModel.h"
 
-#define MAIN_CREATE_CHARACTER_NEXT		0x0113A25C	// dump 10EDFA24
-#define MAIN_CREATE_CHARACTER_DATA		0x01138435	// cdecl (character, a2, a3, a4, float a5)
-#define MAIN_CHARACTER_INIT_OBJECT		0x0104E091	// thiscall (character + 0x35B4)
+#define MAIN_CREATE_CHARACTER_NEXT		0x0115F1CD	// dump 10EDFA24
+#define MAIN_CREATE_CHARACTER_DATA		0x0115D3A6	// cdecl (character, a2, a3, a4, float a5)
+#define MAIN_CHARACTER_INIT_OBJECT		0x0106388C	// thiscall (character + 0x35B4)
 
 enum eModelPreviewLimit
 {

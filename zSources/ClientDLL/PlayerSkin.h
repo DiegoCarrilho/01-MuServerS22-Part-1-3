@@ -1,64 +1,54 @@
 //////////////////////////////////////////////////////////////////////
 // PlayerSkin.h
-// S22 Player Skin on Monsters, dump IGC_dump.dll (base 0x10CF0000):
-// Object 0x10F91FA8, Init 0x10D49970 (S22 Setup #34).
-// Confirmed against MuClient/unpacked_main.exe (ImageBase 0x00400000).
+// S22 Part 1-3 SkinShop custom player-skin models (.xdc),
+// dump IGC_dump.dll 22.13.0+13 (base 0x12590000):
+// Object 0x12A16220, Init 0x125F0190 (S22 Part 1-3 Setup #32),
+// Load 0x125F01C0, ParseModel 0x125F0D90, Hook 0x125F0110, Render 0x125F19A0.
+// Confirmed against MuClient/unpacked_main.exe 1.21.25.0 (ImageBase 0x00400000).
 //////////////////////////////////////////////////////////////////////
 #pragma once
 
+#include <string>
 #include <unordered_map>
-#include <unordered_set>
-#include <vector>
 
-// Hook sites & helpers in unpacked_main.exe
-#define MAIN_PLAYER_SKIN_CHANGE_CHAR_HOOK	0x0113622E
-#define MAIN_PLAYER_SKIN_CHANGE_CHAR_RET	0x01136233	// dump 10EC0ACC
+// Hook site & helper in unpacked_main.exe 1.21.25.0
+#define MAIN_SKINSHOP_RENDER_HOOK	0x01148A3C	// 15 bytes -> jmp SkinShopRenderHook
+#define MAIN_SKINSHOP_RENDER_DONE	0x011495EC	// dump 12967868: skip vanilla render
+#define MAIN_SKINSHOP_RENDER_NEXT	0x01148A4B	// dump 1296786C: continue vanilla render
+#define MAIN_SKINSHOP_RENDER_MODEL	0x015F2DEC	// cdecl 16 args (dump 125F1A12)
 
-#define MAIN_PLAYER_SKIN_RENDER_EQUIP_CALL	0x01124C70
-#define MAIN_PLAYER_SKIN_RENDER_EQUIP_ORIG	0x0115A4A6
+#define SKINSHOP_FILE				".\\Data\\Local\\SkinShop.xdc"
+#define SKINSHOP_MIN_MONSTER		995
+#define SKINSHOP_MAX_MONSTER		2499
+#define SKINSHOP_MAX_FILE_LEN		47
+#define SKINSHOP_MAX_PATH_LEN		63
+#define SKINSHOP_MODEL_PLAYER_TYPE	0x0A96		// 2710
 
-#define MAIN_PLAYER_SKIN_POST_RENDER_HOOK	0x01133518
-#define MAIN_PLAYER_SKIN_POST_RENDER_RET	0x0113351D	// dump 10EC0AD0
-
-#define MAIN_PLAYER_SKIN_ANIM_SPEED_HOOK	0x011520C3
-#define MAIN_PLAYER_SKIN_ANIM_SPEED_RET		0x011520C9	// dump 10EC0AC4
-
-#define MAIN_PLAYER_SKIN_MODEL_PLAYER		0x0A94		// 2708 (MODEL_PLAYER)
-#define MAIN_PLAYER_SKIN_MODEL_ITEM			0x0AE9		// 2793 (MODEL_ITEM)
-
-struct PLAYER_SKIN_EQUIP
+struct SKINSHOP_MODEL_INFO
 {
-	WORD wItem[3];
-	BYTE btLevel[3];
-	BYTE btExc[3];
-	BYTE btSet[3];
-	bool bLogged;
-};
-
-struct PLAYER_SKIN_LINKS
-{
-	int iBone[3];
-	float fMatrix[3][3][4];
+	int iMonster;
+	int iPlayer;
+	float fScale;
+	int iHiddenMesh;
+	int iBlendMesh;
+	float fAnimSpeed;
+	std::string strPath;
+	std::string strFile;
+	std::string strFullPath;
 };
 
 class CPlayerSkin
 {
 public:
-	void Init();	// dump 10D49970
-	void SetMonsters(const std::unordered_set<int>& setMonsters);	// dump 10D4A680
-	bool IsPlayerSkin(const BYTE* lpChar) const;	// dump 10D499D0
-	void DecodeEquipment(BYTE* lpChar, const BYTE* lpCharSet);	// dump 10D496F0
-	void RenderEquipment(BYTE* lpChar, BYTE* lpObj, int iFlag);	// dump 10D4A110
-	static void Log(const char* lpszFmt, ...);	// dump 10D4A030
+	void Init();	// dump 125F0190
+	bool Load();	// dump 125F01C0
+	bool RenderSkinModel(BYTE* lpChar, BYTE* lpObj, BYTE* lpArg3, DWORD dwArg4);	// dump 125F19A0
 
 private:
-	const PLAYER_SKIN_LINKS& ResolveModelLinks(int iModel);	// dump 10D49A50
-	static BYTE* GetPartSlot(BYTE* lpChar, int iSlot);	// dump 10D4A0E0
+	bool ParseSkinModel(const void* lpXmlNode, SKINSHOP_MODEL_INFO& OutInfo, std::string& strError);	// dump 125F0D90
 
-	std::unordered_set<int> m_setMonsters;
-	std::unordered_map<BYTE*, PLAYER_SKIN_EQUIP> m_mapEquip;
-	std::unordered_map<int, PLAYER_SKIN_LINKS> m_mapLinks;
-	std::vector<float> m_vtBoneBuffer;
+	std::unordered_map<int, SKINSHOP_MODEL_INFO> m_mapModels;
+	bool m_bHasPlayerModel = false;
 };
 
 extern CPlayerSkin gPlayerSkin;

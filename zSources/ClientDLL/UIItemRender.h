@@ -27,41 +27,41 @@
 #define UI_ITEM_SLOT_SCALE			0.125f		// dump 10E8B2E0: size of an inventory slot unit
 #define UI_ITEM_FIT_SCALE			0.9f		// dump 10E8B2E4
 
-#define MAIN_INTERFACE				0x0080C1A5	// returns the interface object of the main
-#define MAIN_ITEM_MANAGER			0x006B91A5	// thiscall (interface)
-#define MAIN_ITEM_CREATE			0x00C8DE75	// thiscall (manager, BYTE data[16]) -> item
-#define MAIN_TOOLTIP_WINDOW			0x00728EA3	// thiscall (interface): tooltip window (+0x8C owner, +0x90 item)
-#define MAIN_TOOLTIP_HIDE			0x008E5AB0	// thiscall (tooltip window)
-#define MAIN_SCALE_X				0x006A38B2	// float thiscall (interface)
-#define MAIN_SCALE_Y				0x006A38A0	// float thiscall (interface)
-#define MAIN_WINDOW_X				0x007F5C5F	// float thiscall (window)
-#define MAIN_WINDOW_Y				0x007F5D57	// float thiscall (window)
-#define MAIN_WINDOW_SCALE			0x00807212	// float thiscall (window)
-#define MAIN_ITEM_RENDER			0x0149AA22	// cdecl, 16 arguments (item, x, y, w, h, ...)
-#define MAIN_ITEM_ATTRIBUTE_GET		0x00A40DCD	// returns the item attribute object
-#define MAIN_ITEM_ATTRIBUTE_FIND	0x00A41F71	// thiscall (object, type) -> attribute (+0x25A width, +0x25B height)
-#define MAIN_ITEM_MODEL				0x00EBF040	// thiscall (0x732EA98, type) -> model (+0x14 scale)
-#define MAIN_SCREEN_HEIGHT			0x0205E608	// int
-#define MAIN_MOUSE_X				0x0C138FE0	// int
-#define MAIN_MOUSE_Y				0x0C138FE4	// int
-#define MAIN_ITEM_CREATE_TYPE		0x00C8E085	// thiscall (manager, category, index, level << 3, durability, 4 x 0, BYTE[5], BYTE[3])
-#define MAIN_ITEM_DELETE			0x008B9417	// thiscall (item, 1)
-#define MAIN_TOOLTIP_VISIBLE		0x007F5E4F	// bool thiscall (tooltip window)
-#define MAIN_TOOLTIP_PREPARE		0x009FC7FB	// cdecl (item, -1, -1)
-#define MAIN_TOOLTIP_SHOW			0x00A466F0	// cdecl (item, 0, x, y, width, height, -1, 0, 0, 0)
-#define MAIN_UI_INPUT_OBJECT		0x0069C20A	// thiscall (interface)
-#define MAIN_UI_INPUT_BUSY			0x00967446	// thiscall (input object), non zero while a main window takes the input
-#define MAIN_SCREEN_WIDTH			0x0205E604	// int
-#define MAIN_2D_BEGIN1				0x0162E29F	// cdecl, the GL state calls of 10D75830 / 10D75BC0 (names not recovered)
-#define MAIN_2D_BEGIN2				0x0162E1F9
-#define MAIN_2D_BEGIN3				0x0162811C	// cdecl (0x0C138E1C)
-#define MAIN_2D_BEGIN3_ARG			0x0C138E1C
-#define MAIN_2D_BEGIN4				0x01628292
-#define MAIN_2D_BEGIN5				0x0162831E
-#define MAIN_2D_END1				0x016292F6
-#define MAIN_2D_END2				0x0162E2C4
-#define MAIN_2D_END3				0x0162E24C
-#define MAIN_2D_END4				0x016282B5
+#define MAIN_INTERFACE				0x0080E568	// returns the interface object of the main
+#define MAIN_ITEM_MANAGER			0x006B9376	// thiscall (interface)
+#define MAIN_ITEM_CREATE			0x00CA1A36	// thiscall (manager, BYTE data[16]) -> item
+#define MAIN_TOOLTIP_WINDOW			0x0072A63B	// thiscall (interface): tooltip window (+0x8C owner, +0x90 item)
+#define MAIN_TOOLTIP_HIDE			0x008E805D	// thiscall (tooltip window)
+#define MAIN_SCALE_X				0x006A3A83	// float thiscall (interface)
+#define MAIN_SCALE_Y				0x006A3A71	// float thiscall (interface)
+#define MAIN_WINDOW_X				0x007F8022	// float thiscall (window)
+#define MAIN_WINDOW_Y				0x007F811A	// float thiscall (window)
+#define MAIN_WINDOW_SCALE			0x008095D8	// float thiscall (window)
+#define MAIN_ITEM_RENDER			0x014C3489	// cdecl, 16 arguments (item, x, y, w, h, ...)
+#define MAIN_ITEM_ATTRIBUTE_GET		0x00A43447	// returns the item attribute object
+#define MAIN_ITEM_ATTRIBUTE_FIND	0x00A445EB	// thiscall (object, type) -> attribute (+0x25A width, +0x25B height)
+#define MAIN_ITEM_MODEL				0x00ED4BE3	// thiscall (0x732EA98, type) -> model (+0x14 scale)
+#define MAIN_SCREEN_HEIGHT			0x0209A5F0	// int
+#define MAIN_MOUSE_X				0x0C280250	// int
+#define MAIN_MOUSE_Y				0x0C280254	// int
+#define MAIN_ITEM_CREATE_TYPE		0x00CA1C46	// thiscall (manager, category, index, level << 3, durability, 4 x 0, BYTE[5], BYTE[3])
+#define MAIN_ITEM_DELETE			0x008BB9A8	// thiscall (item, 1)
+#define MAIN_TOOLTIP_VISIBLE		0x007F8212	// bool thiscall (tooltip window)
+#define MAIN_TOOLTIP_PREPARE		0x009FEEB6	// cdecl (item, -1, -1)
+#define MAIN_TOOLTIP_SHOW			0x00A48C82	// cdecl (item, 0, x, y, width, height, -1, 0, 0, 0)
+#define MAIN_UI_INPUT_OBJECT		0x0069C3DB	// thiscall (interface)
+#define MAIN_UI_INPUT_BUSY			0x00969A24	// thiscall (input object), non zero while a main window takes the input
+#define MAIN_SCREEN_WIDTH			0x0209A5EC	// int
+#define MAIN_2D_BEGIN1				0x01661672	// cdecl, the GL state calls of 10D75830 / 10D75BC0 (names not recovered)
+#define MAIN_2D_BEGIN2				0x016615CC
+#define MAIN_2D_BEGIN3				0x0165B4EF	// cdecl (0x0C138E1C)
+#define MAIN_2D_BEGIN3_ARG			0x0C280070
+#define MAIN_2D_BEGIN4				0x0165B665
+#define MAIN_2D_BEGIN5				0x0165B6F1
+#define MAIN_2D_END1				0x0165C6C9
+#define MAIN_2D_END2				0x01661697
+#define MAIN_2D_END3				0x0166161F
+#define MAIN_2D_END4				0x0165B688
 #define UI_ITEM_MAX_CATEGORY		20			// dump 10D75971
 #define UI_ITEM_MAX_INDEX			0x1FF		// dump 10D7597A
 #define UI_ITEM_MAX_LEVEL			15			// dump 10D75986

@@ -19,22 +19,22 @@
 #define RECONNECTSYSTEM_H
 
 // main.exe addresses (main_dump_SCY.exe)
-#define MAIN_SERVER_INDEX			0x0733D71C	// int: server picked by the main (rand() % 400 at 0xFFEFE8)
-#define MAIN_SELECT_SERVER_HOOK		0x00FFEFE8	// mov [0x733D71C], edx / push [0x733D71C]
-#define MAIN_SELECT_SERVER_RETURN	0x00FFEFF4
-#define MAIN_CONNECTION_CLOSED		0x01630777	// mov dword ptr [0xC139400], 1 / push "> Connection closed. "
-#define MAIN_CONNECTION_CLOSED_FLAG	0x0C139400
-#define MAIN_CONNECTION_CLOSED_NEXT	0x01630781	// main path of the closed connection (message box)
-#define MAIN_CONNECTION_CLOSED_SKIP	0x016308AD	// end of that path (the reconnect system takes over)
-#define MAIN_WINDOW					0x0733D180	// HWND of the main (stored after CreateWindow 0xFBBD12, 0xFB8916)
-#define MAIN_CHARACTER_MANAGER		0x0069BD81	// returns the character manager (cdecl, no arguments)
-#define MAIN_GET_CHARACTER			0x006DF2A0	// manager->GetCharacter(index) (__thiscall, index 0..399)
+#define MAIN_SERVER_INDEX			0x07484690	// int: server picked by the main (rand() % 400 at 0xFFEFE8)
+#define MAIN_SELECT_SERVER_HOOK		0x010147B4	// mov [0x733D71C], edx / push [0x733D71C]
+#define MAIN_SELECT_SERVER_RETURN	0x010147C0
+#define MAIN_CONNECTION_CLOSED		0x01663B4A	// mov dword ptr [0xC139400], 1 / push "> Connection closed. "
+#define MAIN_CONNECTION_CLOSED_FLAG	0x0C280670
+#define MAIN_CONNECTION_CLOSED_NEXT	0x01663B54	// main path of the closed connection (message box)
+#define MAIN_CONNECTION_CLOSED_SKIP	0x01663C80	// end of that path (the reconnect system takes over)
+#define MAIN_WINDOW					0x07484300	// HWND of the main (stored after CreateWindow 0xFBBD12, 0xFB8916)
+#define MAIN_CHARACTER_MANAGER		0x0069BF52	// returns the character manager (cdecl, no arguments)
+#define MAIN_GET_CHARACTER			0x006DF475	// manager->GetCharacter(index) (__thiscall, index 0..399)
 
 typedef void* (__cdecl * tMainCharacterManager)();
 typedef BYTE* (__thiscall * tMainGetCharacter)(void* lpManager, int iIndex);
-#define MAIN_GET_HERO				0x0069BCF4	// returns the hero character (cdecl)
-#define MAIN_REJOIN_FLAG			0x0733D57C	// set to 1 by the rejoin (10D7EB50)
-#define MAIN_RECONNECT_RESET		0x02091350	// cleared when the new socket is given to the main
+#define MAIN_GET_HERO				0x0069BEC5	// returns the hero character (cdecl)
+#define MAIN_REJOIN_FLAG			0x07484810	// set to 1 by the rejoin (10D7EB50)
+#define MAIN_RECONNECT_RESET		0x020CD678	// cleared when the new socket is given to the main
 
 #define RECONNECT_MAX_CHARACTER		400		// dump 10D7DF40: characters of the main manager
 #define RECONNECT_STATE_TIMEOUT		5000	// dump 10D7ECA0: states 0 and 1 (ms)

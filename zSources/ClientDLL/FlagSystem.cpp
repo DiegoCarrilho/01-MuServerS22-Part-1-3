@@ -22,21 +22,21 @@ typedef bool (__thiscall* tFlagScriptCheck)(BYTE* lpScript);
 typedef void (__thiscall* tFlagScriptCall)(BYTE* lpScript);
 typedef void (__cdecl* tFlagUseItem)(int iData, int iValue);
 
-static DWORD g_dwLuaCallNext = 0x008DA616;		// dump 10EDF8CC
-static DWORD g_dwItemModelSame = 0x0149B58A;	// dump 10EDF8D0
-static DWORD g_dwItemModelNext = 0x0149B5C2;	// dump 10EDF8D4
-static DWORD g_dwFlagReleaseNext = 0x0072CCD4;	// dump 10EDF8E0
-static DWORD g_dwFlagUseDone = 0x00804F13;		// dump 10EDF8E8
-static DWORD g_dwFlagUseNext = 0x00803D9B;		// dump 10EDF8EC
-static DWORD g_dwFlagCheck1Yes = 0x00821A04;	// dump 10EDF8F4
-static DWORD g_dwFlagCheck1Next = 0x008218C8;	// dump 10EDF8F8
-static DWORD g_dwFlagCheck2Yes = 0x00821C18;	// dump 10EDF8FC
-static DWORD g_dwFlagCheck2Next = 0x00821C00;	// dump 10EDF900
-static DWORD g_dwHeroFlagDone = 0x00FEFA0A;		// dump 10EDF904
-static DWORD g_dwHeroFlagNext = 0x00FEF79B;		// dump 10EDF908
-static DWORD g_dwFlagCheck3No = 0x00FD5D2F;		// dump 10EDF914
-static DWORD g_dwFlagCheck3Yes = 0x00FD5D3D;	// dump 10EDF918
-static DWORD g_dwFlagLoadCall = 0x01610076;		// call replaced at 0x16054DC
+static DWORD g_dwLuaCallNext = 0x008DCBD7;		// dump 10EDF8CC
+static DWORD g_dwItemModelSame = 0x014C3FF3;	// dump 10EDF8D0
+static DWORD g_dwItemModelNext = 0x014C402B;	// dump 10EDF8D4
+static DWORD g_dwFlagReleaseNext = 0x0072E469;	// dump 10EDF8E0
+static DWORD g_dwFlagUseDone = 0x008072D9;		// dump 10EDF8E8
+static DWORD g_dwFlagUseNext = 0x00806164;		// dump 10EDF8EC
+static DWORD g_dwFlagCheck1Yes = 0x00823DC7;	// dump 10EDF8F4
+static DWORD g_dwFlagCheck1Next = 0x00823C8B;	// dump 10EDF8F8
+static DWORD g_dwFlagCheck2Yes = 0x00823FDB;	// dump 10EDF8FC
+static DWORD g_dwFlagCheck2Next = 0x00823FC3;	// dump 10EDF900
+static DWORD g_dwHeroFlagDone = 0x010051E5;		// dump 10EDF904
+static DWORD g_dwHeroFlagNext = 0x01004F76;		// dump 10EDF908
+static DWORD g_dwFlagCheck3No = 0x00FEB50C;		// dump 10EDF914
+static DWORD g_dwFlagCheck3Yes = 0x00FEB51A;	// dump 10EDF918
+static DWORD g_dwFlagLoadCall = 0x016433DF;		// call replaced at 0x16054DC
 
 static DWORD g_dwOnLuaCall = (DWORD)&CFlagSystem::OnLuaCall;
 static DWORD g_dwGetFlagModel = (DWORD)&CFlagSystem::GetFlagModel;
@@ -55,21 +55,21 @@ static int __cdecl UseFlagItem(BYTE* lpItem, int iData)
 		return 0;
 	}
 
-	if (*(BYTE*)0x0C138E85 != 0 || *(BYTE*)0x0C138E87 != 0 || *(BYTE*)0x0C138EA0 != 0)
+	if (*(BYTE*)0x0C2800D6 != 0 || *(BYTE*)0x0C2800F0 != 0 || *(BYTE*)0x0C2800F1 != 0)
 	{
 		return 1;
 	}
 
-	if (((tFlagScriptCheckByte)0x00A3DDA7)(lpItem) != 1)
+	if (((tFlagScriptCheckByte)0x00A40421)(lpItem) != 1)
 	{
 		return 1;
 	}
 
 	int iValue = (lpItem[0x38] == FLAG_DURABILITY_LOWERED) ? FLAG_DURABILITY_RAISED : FLAG_DURABILITY_LOWERED;
 
-	if (((tFlagScriptCheckByte)0x00E01A95)(((tFlagGetObject)0x0070014E)()) == 1)
+	if (((tFlagScriptCheckByte)0x00E1559B)(((tFlagGetObject)0x007019A1)()) == 1)
 	{
-		((tFlagUseItem)0x008072FD)(iData + 0x0C, iValue);
+		((tFlagUseItem)0x008096C3)(iData + 0x0C, iValue);
 	}
 
 	return 1;
@@ -98,7 +98,7 @@ static int __cdecl SetHeroFlag(BYTE* lpItem, int iValue)
 	else
 	{
 		gViewportExt.SetFlag(wIndex, VIEWPORT_EXT_NO_FLAG);
-		((tFlagCharacter)0x0072CCC4)(*(BYTE**)MAIN_HERO);
+		((tFlagCharacter)0x0072E459)(*(BYTE**)MAIN_HERO);
 	}
 
 	return 1;
@@ -303,19 +303,19 @@ CFlagSystem::~CFlagSystem()
 // dump 10D345B0
 void CFlagSystem::Init()
 {
-	SetOp(0x008DA60C, ASM_JMP, (DWORD)&LuaCallHook);
-	SetOp(0x016054DC, ASM_CALL, (DWORD)&LoadModelsHook);
-	SetOp(0x0149B580, ASM_JMP, (DWORD)&ItemModelHook);
-	SetOp(0x0115B3A6, ASM_CALL, (DWORD)&CFlagSystem::CreateFlagEffect);
-	SetOp(0x0115B3AF, ASM_CALL, (DWORD)&CFlagSystem::RenderFlagEffect);
-	SetOp(0x0072CCCD, ASM_JMP, (DWORD)&FlagReleaseHook);
-	SetOp(0x00800A09, ASM_CALL, (DWORD)&CFlagSystem::IsFlagRaised);
-	SetOp(0x0081E94A, ASM_CALL, (DWORD)&CFlagSystem::IsFlagRaised);
-	SetOp(0x00803D94, ASM_JMP, (DWORD)&FlagUseHook);
-	SetOp(0x008218B7, ASM_JMP, (DWORD)&FlagCheck1Hook);
-	SetOp(0x00821BFB, ASM_JMP, (DWORD)&FlagCheck2Hook);
-	SetOp(0x00FEF791, ASM_JMP, (DWORD)&HeroFlagHook);
-	SetOp(0x00FD5D29, ASM_JMP, (DWORD)&FlagCheck3Hook);
+	SetOp(0x008DCBCD, ASM_JMP, (DWORD)&LuaCallHook);
+	SetOp(0x01638339, ASM_CALL, (DWORD)&LoadModelsHook);
+	SetOp(0x014C3FE9, ASM_JMP, (DWORD)&ItemModelHook);
+	SetOp(0x0118008B, ASM_CALL, (DWORD)&CFlagSystem::CreateFlagEffect);
+	SetOp(0x01180094, ASM_CALL, (DWORD)&CFlagSystem::RenderFlagEffect);
+	SetOp(0x0072E462, ASM_JMP, (DWORD)&FlagReleaseHook);
+	SetOp(0x00802DD2, ASM_CALL, (DWORD)&CFlagSystem::IsFlagRaised);
+	SetOp(0x00820D0D, ASM_CALL, (DWORD)&CFlagSystem::IsFlagRaised);
+	SetOp(0x0080615D, ASM_JMP, (DWORD)&FlagUseHook);
+	SetOp(0x00823C7A, ASM_JMP, (DWORD)&FlagCheck1Hook);
+	SetOp(0x00823FBE, ASM_JMP, (DWORD)&FlagCheck2Hook);
+	SetOp(0x01004F6C, ASM_JMP, (DWORD)&HeroFlagHook);
+	SetOp(0x00FEB506, ASM_JMP, (DWORD)&FlagCheck3Hook);
 }
 
 // dump 10D34790: C3 FA:AA FlagItemOption
@@ -330,7 +330,7 @@ void CFlagSystem::SetTradeEnable(bool bEnable)
 // visible when the flag items are on; off: the label of the dump and hidden
 void CFlagSystem::UpdateTradeButton()
 {
-	BYTE* lpScript = ((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)());
+	BYTE* lpScript = ((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)());
 
 	if (this->m_bTradeEnable != false)
 	{
@@ -338,12 +338,12 @@ void CFlagSystem::UpdateTradeButton()
 		_snprintf_s(szLabel, sizeof(szLabel), _TRUNCATE, "%s", CLanguage::GetMainTextUtf8(0x15E0).c_str());
 
 		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(lpScript, "SetBtnFlagTradeLabel", "%s", szLabel);
-		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)()), "SetBtnFlagTradeVisible", "%d", 1);
+		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)()), "SetBtnFlagTradeVisible", "%d", 1);
 	}
 	else
 	{
 		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(lpScript, "SetBtnFlagTradeLabel", "%s", "ADMIN IS THIEF");
-		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)()), "SetBtnFlagTradeVisible", "%d", 0);
+		((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)()), "SetBtnFlagTradeVisible", "%d", 0);
 	}
 }
 
@@ -360,19 +360,19 @@ void __stdcall CFlagSystem::OnLuaCall(const char* lpszName)
 
 	gProtocolParse.DataSend(btSend, 5, 1, 0);
 
-	if (((tFlagScriptCheck)0x008F1D82)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)())) != false)
+	if (((tFlagScriptCheck)0x008F435E)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)())) != false)
 	{
 		return;
 	}
 
-	if (((tFlagScriptCheck)0x007F5E4F)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)())) != false)
+	if (((tFlagScriptCheck)0x007F8212)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)())) != false)
 	{
 		return;
 	}
 
-	((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)()), "SetVisible", "%d", 0);
+	((int(__cdecl*)(BYTE*, const char*, const char*, ...))MAIN_LUA_CALL)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)()), "SetVisible", "%d", 0);
 
-	((tFlagScriptCall)0x007F5EBD)(((tFlagGetScript)0x00816158)(((tFlagGetObject)0x0080C1A5)()));
+	((tFlagScriptCall)0x007F8280)(((tFlagGetScript)0x0081851B)(((tFlagGetObject)0x0080E568)()));
 }
 
 // integration helper (no dump address): 0xA422A1 (attribute object of 0xA40DCD, item, attribute) of 10D33FA0, called
@@ -450,7 +450,7 @@ bool __stdcall CFlagSystem::IsFlagRaised(BYTE* lpItem)
 // character (CViewportExt) when it has none
 void __cdecl CFlagSystem::CreateFlagEffect(BYTE* lpCharacter)
 {
-	((tFlagCharacter)0x0072C8EF)(lpCharacter);
+	((tFlagCharacter)0x0072E084)(lpCharacter);
 
 	if (*(int*)MAIN_SCENE_FLAG != 6)
 	{
@@ -477,7 +477,7 @@ void __cdecl CFlagSystem::CreateFlagEffect(BYTE* lpCharacter)
 // dump 10D34510 (call at 0x115B3AF): the replaced 0x72CBEF, then the flag effect of the character
 void __cdecl CFlagSystem::RenderFlagEffect(BYTE* lpCharacter)
 {
-	((tFlagCharacter)0x0072CBEF)(lpCharacter);
+	((tFlagCharacter)0x0072E384)(lpCharacter);
 
 	VIEWPORT_EXT_INFO* lpInfo = gViewportExt.Get(*(WORD*)(lpCharacter + 0x46));
 

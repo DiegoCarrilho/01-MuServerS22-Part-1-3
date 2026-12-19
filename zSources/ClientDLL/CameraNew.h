@@ -32,46 +32,46 @@
 #define CAMERA_CHAT_SHORT_LIFE		10			// dump 10D19116: chat line with less life time gets the dim color
 
 // main.exe addresses (main_dump_SCY.exe 6AA8BAF3)
-#define CAMERA_MAIN_ZOOM			0x0205E614	// float: field of view of the camera (+0x18)
-#define CAMERA_MAIN_ANGLE_Z			0x0C138DFC	// float: rotation of the camera (+0x1C)
-#define CAMERA_MAIN_ANGLE_X			0x01D6F0C0	// float: pitch of the camera (+0x20)
-#define CAMERA_MAIN_HEIGHT			0x01D1E8E8	// float: changed with the pitch by PageUp / PageDown (+0x24)
-#define CAMERA_MAIN_VIEW_DIR		0x0C138E1C	// float[2] read by 10D18390
-#define CAMERA_MAIN_MAP				0x0205E5CC	// int: current map
-#define CAMERA_MAIN_SCENE			0x020913A0	// int: scene (6 = game)
-#define CAMERA_MAIN_HERO			0x0A710A54	// CHARACTER* of the hero
-#define CAMERA_MAIN_SELECTED		0x0205E134	// int: character under the mouse (0..399)
-#define CAMERA_MAIN_FONT_HEIGHT		0x0B7AB0F4	// int: font height of the main (> 0)
-#define CAMERA_MAIN_FONT_RATE		0x07330204	// float: divisor of the font height (> 0)
-#define CAMERA_MAIN_WINDOW_WIDTH	0x0205E604	// int
-#define CAMERA_MAIN_PROJECTION		0x01627F59	// float* (float* position, float* x, float* y) (cdecl)
-#define CAMERA_MAIN_CHARACTER_MANAGER 0x0069BD81	// CCharacterManager::GetSingleton()
-#define CAMERA_MAIN_GET_CHARACTER	0x006DF2A0	// CHARACTER* CCharacterManager::GetCharacter(int) (thiscall)
-#define CAMERA_MAIN_KEEP_POSITION	0x01605B37	// fstp [0x205E614] (6 bytes): NOPs while Insert keeps the position
-#define CAMERA_MAIN_DISABLED_FUNC	0x006C9911	// entry of a function of the main: ret (Init)
-#define CAMERA_MAIN_MAP6_CHECK		0x0162F991	// cmp [0x205E5CC], 6: immediate 6 -> 0xFF (Camera3D)
-#define CAMERA_MAIN_ZOOM_CALL		0x00FBAEDF	// call 0x1636D33 (5 bytes): NOPs (Camera3D)
-#define CAMERA_MAIN_ZOOM_STORE1		0x01633BF6	// fstp [0x205E614] (6 bytes): NOPs (Camera3D)
-#define CAMERA_MAIN_ZOOM_STORE2		0x01633C3C	// movss [0x205E614], xmm0 (8 bytes): NOPs (Camera3D)
-#define CAMERA_MAIN_PLATE_INFO_CALL	0x009EA3D1	// call 0x7F4A24 -> PlateInfoHook (10D18530)
-#define CAMERA_MAIN_PLATE_MSG_CALL	0x009EB6C3	// call 0x9EF8E9 ("setMessage") -> PlateMessageHook (10D18560)
-#define CAMERA_MAIN_PLATE_CHECK		0x009EA33F	// 11 bytes -> jmp PlateCheckHook (10D18590)
-#define CAMERA_MAIN_SPRITE_CALL1	0x0162B50B	// call 0x162A71C -> SpriteHook (10D18510)
-#define CAMERA_MAIN_SPRITE_CALL2	0x0162B390	// call 0x162A71C -> SpriteHook (10D18510)
-#define CAMERA_MAIN_CHAT_CALL		0x01488718	// call 0x14871DA -> ChatHook (10D184F0)
-#define CAMERA_MAIN_PLATE_INFO		0x007F4A24	// original of the plate info call (thiscall, 1 argument)
-#define CAMERA_MAIN_PLATE_MSG		0x009EF8E9	// original of the setMessage call (thiscall, 4 arguments)
-#define CAMERA_MAIN_PLATE_SAME		0x009EA34A	// dump 10EC6000: return of PlateCheckHook (value compared)
-#define CAMERA_MAIN_PLATE_CHANGED	0x009EA36F	// dump 10EC6004: return of PlateCheckHook (value changed)
-#define CAMERA_MAIN_SPRITE			0x0162A71C	// original sprite render (cdecl, 8 arguments)
-#define CAMERA_MAIN_CHAT			0x014871DA	// original chat box render (cdecl, x, y, CHAT*)
+#define CAMERA_MAIN_ZOOM			0x0209A5FC	// float: field of view of the camera (+0x18)
+#define CAMERA_MAIN_ANGLE_Z			0x0C280050	// float: rotation of the camera (+0x1C)
+#define CAMERA_MAIN_ANGLE_X			0x01DA6C30	// float: pitch of the camera (+0x20)
+#define CAMERA_MAIN_HEIGHT			0x01D54910	// float: changed with the pitch by PageUp / PageDown (+0x24)
+#define CAMERA_MAIN_VIEW_DIR		0x0C280070	// float[2] read by 10D18390
+#define CAMERA_MAIN_MAP				0x0209A5CC	// int: current map
+#define CAMERA_MAIN_SCENE			0x020CD6C8	// int: scene (6 = game)
+#define CAMERA_MAIN_HERO			0x0A857CD4	// CHARACTER* of the hero
+#define CAMERA_MAIN_SELECTED		0x0209A190	// int: character under the mouse (0..399)
+#define CAMERA_MAIN_FONT_HEIGHT		0x0B904218	// int: font height of the main (> 0)
+#define CAMERA_MAIN_FONT_RATE		0x07477420	// float: divisor of the font height (> 0)
+#define CAMERA_MAIN_WINDOW_WIDTH	0x0209A5EC	// int
+#define CAMERA_MAIN_PROJECTION		0x0165B32C	// float* (float* position, float* x, float* y) (cdecl)
+#define CAMERA_MAIN_CHARACTER_MANAGER 0x0069BF52	// CCharacterManager::GetSingleton()
+#define CAMERA_MAIN_GET_CHARACTER	0x006DF475	// CHARACTER* CCharacterManager::GetCharacter(int) (thiscall)
+#define CAMERA_MAIN_KEEP_POSITION	0x016389CE	// fstp [0x205E614] (6 bytes): NOPs while Insert keeps the position
+#define CAMERA_MAIN_DISABLED_FUNC	0x006C9AE2	// entry of a function of the main: ret (Init)
+#define CAMERA_MAIN_MAP6_CHECK		0x01662D64	// cmp [0x205E5CC], 6: immediate 6 -> 0xFF (Camera3D)
+#define CAMERA_MAIN_ZOOM_CALL		0x00FD0B46	// call 0x1636D33 (5 bytes): NOPs (Camera3D)
+#define CAMERA_MAIN_ZOOM_STORE1		0x0166704A	// fstp [0x205E614] (6 bytes): NOPs (Camera3D)
+#define CAMERA_MAIN_ZOOM_STORE2		0x01667090	// movss [0x205E614], xmm0 (8 bytes): NOPs (Camera3D)
+#define CAMERA_MAIN_PLATE_INFO_CALL	0x009ECA8C	// call 0x7F4A24 -> PlateInfoHook (10D18530)
+#define CAMERA_MAIN_PLATE_MSG_CALL	0x009EDD7E	// call 0x9EF8E9 ("setMessage") -> PlateMessageHook (10D18560)
+#define CAMERA_MAIN_PLATE_CHECK		0x009EC9FA	// 11 bytes -> jmp PlateCheckHook (10D18590)
+#define CAMERA_MAIN_SPRITE_CALL1	0x0165E8DE	// call 0x162A71C -> SpriteHook (10D18510)
+#define CAMERA_MAIN_SPRITE_CALL2	0x0165E763	// call 0x162A71C -> SpriteHook (10D18510)
+#define CAMERA_MAIN_CHAT_CALL		0x014B11A1	// call 0x14871DA -> ChatHook (10D184F0)
+#define CAMERA_MAIN_PLATE_INFO		0x007F6DE7	// original of the plate info call (thiscall, 1 argument)
+#define CAMERA_MAIN_PLATE_MSG		0x009F1FA4	// original of the setMessage call (thiscall, 4 arguments)
+#define CAMERA_MAIN_PLATE_SAME		0x009ECA05	// dump 10EC6000: return of PlateCheckHook (value compared)
+#define CAMERA_MAIN_PLATE_CHANGED	0x009ECA2A	// dump 10EC6004: return of PlateCheckHook (value changed)
+#define CAMERA_MAIN_SPRITE			0x0165DAEF	// original sprite render (cdecl, 8 arguments)
+#define CAMERA_MAIN_CHAT			0x014AFDFC	// original chat box render (cdecl, x, y, CHAT*)
 // Scaleform helpers of the main used by 10D19970 (thiscall)
-#define CAMERA_MAIN_GFX_VALUE_CTOR	0x007F484A	// value ctor
-#define CAMERA_MAIN_GFX_VALUE_DTOR	0x007F4878	// value dtor
-#define CAMERA_MAIN_GFX_GET_MEMBER	0x00833277	// bool (const char* name, value* out)
-#define CAMERA_MAIN_GFX_IS_DISPLAY	0x007F4932	// bool ()
-#define CAMERA_MAIN_GFX_INFO_CTOR	0x007F4819	// display info ctor
-#define CAMERA_MAIN_GFX_SET_INFO	0x007F49CA	// (display info*)
+#define CAMERA_MAIN_GFX_VALUE_CTOR	0x007F6C0D	// value ctor
+#define CAMERA_MAIN_GFX_VALUE_DTOR	0x007F6C3B	// value dtor
+#define CAMERA_MAIN_GFX_GET_MEMBER	0x00835636	// bool (const char* name, value* out)
+#define CAMERA_MAIN_GFX_IS_DISPLAY	0x007F6CF5	// bool ()
+#define CAMERA_MAIN_GFX_INFO_CTOR	0x007F6BDC	// display info ctor
+#define CAMERA_MAIN_GFX_SET_INFO	0x007F6D8D	// (display info*)
 #define CAMERA_GFX_CHAT_MEMBER		"_ChatMC"	// dump 10E83B3C
 #define CAMERA_GFX_INFO_Y			0x08		// double of the display info (y)
 #define CAMERA_GFX_INFO_SCALE		0x18		// double[2] of the display info (x / y scale, %)

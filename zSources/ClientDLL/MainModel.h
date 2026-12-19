@@ -5,32 +5,32 @@
 // it does not create another main BMD/OBJECT representation.
 #define MAX_BONES					256			// S5 name; S22 sub_10D8346A/10D839B0 cache capacity.
 #define MAX_VERTICES				15000		// S5 name; S22 per-mesh XYZ stride180000, intensity60000.
-#define MAIN_BMD_ANIMATION			0x0106E709	// thiscall(BMD*,8 args), sub_10D880D0.
-#define MAIN_MODEL_TRANSFORM_BY_OBJECT_BONE 0x0107000E // thiscall(BMD*,result,OBJECT*,bone,relative), sub_10D88E50.
-#define MAIN_OBJECT_BONE_MATRIX		0x010577D8	// thiscall(OBJECT*,bone), borrowed matrix orNULL.
-#define MAIN_BONE_QUATERNION		0x0791C560	// S5 BoneQuaternion float4 scratch, sub_10D88429.
-#define MAIN_PARENT_MATRIX			0x07C09A34	// S5 ParentMatrix float[3][4], sub_10D886EE.
-#define MAIN_BMD_RENDER_MESH		0x0107269A	// thiscall BMD,11args/ret44; native84EC0/55F0.
-#define MAIN_BMD_TRANSFORM			0x0106F31E	// thiscall(BMD*,12 arguments), sub_10D83350.
-#define MAIN_BONE_SCALE				0x0205E02C	// S5 BoneScale global, read by sub_10D83350.
-#define MAIN_INTENSITY_TRANSFORM		0x0791D370	// S5 IntensityTransform; secondary S22 light array.
-#define MAIN_RENDER_BODY_SHADOW		0x01075B19	// thiscall(BMD*, five ints), sub_10D81880.
-#define MAIN_LIGHT_VECTOR			0x0A6F5268	// S5 LightVector float3, native84270.
-#define MAIN_LIGHT_TRANSFORM		0x08D355A8	// S5 LightTransform RGB, per-mesh15000*3 floats.
-#define MAIN_CHROME					0x07620460	// S5 g_chrome[MAX_VERTICES][2], sub_10D83A40/84270.
-#define MAIN_VERTEX_TRANSFORM		0x07C0AD28	// Existing float XYZ, mesh stride180000; sub_10D81A20.
-#define MAIN_IN_BATTLE_CASTLE		0x0069C271	// BOOL cdecl(map), main map30.
-#define MAIN_IS_AQUILA_MAP			0x00AF2CE9	// bool cdecl(map), main map145.
-#define MAIN_CREATE_CHARACTER		0x0113A256	// cdecl(index,model,x,y,float angle), sub_10D2C040/10D68230.
-#define MAIN_GET_MODELS				0x006A37D2	// cdecl(), model manager, sub_10D2C5A0/10D4D620.
-#define MAIN_GET_MODEL_DATA			0x009FFE1A	// thiscall(manager,DWORD model,BMD**), sub_10D8A270.
-#define MAIN_GET_BONE_MATRIX			0x01057836	// thiscall(OBJECT,string,bool), sub_10D8A180.
-#define MAIN_GET_MODEL				0x00C2E987	// thiscall(manager,model), borrowed BMD*.
-#define MAIN_ACCESS_MODEL			0x015FD4BC	// cdecl(model,path,file,number), custom-monster loader.
-#define MAIN_OPEN_MODEL				0x015FD36A	// cdecl(model,path,file,number), Map.LoadModel10D4D620.
-#define MAIN_OPEN_TEXTURE			0x015FCB4A	// cdecl(model,path,wrap,filter), same two consumers.
-#define MAIN_MODEL_TRANSFORM_POSITION	0x010707DE	// thiscall(BMD,matrix,local,world,bool translate), sub_10D4FB30.
-#define MAIN_BONE_TRANSFORMS			0x07341820	// Main shared3x4 matrices, fallback when OBJECT+318 isNULL.
+#define MAIN_BMD_ANIMATION			0x01083F05	// thiscall(BMD*,8 args), sub_10D880D0.
+#define MAIN_MODEL_TRANSFORM_BY_OBJECT_BONE 0x0108580A // thiscall(BMD*,result,OBJECT*,bone,relative), sub_10D88E50.
+#define MAIN_OBJECT_BONE_MATRIX		0x0106CFD3	// thiscall(OBJECT*,bone), borrowed matrix orNULL.
+#define MAIN_BONE_QUATERNION		0x07488A38	// S5 BoneQuaternion float4 scratch, sub_10D88429.
+#define MAIN_PARENT_MATRIX			0x07775F0C	// S5 ParentMatrix float[3][4], sub_10D886EE.
+#define MAIN_BMD_RENDER_MESH		0x01087E96	// thiscall BMD,11args/ret44; native84EC0/55F0.
+#define MAIN_BMD_TRANSFORM			0x01084B1A	// thiscall(BMD*,12 arguments), sub_10D83350.
+#define MAIN_BONE_SCALE				0x0209A02C	// S5 BoneScale global, read by sub_10D83350.
+#define MAIN_INTENSITY_TRANSFORM		0x07489848	// S5 IntensityTransform; secondary S22 light array.
+#define MAIN_RENDER_BODY_SHADOW		0x0108B6FF	// thiscall(BMD*, five ints), sub_10D81880.
+#define MAIN_LIGHT_VECTOR			0x0A81EFC0	// S5 LightVector float3, native84270.
+#define MAIN_LIGHT_TRANSFORM		0x08E5F300	// S5 LightTransform RGB, per-mesh15000*3 floats.
+#define MAIN_CHROME					0x0A81EFD8	// S5 g_chrome[MAX_VERTICES][2], sub_10D83A40/84270.
+#define MAIN_VERTEX_TRANSFORM		0x07D34A80	// Existing float XYZ, mesh stride180000; sub_10D81A20.
+#define MAIN_IN_BATTLE_CASTLE		0x0069C442	// BOOL cdecl(map), main map30.
+#define MAIN_IS_AQUILA_MAP			0x00AFBF44	// bool cdecl(map), main map145.
+#define MAIN_CREATE_CHARACTER		0x0115F1C7	// cdecl(index,model,x,y,float angle), sub_10D2C040/10D68230.
+#define MAIN_GET_MODELS				0x006A39A3	// cdecl(), model manager, sub_10D2C5A0/10D4D620.
+#define MAIN_GET_MODEL_DATA			0x00A024D8	// thiscall(manager,DWORD model,BMD**), sub_10D8A270.
+#define MAIN_GET_BONE_MATRIX			0x0106D031	// thiscall(OBJECT,string,bool), sub_10D8A180.
+#define MAIN_GET_MODEL				0x00C42531	// thiscall(manager,model), borrowed BMD*.
+#define MAIN_ACCESS_MODEL			0x016302D9	// cdecl(model,path,file,number), custom-monster loader.
+#define MAIN_OPEN_MODEL				0x01630187	// cdecl(model,path,file,number), Map.LoadModel10D4D620.
+#define MAIN_OPEN_TEXTURE			0x0162FB13	// cdecl(model,path,wrap,filter), same two consumers.
+#define MAIN_MODEL_TRANSFORM_POSITION	0x01085FDA	// thiscall(BMD,matrix,local,world,bool translate), sub_10D4FB30.
+#define MAIN_BONE_TRANSFORMS			0x07775F40	// Main shared3x4 matrices, fallback when OBJECT+318 isNULL.
 #define MAIN_BONE_MATRIX_BYTES		48			// Native4FBFB..4FC09, one existing matrix stride.
 
 // S5 _define.h KIND_PLAYER/MONSTER/NPC; S22 type hook10D2ACB0 keeps

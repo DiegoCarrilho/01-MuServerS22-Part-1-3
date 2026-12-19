@@ -166,7 +166,7 @@ void CIGCDashboard::Publish()
 	lpData->dwMaxMasterLevel = gCharacterInfo.m_wMaxMasterLevel;
 
 	void* lpServerList = reinterpret_cast<tMainCreateStateObject>(MAIN_CREATE_STATE_OBJECT)();
-	lpData->iServerCode = reinterpret_cast<int(__thiscall*)(void*)>(0x00E08B13)(lpServerList);
+	lpData->iServerCode = reinterpret_cast<int(__thiscall*)(void*)>(0x00E1C619)(lpServerList);
 
 	memcpy(lpData->szName, gCharacterInfo.GetName(), sizeof(lpData->szName));
 	lpData->iLife = gCharacterInfo.m_iLife;

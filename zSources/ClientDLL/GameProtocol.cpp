@@ -762,9 +762,9 @@ bool GameProtocol::ProtocolCorePost(BYTE* lpMsg, BYTE btHead, int iSize, int iEn
 
 	if (btHead == 0xAE)
 	{
-		void* lpHero = ((void* (__cdecl *)())0x0069BCF4)();
+		void* lpHero = ((void* (__cdecl *)())0x0069BEC5)();
 
-		((void (__thiscall *)(void*))0x0068E462)(lpHero);
+		((void (__thiscall *)(void*))0x0068E592)(lpHero);
 
 		if (gReconnectSystem.IsMuHelperActive() == true)
 		{
@@ -1878,10 +1878,10 @@ std::string GameProtocol::GetMapText(int iMap)
 	return std::string(szText);
 }
 
-static DWORD g_dwItemTypeA1 = 0x0081FE36;
-static DWORD g_dwItemTypeB1 = 0x0081FE9A;
-static DWORD g_dwItemTypeA2 = 0x0082276E;
-static DWORD g_dwItemTypeB2 = 0x008227CD;
+static DWORD g_dwItemTypeA1 = 0x008221F9;
+static DWORD g_dwItemTypeB1 = 0x0082225D;
+static DWORD g_dwItemTypeA2 = 0x00824B31;
+static DWORD g_dwItemTypeB2 = 0x00824B90;
 
 // dump 10D77200 (jmp at 0x81FDF5): item eax of type 0x1CA0 / 0x1C0D / 0x1C0E / 0x29F4 / 0x29F5 -> 0x81FE36, else
 // 0x81FE9A
@@ -1899,10 +1899,10 @@ static void __declspec(naked) ItemTypeHook1()
 		JE FOUND;
 		CMP DWORD PTR DS:[EAX + 0x10], 0x29F5;
 		JE FOUND;
-		MOV EDX, 0x0081FE9A;
+		MOV EDX, 0x0082225D;
 		JMP EDX;
 	FOUND:
-		MOV EDX, 0x0081FE36;
+		MOV EDX, 0x008221F9;
 		JMP EDX;
 	}
 }
@@ -1922,10 +1922,10 @@ static void __declspec(naked) ItemTypeHook2()
 		JE FOUND;
 		CMP DWORD PTR DS:[EAX + 0x10], 0x29F5;
 		JE FOUND;
-		MOV EDX, 0x008227CD;
+		MOV EDX, 0x00824B90;
 		JMP EDX;
 	FOUND:
-		MOV EDX, 0x0082276E;
+		MOV EDX, 0x00824B31;
 		JMP EDX;
 	}
 }
@@ -1933,8 +1933,8 @@ static void __declspec(naked) ItemTypeHook2()
 // dump 10D771D0 (C1 FA:A4): the two item type hooks (installed at every packet, nothing is read)
 void GameProtocol::GCItemTypeHookRecv()
 {
-	SetOp(0x00822765, ASM_JMP, (DWORD)&ItemTypeHook2);
-	SetOp(0x0081FDF5, ASM_JMP, (DWORD)&ItemTypeHook1);
+	SetOp(0x00824B28, ASM_JMP, (DWORD)&ItemTypeHook2);
+	SetOp(0x008221B8, ASM_JMP, (DWORD)&ItemTypeHook1);
 }
 
 typedef void (__thiscall* tChatTableCreate)(void* lpTable);
@@ -2061,12 +2061,12 @@ void GameProtocol::GCChatRecv(PMSG_CHAT_RECV* lpMsg)
 
 	BYTE btTable[0x200];
 
-	((tChatTableCreate)0x007F484A)(btTable);
-	((tChatTableInit)0x009F79D3)(btTable);
-	((tChatTableSetInt)0x00833372)(btTable, "type", CHAT_LUA_TYPE);
-	((tChatTableSetString)0x008332A4)(btTable, "msg", lpszMulti);
-	((tChatLuaCall)0x009F7F31)(((tChatGetUI)MAIN_CHAT_UI)((void*)MAIN_CHAT_OBJECT), "AddChatInfo", btTable);
-	((tChatTableDestroy)0x007F4878)(btTable);
+	((tChatTableCreate)0x007F6C0D)(btTable);
+	((tChatTableInit)0x009FA08E)(btTable);
+	((tChatTableSetInt)0x00835731)(btTable, "type", CHAT_LUA_TYPE);
+	((tChatTableSetString)0x00835663)(btTable, "msg", lpszMulti);
+	((tChatLuaCall)0x009FA5EC)(((tChatGetUI)MAIN_CHAT_UI)((void*)MAIN_CHAT_OBJECT), "AddChatInfo", btTable);
+	((tChatTableDestroy)0x007F6C3B)(btTable);
 
 	free(lpszWide);
 	free(lpszMulti);
@@ -2079,7 +2079,7 @@ typedef void (__thiscall* tWindowCall)(BYTE* lpWindow);
 // dump 10D75600 (C2 71:15 with [Test] Key1): reset of the windows +0x2A4 / +0x2A8 / +0x2A0 of the interface of the main
 void GameProtocol::GCWindowResetRecv()
 {
-	BYTE* lpInterface = ((tWindowInterface)0x0080C1A5)();
+	BYTE* lpInterface = ((tWindowInterface)0x0080E568)();
 
 	if (lpInterface == NULL)
 	{
@@ -2097,9 +2097,9 @@ void GameProtocol::GCWindowResetRecv()
 		*(DWORD*)(lpWindow + 0x21C) = 0xFFFFFFFF;
 		*(DWORD*)(lpWindow + 0x224) = *(DWORD*)(lpWindow + 0x220);
 
-		if (((BYTE(__thiscall*)(BYTE*))0x007F5E4F)(lpWindow) == 1)
+		if (((BYTE(__thiscall*)(BYTE*))0x007F8212)(lpWindow) == 1)
 		{
-			((tWindowCall)0x007F5EBD)(lpWindow);
+			((tWindowCall)0x007F8280)(lpWindow);
 		}
 	}
 
@@ -2109,22 +2109,22 @@ void GameProtocol::GCWindowResetRecv()
 	{
 		*(DWORD*)(lpWindow + 0x7C) = *(DWORD*)(lpWindow + 0x78);
 
-		if (((BYTE(__thiscall*)(BYTE*))0x007F5E4F)(lpWindow) == 1)
+		if (((BYTE(__thiscall*)(BYTE*))0x007F8212)(lpWindow) == 1)
 		{
-			((tWindowCall)0x007F5EBD)(lpWindow);
+			((tWindowCall)0x007F8280)(lpWindow);
 		}
 	}
 
 	lpWindow = *(BYTE**)(lpInterface + 0x2A0);
 
-	if (lpWindow == NULL || ((BYTE(__thiscall*)(BYTE*))0x007F5E4F)(lpWindow) == 1 || *(DWORD*)(lpWindow + 0xA0) == *(DWORD*)(lpWindow + 0xA4))
+	if (lpWindow == NULL || ((BYTE(__thiscall*)(BYTE*))0x007F8212)(lpWindow) == 1 || *(DWORD*)(lpWindow + 0xA0) == *(DWORD*)(lpWindow + 0xA4))
 	{
 		return;
 	}
 
-	((tWindowCall)0x008660D6)(lpWindow);
-	((tWindowCall)0x008646B5)(lpWindow);
-	((tWindowCall)0x00864D7B)(lpWindow);
+	((tWindowCall)0x00868674)(lpWindow);
+	((tWindowCall)0x00866C53)(lpWindow);
+	((tWindowCall)0x00867319)(lpWindow);
 }
 
 // dump 10D7A1B0 (C1 26:00)

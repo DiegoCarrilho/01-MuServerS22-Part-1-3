@@ -518,7 +518,7 @@ bool __stdcall CUIItemRender::RenderWindow(BYTE* lpWindow)
 	{
 		BYTE* lpInterface = ((tUIGetObject)MAIN_INTERFACE)();
 
-		if (lpThis->m_bTooltipHover == false || ((tUIGetChild)0x0085E270)(lpInterface) != lpWindow || ((tUIGetChild)0x00967446)(((tUIGetChild)0x0069C20A)(lpInterface)) != NULL)
+		if (lpThis->m_bTooltipHover == false || ((tUIGetChild)0x00860814)(lpInterface) != lpWindow || ((tUIGetChild)0x00969A24)(((tUIGetChild)0x0069C3DB)(lpInterface)) != NULL)
 		{
 			lpThis->HideTooltip();
 		}
@@ -581,12 +581,12 @@ bool CUIItemRender::FitItem(BYTE* lpItem, float fScale, float* lpX, float* lpY, 
 		return false;
 	}
 
-	BYTE* lpInventory = ((tUIGetChild)0x0069C042)(((tUIGetObject)MAIN_INTERFACE)());
+	BYTE* lpInventory = ((tUIGetChild)0x0069C213)(((tUIGetObject)MAIN_INTERFACE)());
 	int* lpSlotSize = NULL;
 
 	if (lpInventory != NULL)
 	{
-		BYTE* lpGrid = ((tUIGetByIndex)0x007FF089)(lpInventory, 0);
+		BYTE* lpGrid = ((tUIGetByIndex)0x0080144C)(lpInventory, 0);
 
 		lpSlotSize = (lpGrid != NULL) ? (int*)(lpGrid + 0x24) : NULL;
 	}
@@ -614,7 +614,7 @@ bool CUIItemRender::FitItem(BYTE* lpItem, float fScale, float* lpX, float* lpY, 
 	float fFitX = *lpWidth / fBoxWidth;
 	float fFitY = *lpHeight / fBoxHeight;
 	float fZoom = ((fFitY < fFitX) ? fFitY : fFitX) * UI_ITEM_FIT_SCALE * fScale;
-	BYTE* lpModel = ((tUIGetByType)MAIN_ITEM_MODEL)((BYTE*)0x0732EA98, *reinterpret_cast<int*>(lpItem + 0x10));
+	BYTE* lpModel = ((tUIGetByType)MAIN_ITEM_MODEL)((BYTE*)0x07475CB8, *reinterpret_cast<int*>(lpItem + 0x10));
 
 	*lpModelScale = ((bSlot != false) ? fZoom : fScale) * *(float*)(lpModel + 0x14);
 

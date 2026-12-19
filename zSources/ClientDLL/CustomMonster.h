@@ -21,18 +21,18 @@
 #include "MainModel.h"
 #include "MainGame.h"
 
-#define MAIN_OBJECT_LEVEL			0x009ECE23	// int __thiscall (object): shown level of an object (kind +0x3297, level +0x160)
-#define MAIN_OBJECT_LEVEL_NEXT		0x009ECE29	// after the 6 bytes of its prologue (dump 10EDF830)
-#define MAIN_CREATE_MONSTER_HOOK	0x0113ADC3	// jmp -> 10D2AAB0, inside the monster creation of the main (frame ebp - 0x175C)
-#define MAIN_CREATE_MONSTER_NEXT	0x0113ADD3	// not a custom monster: after mov [ebp - 0x175C], eax / cmp [ebp - 0x175C], 0x22C (dump 10EDF840)
-#define MAIN_CREATE_MONSTER_DONE	0x01148CBF	// custom monster created: object in [ebp - 0x1754] (dump 10EDF83C)
-#define MAIN_SET_MODEL_SOUNDS		0x0160FF7D	// void __cdecl (model, 10 sound slots)
-#define MAIN_ATTACK_ACTION_HOOK		0x0114FD93	// jmp -> 10D2AB50: attack action of an object [ebp + 8]
-#define MAIN_ATTACK_ACTION_NEXT		0x0114FD9A	// no custom action: after mov eax, [ebp + 8] / movzx eax, byte [eax + 0x30] (dump 10EDF848)
-#define MAIN_ATTACK_ACTION_DONE		0x0114FDCA	// custom action set (dump 10EDF84C)
-#define MAIN_SET_ACTION_HOOK		0x01069183	// jmp -> 10D2AC20: action change of an object [ebp + 8], action [ebp + 0xC]
-#define MAIN_SET_ACTION_NEXT		0x01069191	// after mov eax, [ebp + 8] / xorps / movss [eax + 0xD0] (dump 10EDF864)
-#define MAIN_CUSTOMMONSTER_BYTE		0x00FD99AE	// SetByte 15 (dump 10D2AA65)
+#define MAIN_OBJECT_LEVEL			0x009EF4DE	// int __thiscall (object): shown level of an object (kind +0x3297, level +0x160)
+#define MAIN_OBJECT_LEVEL_NEXT		0x009EF4E4	// after the 6 bytes of its prologue (dump 10EDF830)
+#define MAIN_CREATE_MONSTER_HOOK	0x0115FD3E	// jmp -> 10D2AAB0, inside the monster creation of the main (frame ebp - 0x175C)
+#define MAIN_CREATE_MONSTER_NEXT	0x0115FD4E	// not a custom monster: after mov [ebp - 0x175C], eax / cmp [ebp - 0x175C], 0x22C (dump 10EDF840)
+#define MAIN_CREATE_MONSTER_DONE	0x0116D98F	// custom monster created: object in [ebp - 0x1754] (dump 10EDF83C)
+#define MAIN_SET_MODEL_SOUNDS		0x016432E6	// void __cdecl (model, 10 sound slots)
+#define MAIN_ATTACK_ACTION_HOOK		0x01174A54	// jmp -> 10D2AB50: attack action of an object [ebp + 8]
+#define MAIN_ATTACK_ACTION_NEXT		0x01174A5B	// no custom action: after mov eax, [ebp + 8] / movzx eax, byte [eax + 0x30] (dump 10EDF848)
+#define MAIN_ATTACK_ACTION_DONE		0x01174A8B	// custom action set (dump 10EDF84C)
+#define MAIN_SET_ACTION_HOOK		0x0107E97E	// jmp -> 10D2AC20: action change of an object [ebp + 8], action [ebp + 0xC]
+#define MAIN_SET_ACTION_NEXT		0x0107E98C	// after mov eax, [ebp + 8] / xorps / movss [eax + 0xD0] (dump 10EDF864)
+#define MAIN_CUSTOMMONSTER_BYTE		0x00FEF188	// SetByte 15 (dump 10D2AA65)
 
 #define CUSTOMMONSTER_TYPE_EXCLUDE1	625			// dump 10D2AC7F: types the main already handles (+0x160 - this +0x24)
 #define CUSTOMMONSTER_TYPE_EXCLUDE2	626			// dump 10D2AC89

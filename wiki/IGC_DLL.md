@@ -4,19 +4,23 @@ Catálogo de endereços, objetos globais e inicialização da DLL do cliente **S
 
 ---
 
-## Metadados do Binário
+## Metadados do Binário (Season 22 Part 1-3 — Atual)
 
-- **Binário entregue (S22 Part 1-3):** `MuClient/IGC.dll` (`22.13.0+13`, 13.613.584 bytes) — ainda não re-dumpado/re-analisado no REA
-- **Binário de referência (DLL / dump REA atual):** `zSources/dump/IGC_dump.dll` (~30 MB, `22.1.1.0 S` / `T4` — base Part 1-1)
-- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (~96,22 MB, dump Part 1-1) — todos os hooks, patches e endereços do cliente referenciados pela `IGC.dll` devem ser confirmados via REA neste executável e registrados de forma cruzada em [Main_EXE.md](Main_EXE.md)
-- **Versão / Build:** `22.13.0+13` (pacote `MuClient/` Part 1-3) / `22.1.1.0 T4` (`22.1.1.0 S` no dump REA e código-fonte `zSources/ClientDLL/`)
+- **Binário de referência (DLL / dump REA atual):** `zSources/dump/IGC_dump.dll` (`22.13.0+13`, 32.607.232 bytes, SHA-256 `513f57e8fbf0c70c834174ab35bd172e0a74c73b223da7ecb837a411cd69edb4`)
+  - **Image Base:** `0x12590000` (`SizeOfImage = 0x01F23000`, `EntryVA = 0x139C0058`)
+  - **Export `?Init@@YAHXZ`:** `0x12634F80` (RVA `0xA4F80`, ordinal 1) — REA `ev_dfa041e3bbe9adeb56f2a0f87c3bc39bb332ccfb462018fd64b6043acaa1ea33`
+  - **Imports (`13` DLLs):** mesmas 13 DLLs (`kernel32.dll`, `USER32.dll`, `GDI32.dll`, `SHELL32.dll`, `ole32.dll`, `OLEAUT32.dll`, `IMM32.dll`, `CRYPT32.dll`, `OPENGL32.dll`, `WS2_32.dll`, `freetype.dll`, `DWrite.dll`, `ADVAPI32.dll`) — REA `ev_cf6ebf4ecb77b68c3e4f818c32abffb9de1e98beab2f173a1c3fd6d6886f8a47`
+  - **Criptografia interna:** build oficial `22.13.0+13` substituiu Crypto++ 8.6 por OpenSSL 3.5.9 (`0` novas classes RTTI do IGC)
+  - **`InitThread`:** `0x12635140` (faz polling em `MAIN_INIT_CHECK = 0x02099FF8` até virar `0x32`)
+  - **`Setup()` (`0x12634FE0`, 34 chamadas):** `#31 CustomMap` (`0x125EAA50`), `#32 PlayerSkin/SkinShop.xdc` (`0x125F0190`, objeto `0x12A16220`, load `0x125F01C0`, parse `0x125F0D90`, hook `0x125F0110` em `0x01148A3C`, render `0x125F19A0`), `#33 CustomMonster` (`0x125EDE50`, `CreateMonster` hook `0x125ED4B0` com `[ebp-0x1714]`/`[ebp-0x170C]`), `#34 ModelView` (`0x1262D600`, hook único `0x0115F1C7` → `0x1262D5E0` / `0x1262CDF0`, retorno `0x0115F1CD`)
+  - **Lua `Data.LoadXdc`:** `0x1262E360` (registrado em `0x1262E040` junto com `Data.LoadBmd` `0x1262E170`, helper compartilhado `PushXmlBuffer` `0x1262DD70`)
+- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (`1.21.25.0`, 101.004.288 bytes, SHA-256 `7a508f2aee6e693e1f8adb7cfc8943fc622e2e02560e3350fb6d42513cfa2ffb`)
 - **Arquitetura / ABI:** `Win32` (x86), `/MD` (`MultiThreadedDLL`), `NDEBUG` (obrigatório para compatibilidade de `std::string` com `main.exe`)
-- **Image Base (atual `zSources/dump/IGC_dump.dll`):** `0x10CF0000` (SHA-256 `66cd5bb4253e0194d174679cc53c71f2640878fdfaf23c61ca37a7cbf46dc155`, 30.047.744 bytes)
-  - *Nota sobre bases:* o código-fonte anterior citava um dump com base `0x10D10000` (`+0x20000` / ~`-0x1E000` conforme build). O `IGC_dump.dll` atual no repositório tem base `0x10CF0000` (`?Init@@YAHXZ` em `0x10D53560`, RVA `0x63560`), e no `MuClient/unpacked_main.exe` a `IGC.dll` live estava carregada em `0x10F10000` (`+0x220000` sobre `0x10CF0000`).
-- **Evidências REA registradas:**
-  - Exports (`inspect_native_exports`): `ev_e2849399ac36ed289704cfe12bcb6e790d14d58e4aa34b40a9d252b5219f582a` (`?Init@@YAHXZ` ordinal 1, RVA `0x63560`, `0x10D53560`)
-  - Imports (`inspect_pe_imports`): `ev_6298430c39953810148b145b6373728d0fae04bdb648a7d9c6a15d862c01e0c5` (`kernel32.dll`, `USER32.dll`, `GDI32.dll`, `ADVAPI32.dll`, `SHELL32.dll`, `ole32.dll`, `OLEAUT32.dll`, `IMM32.dll`, `CRYPT32.dll`, `OPENGL32.dll`, `WS2_32.dll`, `freetype.dll`, `DWrite.dll`)
-- **Projeto C++ correspondente:** `zSources/IGC_DLL.sln` (`zSources/ClientDLL/IGC_DLL.vcxproj`)
+- **Projeto C++ correspondente:** `zSources/IGC_DLL.sln` (`zSources/ClientDLL/IGC_DLL.vcxproj`) — **`962/962` endereços do `main.exe` atualizados** (`1.119` substituições em `65` arquivos)
+
+### Histórico — Dump Anterior (`22.1.1.0` / Part 1-1)
+
+- **Dump anterior:** `zSources/dump/IGC_dump.dll` (`22.1.1.0 S` / `T4`, 30.047.744 bytes, base `0x10CF0000`, SHA-256 `66cd5bb4253e0194d174679cc53c71f2640878fdfaf23c61ca37a7cbf46dc155`)
 
 ---
 

@@ -24,13 +24,13 @@
 #define MAX_SPECIAL_SHOP_SLOT		10			// dump 10D34CD0
 #define SPECIAL_SHOP_ITEM_SIZE		16			// dump 10D34B86: item data of C2 31:1C
 
-#define MAIN_SHOP_EVENT_SLOT		0x01D38E80	// Lua event virtual of the window class (vtable 0x1D38E2C + 0x54)
-#define MAIN_SHOP_RENDER_SLOT		0x01D38E4C	// render virtual of the same class (vtable + 0x20)
-#define MAIN_SHOP_EVENT				0x0097AE63	// original Lua event virtual (thiscall, 4 arguments)
-#define MAIN_SHOP_PURCHASE			0x0097C09F	// cdecl (1, count)
-#define MAIN_SHOP_SCRIPT			0x008E7404	// thiscall (interface) -> script of the shop window
-#define MAIN_SCRIPT_VISIBLE			0x007F5E4F	// bool thiscall (script)
-#define MAIN_LUA_NUMBER				0x007F808E	// double thiscall (Lua value)
+#define MAIN_SHOP_EVENT_SLOT		0x01D6EF54	// Lua event virtual of the window class (vtable 0x1D38E2C + 0x54)
+#define MAIN_SHOP_RENDER_SLOT		0x01D6EF20	// render virtual of the same class (vtable + 0x20)
+#define MAIN_SHOP_EVENT				0x0097D432	// original Lua event virtual (thiscall, 4 arguments)
+#define MAIN_SHOP_PURCHASE			0x0097E65F	// cdecl (1, count)
+#define MAIN_SHOP_SCRIPT			0x008E99B1	// thiscall (interface) -> script of the shop window
+#define MAIN_SCRIPT_VISIBLE			0x007F8212	// bool thiscall (script)
+#define MAIN_LUA_NUMBER				0x007FA451	// double thiscall (Lua value)
 
 struct SPECIAL_SHOP_ITEM	// dump 8 bytes at +0x000
 {

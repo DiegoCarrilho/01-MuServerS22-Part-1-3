@@ -87,7 +87,7 @@ int CModelView::Acquire()
 
 		if (lpSlot->bInitialized == false)
 		{
-			((void(__thiscall*)(BYTE*))0x010558B0)(lpSlot->Character);
+			((void(__thiscall*)(BYTE*))0x0106B0AB)(lpSlot->Character);
 			lpSlot->bInitialized = true;
 		}
 
@@ -117,7 +117,7 @@ void CModelView::ClearCharacter(int iSlot)
 	{
 		MODEL_PREVIEW_SLOT* lpSlot = &this->m_Slots[iSlot];
 
-		((void(__cdecl*)(BYTE*, BYTE*))0x011371A5)(lpSlot->Character, lpSlot->Character + 0x325C);
+		((void(__cdecl*)(BYTE*, BYTE*))0x0115C116)(lpSlot->Character, lpSlot->Character + 0x325C);
 		lpSlot->iMonster = -1;
 	}
 }
@@ -171,7 +171,7 @@ bool CModelView::SetMonster(int iSlot, int iMonster)
 	int iIndex = MODEL_PREVIEW_INDEX_BASE + iSlot;
 
 	g_lpModelViewCharacter = lpCharacter;
-	BYTE* lpCreated = ((BYTE*(__cdecl*)(int, int, int, int, float))0x0113A731)(iMonster, 1, 1, iIndex, 0.0f);
+	BYTE* lpCreated = ((BYTE*(__cdecl*)(int, int, int, int, float))0x0115F6A2)(iMonster, 1, 1, iIndex, 0.0f);
 	bool bConstructed = g_lpModelViewCharacter == NULL;
 
 	g_lpModelViewCharacter = NULL;
@@ -180,18 +180,18 @@ bool CModelView::SetMonster(int iSlot, int iMonster)
 	{
 		if (lpCreated != NULL && *(short*)(lpCreated + 0x46) == iIndex)
 		{
-			((void(__cdecl*)(int))0x01136FEB)(iIndex);
+			((void(__cdecl*)(int))0x0115BF5C)(iIndex);
 		}
 
 		if (bConstructed)
 		{
-			((void(__cdecl*)(BYTE*, BYTE*))0x011371A5)(lpCharacter, lpCharacter + 0x325C);
+			((void(__cdecl*)(BYTE*, BYTE*))0x0115C116)(lpCharacter, lpCharacter + 0x325C);
 		}
 
 		return false;
 	}
 
-	((void(__cdecl*)(BYTE*, BYTE*, int))0x01135692)(lpCharacter, lpCharacter + 0x325C, 0);
+	((void(__cdecl*)(BYTE*, BYTE*, int))0x0115A5C9)(lpCharacter, lpCharacter + 0x325C, 0);
 
 	if (*(int*)(lpCharacter + 0x32B8) == MODEL_PLAYER)
 	{
@@ -213,10 +213,10 @@ void CModelView::RenderModel(BYTE* lpCharacter, float fAngle, float fFrameAngle,
 
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	((void(__cdecl*)(float, float, float, float))0x016278C5)(fFieldOfView, fAspect, 2000.0f, 20000.0f);
+	((void(__cdecl*)(float, float, float, float))0x0165AC98)(fFieldOfView, fAspect, 2000.0f, 20000.0f);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
-	((void(__cdecl*)(const void*))0x0162811C)((const void*)0x0C138E1C);
+	((void(__cdecl*)(const void*))0x0165B4EF)((const void*)0x0C280070);
 	glRotatef(-90.0f, 1.0f, 0.0f, 0.0f);
 	glRotatef(-90.0f, 0.0f, 0.0f, 1.0f);
 	glTranslatef(-10000.0f, 0.0f, -fCenterHeight);
@@ -231,17 +231,17 @@ void CModelView::RenderModel(BYTE* lpCharacter, float fAngle, float fFrameAngle,
 
 	glDisable(GL_ALPHA_TEST);
 	glEnable(GL_TEXTURE_2D);
-	((void(__cdecl*)())0x01628292)();
-	((void(__cdecl*)())0x016282D8)();
-	((void(__cdecl*)())0x0162831E)();
-	*(DWORD*)0x0C138E81 = 0x01010101;
+	((void(__cdecl*)())0x0165B665)();
+	((void(__cdecl*)())0x0165B6AB)();
+	((void(__cdecl*)())0x0165B6F1)();
+	*(DWORD*)0x0C280046 = 0x01010101;
 	glDepthFunc(GL_LEQUAL);
 	glAlphaFunc(GL_GREATER, 0.25f);
 	glDisable(GL_FOG);
 	glClearDepth(1.0);
 	glClear(GL_DEPTH_BUFFER_BIT);
 	glColorMask(bColor, bColor, bColor, bColor);
-	((void(__cdecl*)(BYTE*, BYTE*, int))0x0111CD77)(lpCharacter, lpObject, 0);
+	((void(__cdecl*)(BYTE*, BYTE*, int))0x01141B3A)(lpCharacter, lpObject, 0);
 	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
 }
 
@@ -512,24 +512,24 @@ void CModelView::Render(int iSlot, float fX, float fY, float fWidth, float fHeig
 	int iWorld = *(int*)MAIN_MAP_NUMBER;
 
 	*(int*)MAIN_MAP_NUMBER = 0;
-	((void(__cdecl*)(BYTE*, BYTE*))0x01165B22)(lpCharacter, lpObject);
-	((void(__cdecl*)(BYTE*, BYTE*))0x01170233)(lpCharacter, lpObject);
+	((void(__cdecl*)(BYTE*, BYTE*))0x0118A7CF)(lpCharacter, lpObject);
+	((void(__cdecl*)(BYTE*, BYTE*))0x01194EE0)(lpCharacter, lpObject);
 	*(int*)MAIN_MAP_NUMBER = iWorld;
 
 	BYTE MainViewState[56];
 	BYTE MainCameraMatrix[48];
 	BYTE MainRenderFlags[5];
-	int iTexture = *(int*)0x0205E600;
+	int iTexture = *(int*)0x0209A61C;
 
-	memcpy(MainViewState, (const void*)0x0C138DB0, sizeof(MainViewState));
-	memcpy(MainCameraMatrix, (const void*)0x0C138E1C, sizeof(MainCameraMatrix));
-	memcpy(MainRenderFlags, (const void*)0x0C138E80, sizeof(MainRenderFlags));
+	memcpy(MainViewState, (const void*)0x0C28020C, sizeof(MainViewState));
+	memcpy(MainCameraMatrix, (const void*)0x0C280070, sizeof(MainCameraMatrix));
+	memcpy(MainRenderFlags, (const void*)0x0C280045, sizeof(MainRenderFlags));
 	glPushAttrib(GL_ALL_ATTRIB_BITS);
 	glMatrixMode(GL_PROJECTION);
 	glPushMatrix();
 	glMatrixMode(GL_MODELVIEW);
 	glPushMatrix();
-	((void(__cdecl*)(int, int, int, int))0x01627A13)(iX, iY, iWidth, iHeight);
+	((void(__cdecl*)(int, int, int, int))0x0165ADE6)(iX, iY, iWidth, iHeight);
 	glEnable(GL_SCISSOR_TEST);
 	glScissor(iX, (int)iBottom, iWidth, iHeight);
 
@@ -544,8 +544,8 @@ void CModelView::Render(int iSlot, float fX, float fY, float fWidth, float fHeig
 	glMatrixMode(GL_PROJECTION);
 	glPopMatrix();
 	glPopAttrib();
-	memcpy((void*)0x0C138DB0, MainViewState, sizeof(MainViewState));
-	memcpy((void*)0x0C138E1C, MainCameraMatrix, sizeof(MainCameraMatrix));
-	memcpy((void*)0x0C138E80, MainRenderFlags, sizeof(MainRenderFlags));
-	*(int*)0x0205E600 = iTexture;
+	memcpy((void*)0x0C28020C, MainViewState, sizeof(MainViewState));
+	memcpy((void*)0x0C280070, MainCameraMatrix, sizeof(MainCameraMatrix));
+	memcpy((void*)0x0C280045, MainRenderFlags, sizeof(MainRenderFlags));
+	*(int*)0x0209A61C = iTexture;
 }

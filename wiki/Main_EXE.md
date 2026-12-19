@@ -4,13 +4,25 @@ Catálogo de endereços, estruturas, offsets e pontos de hook do executável pri
 
 ---
 
-## Metadados do Binário
+## Metadados do Binário (Season 22 Part 1-3 — Atual)
 
-- **Arquivo empacotado (produção — S22 Part 1-3):** `MuClient/main.exe` (`1.21.25.0`, 36.819.296 bytes / ~35,11 MB)
-- **Arquivo desempacotado (alvo REA atual — base Part 1-1):** `MuClient/unpacked_main.exe` (100.895.232 bytes / ~96,22 MB) — os endereços e hooks confirmados abaixo vêm deste dump (`22.1.1.0`); pendente unpack e revalidação via REA para o `main.exe` `1.21.25.0`
-- **Versão / Build:** S22 Part 1-3 (`MuClient/main.exe` `1.21.25.0`) / dump REA base Part 1-1 (`2245:` em `0x0205DFF8`, serial `IB7754Ie0fWROsA9` em `0x0205E000`)
-- **Arquitetura / ABI:** `Win32` (x86), `ImageBase = 0x00400000`, `EntryPointVA = 0x016FA6C0`, ABI Release `/MD` (passa `std::string` em layout Release para hooks da `IGC.dll`). No dump desempacotado, a `IGC.dll` live estava carregada em `0x10F10000` (delta `+0x220000` sobre `zSources/dump/IGC_dump.dll`).
-- **Proteção:** O `main.exe` inicia empacotado/protegido e realiza unpack em memória antes da inicialização completa (`WinMain`). `unpacked_main.exe` é o dump desempacotado para análise estática no REA.
+- **Arquivo empacotado (produção — S22 Part 1-3):** `MuClient/main.exe` (`1.21.25.0`, 36.819.296 bytes / ~35,11 MB, SHA-256 `7e05989a...`)
+- **Arquivo desempacotado (alvo REA atual — S22 Part 1-3):** `MuClient/unpacked_main.exe` (`1.21.25.0`, 101.004.288 bytes / ~96,33 MB, SHA-256 `7a508f2aee6e693e1f8adb7cfc8943fc622e2e02560e3350fb6d42513cfa2ffb`)
+- **Arquitetura / ABI:** `Win32` (x86), `ImageBase = 0x00400000`, `EntryVA = 0x0172DB43`, `SizeOfImage = 0x10220000`, ABI Release `/MD`
+- **Seções principais (`1.21.25.0`):** `.text` `0x00401000..0x01D51A00`, `.rdata` `0x01D52000..0x02091E00`, `.data` `0x02096000..0x020CD400`
+- **Pontos-chave confirmados em `unpacked_main.exe 1.21.25.0`:**
+  - `MAIN_INIT_CHECK`: `0x02099FF8` (`"22345"`, primeiro byte `0x32`; serial `"LORDMUSEASON22"` em `0x0209A000`)
+  - Loopback `127.0.0.1` bypass (`MainPatch.cpp`): `0x0105DCC6` (`75 20` → `EB 20`, antes `0x010484CB`)
+  - `CAMERA_MAIN_CHAT_CALL`: `0x014B11A1` (antes `0x01488718`), `CAMERA_MAIN_ANGLE_Z`: `0x0C280050` (antes `0x0C138DFC`), `CAMERA_MAIN_VIEW_DIR`: `0x0C280070`
+  - `SkinShop.xdc` (`PlayerSkin.cpp` `#32`): hook `0x01148A3C` (15 bytes), done `0x011495EC`, next `0x01148A4B`, render `0x015F2DEC`
+  - `CustomMonster` (`#33`): hook `0x0115FD3E`, next `0x0115FD4E`, done `0x0116D98F` (`[ebp-0x1714]` / `[ebp-0x170C]`)
+  - `ModelView` (`#34`): hook único `0x0115F1C7`, retorno `0x0115F1CD`
+  - `FrameLimiter`: hook `0x01663AA2`, period `0x01663ABD`, continue `0x01663AF1`, tick `0x0C2805F4` (`lpFrame - 0x958` / `lpFrame - 0x8CC`)
+- **Proteção:** O `main.exe` inicia empacotado/protegido e realiza unpack em memória antes de `WinMain`.
+
+### Tabelas Históricas (Base `1.21.17.0` / Part 1-1)
+
+*As tabelas detalhadas abaixo preservam a rastreabilidade da base `1.21.17.0` (`unpacked_main.exe` anterior); todos os `962` endereços em `zSources/ClientDLL/` já foram remapeados para `1.21.25.0`.*
 
 ---
 

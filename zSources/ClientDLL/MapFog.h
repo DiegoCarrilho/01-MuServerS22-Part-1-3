@@ -17,10 +17,10 @@ namespace pugi
 
 #define MAPFOG_MAX_MAP				200			// dump 10D2F2A1: map index <= 0xC7
 
-#define MAIN_FOG_ENABLE				0x0C138E80	// BYTE: fog of the main on / off
-#define MAIN_FOG_DENSITY				0x0205E5EC	// float density, main sub_16291E7/16298D9 glFogf(GL_FOG_DENSITY).
-#define MAIN_FOG_COLOR				0x0205E5F0	// float[4]: fog color of the main (RGBA)
-#define MAIN_GL_FOGF				0x01D1C5D8	// void (__stdcall*)(GLenum, GLfloat): glFogf of the main
+#define MAIN_FOG_ENABLE				0x0C280045	// BYTE: fog of the main on / off
+#define MAIN_FOG_DENSITY				0x0209A608	// float density, main sub_16291E7/16298D9 glFogf(GL_FOG_DENSITY).
+#define MAIN_FOG_COLOR				0x0209A60C	// float[4]: fog color of the main (RGBA)
+#define MAIN_GL_FOGF				0x01D525D8	// void (__stdcall*)(GLenum, GLfloat): glFogf of the main
 
 // dump 10D2F240 / 10D2F0A0: entry of the table (0x1C bytes)
 struct MAP_FOG_INFO

@@ -32,9 +32,9 @@ typedef void* (__cdecl * tGetUIInterface)();											// 0x80C1A5
 typedef void* (__thiscall * tGetUIScript)(void* lpInterface);							// 0x8071CA
 typedef void (__cdecl * tLuaCallFormat)(void* lpScript, const char* lpszFunction, const char* lpszFormat, ...);	// 0x7F5F36
 
-#define MAIN_CLASS_IS_MASTER	0x0115A1DC	// with the class: the attribute uses +0x40.. (else +0x70..)
-#define MAIN_CLASS_CHECK_5		0x0115976A	// ClassLevel 5 of "setExpData"
-#define MAIN_CLASS_CHECK_4		0x01159744	// ClassLevel 4 of "setExpData" (else 3)
+#define MAIN_CLASS_IS_MASTER	0x0117EEB1	// with the class: the attribute uses +0x40.. (else +0x70..)
+#define MAIN_CLASS_CHECK_5		0x0117E42B	// ClassLevel 5 of "setExpData"
+#define MAIN_CLASS_CHECK_4		0x0117E405	// ClassLevel 4 of "setExpData" (else 3)
 
 // dump 10E83D80: skills whose value in the table is 0 (the others keep CHARACTERINFO_SKILL_DEFAULT)
 static const WORD g_wCharacterInfoSkill[CHARACTERINFO_SKILL_LIST] =
@@ -49,36 +49,36 @@ static const WORD g_wCharacterInfoSkill[CHARACTERINFO_SKILL_LIST] =
 // dump 10D1AA10: movzx byte -> word (0x0F 0xB6 -> 0x0F 0xB7)
 static const DWORD g_dwCharacterInfoWordRead1[30] =
 {
-	0x00895EEE, 0x00895EF8, 0x00895F06, 0x00895F10, 0x00895F22, 0x00895F3F, 0x00895F84, 0x00895F8E, 0x00895F9C, 0x00895FA6,
-	0x00895FB8, 0x00895FD5, 0x0089601A, 0x00896024, 0x00896032, 0x0089603C, 0x0089604E, 0x0089606B, 0x008960B0, 0x008960BA,
-	0x008960C8, 0x008960D2, 0x008960E4, 0x00896101, 0x00896146, 0x00896150, 0x0089615E, 0x00896168, 0x0089617A, 0x00896197,
+	0x0089847B, 0x00898485, 0x00898493, 0x0089849D, 0x008984AF, 0x008984CC, 0x00898511, 0x0089851B, 0x00898529, 0x00898533,
+	0x00898545, 0x00898562, 0x008985A7, 0x008985B1, 0x008985BF, 0x008985C9, 0x008985DB, 0x008985F8, 0x0089863D, 0x00898647,
+	0x00898655, 0x0089865F, 0x00898671, 0x0089868E, 0x008986D3, 0x008986DD, 0x008986EB, 0x008986F5, 0x00898707, 0x00898724,
 };
 
 // dump 10D1A800: the same
 static const DWORD g_dwCharacterInfoWordRead2[30] =
 {
-	0x00890204, 0x0089021B, 0x00890226, 0x00890230, 0x0089023B, 0x00890245, 0x008902F1, 0x00890308, 0x00890313, 0x0089031D,
-	0x00890328, 0x00890332, 0x008903DE, 0x008903F5, 0x00890400, 0x0089040A, 0x00890415, 0x0089041F, 0x008904CB, 0x008904E2,
-	0x008904ED, 0x008904F7, 0x00890502, 0x0089050C, 0x008905B8, 0x008905CF, 0x008905DA, 0x008905E4, 0x008905EF, 0x008905F9,
+	0x00892791, 0x008927A8, 0x008927B3, 0x008927BD, 0x008927C8, 0x008927D2, 0x0089287E, 0x00892895, 0x008928A0, 0x008928AA,
+	0x008928B5, 0x008928BF, 0x0089296B, 0x00892982, 0x0089298D, 0x00892997, 0x008929A2, 0x008929AC, 0x00892A58, 0x00892A6F,
+	0x00892A7A, 0x00892A84, 0x00892A8F, 0x00892A99, 0x00892B45, 0x00892B5C, 0x00892B67, 0x00892B71, 0x00892B7C, 0x00892B86,
 };
 
 // dump 10EC6008..10EC603C: where the stubs go back in the main
-static DWORD g_dwSkillValueReturn = 0x01153091;		// 10EC6008
-static DWORD g_dwStatValueReturn = 0x00FF840C;		// 10EC600C
-static DWORD g_dwFormula895846 = 0x00895846;		// 10EC6010
-static DWORD g_dwFormula8958DA = 0x008958DA;		// 10EC6014
-static DWORD g_dwFormula8957B0 = 0x008957B0;		// 10EC6018
-static DWORD g_dwFormula895698 = 0x00895698;		// 10EC601C
-static DWORD g_dwFormula895303 = 0x00895303;		// 10EC6020
-static DWORD g_dwFormula89531F = 0x0089531F;		// 10EC6024
-static DWORD g_dwPointTextChanged = 0x00898543;		// 10EC6028
-static DWORD g_dwPointTextSame = 0x0089858F;		// 10EC602C
-static DWORD g_dwPointButtonShow = 0x008997F5;		// 10EC6030
-static DWORD g_dwPointButtonHide = 0x00899C01;		// 10EC6034
-static DWORD g_dwAddPointReturn1 = 0x0102F107;		// 10EC6038
-static DWORD g_dwAddPointReturn2 = 0x0102F4DD;		// 10EC603C
-static DWORD g_dwPacket50Original = 0x00AA9AB2;		// 10D1AF8F: function called by the main at 0xAA2988
-static DWORD g_dwLuaCallFormat = 0x007F5F36;
+static DWORD g_dwSkillValueReturn = 0x01177D52;		// 10EC6008
+static DWORD g_dwStatValueReturn = 0x0100DBD6;		// 10EC600C
+static DWORD g_dwFormula895846 = 0x00897DD3;		// 10EC6010
+static DWORD g_dwFormula8958DA = 0x00897E67;		// 10EC6014
+static DWORD g_dwFormula8957B0 = 0x00897D3D;		// 10EC6018
+static DWORD g_dwFormula895698 = 0x00897C25;		// 10EC601C
+static DWORD g_dwFormula895303 = 0x00897890;		// 10EC6020
+static DWORD g_dwFormula89531F = 0x008978AC;		// 10EC6024
+static DWORD g_dwPointTextChanged = 0x0089AAD0;		// 10EC6028
+static DWORD g_dwPointTextSame = 0x0089AB1C;		// 10EC602C
+static DWORD g_dwPointButtonShow = 0x0089BD82;		// 10EC6030
+static DWORD g_dwPointButtonHide = 0x0089C18B;		// 10EC6034
+static DWORD g_dwAddPointReturn1 = 0x010448D4;		// 10EC6038
+static DWORD g_dwAddPointReturn2 = 0x01044CAA;		// 10EC603C
+static DWORD g_dwPacket50Original = 0x00AB2C6C;		// 10D1AF8F: function called by the main at 0xAA2988
+static DWORD g_dwLuaCallFormat = 0x007F82F9;
 
 static DWORD g_dwPointTextObject = 0;	// 10EFB648 [ebp - 0x44] of the main at 0x89847A
 static int g_iPointTextShown = 0;		// 10EFB64C points shown by that window
@@ -330,20 +330,20 @@ void CCharacterInfo::SetMaxAttackSpeed(int* lpValue)
 {
 	for (int i = 0; i < 16; i++)
 	{
-		SetMemory(0x006D238D + i * 7, &lpValue[i], sizeof(int));
+		SetMemory(0x006D2560 + i * 7, &lpValue[i], sizeof(int));
 	}
 }
 
 // dump 10D1B240: C1 FA:A1 btOverrideDefense
 void CCharacterInfo::PatchOverrideDefense()
 {
-	SetOp(0x006D1A0E, ASM_CALL, (DWORD)&CCharacterInfo::SetDefenseValue);
-	SetOp(0x006D1BC1, ASM_CALL, (DWORD)&CCharacterInfo::SetDefenseValue);
-	MemSet(0x006CE272, ASM_NOP, 3);
-	MemSet(0x006CF6C6, ASM_NOP, 3);
-	MemSet(0x006D0456, ASM_NOP, 3);
-	MemSet(0x006D0F5E, ASM_NOP, 3);
-	MemSet(0x006D801D, ASM_NOP, 3);
+	SetOp(0x006D1BE1, ASM_CALL, (DWORD)&CCharacterInfo::SetDefenseValue);
+	SetOp(0x006D1D94, ASM_CALL, (DWORD)&CCharacterInfo::SetDefenseValue);
+	MemSet(0x006CE445, ASM_NOP, 3);
+	MemSet(0x006CF899, ASM_NOP, 3);
+	MemSet(0x006D0629, ASM_NOP, 3);
+	MemSet(0x006D1131, ASM_NOP, 3);
+	MemSet(0x006D81F0, ASM_NOP, 3);
 }
 
 // dump 10D1AEF0 (call at 0x6D1A0E / 0x6D1BC1): the WORD of S2C C5:05 +0xF5 (+0x3C) at <argument> + 0x1C
@@ -358,11 +358,11 @@ int __cdecl CCharacterInfo::SetDefenseValue(BYTE* lpTarget)
 void CCharacterInfo::PatchNotAddMasterLevel()
 {
 	gCharacterInfo.m_bNotAddMasterLevel = true;
-	MemSet(0x007423B3, ASM_NOP, 10);
-	SetOp(0x0090A4E1, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
-	SetOp(0x009844AC, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
-	SetOp(0x00995A53, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
-	SetOp(0x00996877, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
+	MemSet(0x00743B87, ASM_NOP, 10);
+	SetOp(0x0090CABD, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
+	SetOp(0x00986A67, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
+	SetOp(0x0099800E, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
+	SetOp(0x00998E32, ASM_CALL, (DWORD)&CCharacterInfo::GetShownLevel);
 }
 
 // dump 10D1AD80 (base 0x10CF0000: 10CFADB0, call at 0x90A4E1 / 0x9844AC / 0x995A53 / 0x996877):
@@ -370,7 +370,7 @@ void CCharacterInfo::PatchNotAddMasterLevel()
 int __cdecl CCharacterInfo::GetShownLevel()
 {
 	BYTE* lpAttribute = *(BYTE**)MAIN_CHARACTER_ATTRIBUTE;
-	BYTE btResult = static_cast<BYTE>(((int(__cdecl*)(int))0x0115A1DC)(*(int*)(lpAttribute + 0x188)));
+	BYTE btResult = static_cast<BYTE>(((int(__cdecl*)(int))0x0117EEB1)(*(int*)(lpAttribute + 0x188)));
 
 	if (btResult == 1)
 	{
@@ -388,16 +388,16 @@ int CCharacterInfo::GetEffectiveLevel() const
 		return CCharacterInfo::GetShownLevel();
 	}
 
-	return ((int(__thiscall*)(void*))0x007423A1)(*(void**)MAIN_CHARACTER_ATTRIBUTE);
+	return ((int(__thiscall*)(void*))0x00743B75)(*(void**)MAIN_CHARACTER_ATTRIBUTE);
 }
 
 // dump 10D1A7E0: C1 FA:A1 with btNotAddMasterLevelToLevel, wMaxNormalLevel off the int of the main 0x22362B4
 void CCharacterInfo::SubtractShownLevel(WORD wValue)
 {
-	DWORD dwLevel = static_cast<DWORD>(*(int*)0x022362B4) - static_cast<DWORD>(wValue);
+	DWORD dwLevel = static_cast<DWORD>(*(int*)0x022725DC) - static_cast<DWORD>(wValue);
 	int iLevel;
 	memcpy(&iLevel, &dwLevel, sizeof(iLevel));
-	*(int*)0x022362B4 = iLevel;
+	*(int*)0x022725DC = iLevel;
 }
 
 // dump 10D1B090
@@ -411,7 +411,7 @@ void CCharacterInfo::Init()
 	// dump 10D1A7B0
 	BYTE btCode[3] = { 0x8B, 0x40, 0x14 };	// mov eax, [eax + 0x14]
 
-	SetCode(0x00FD0D39, btCode, sizeof(btCode), 16);
+	SetCode(0x00FE6514, btCode, sizeof(btCode), 16);
 
 	// dump 10D1AA10 / 10D1A800
 	for (int n = 0; n < 30; n++)
@@ -432,37 +432,37 @@ void CCharacterInfo::Init()
 		this->m_btSkillTable[g_wCharacterInfoSkill[n]] = 0;
 	}
 
-	SetJump(0x01153081, (DWORD)&SkillValueHook, 16);
+	SetJump(0x01177D42, (DWORD)&SkillValueHook, 16);
 
 	BYTE btLevel[2] = { 0xB1, 0x0F };	// mov cl, 0x0F
 	BYTE btPush[2] = { 0x6A, 0x0F };	// push 0x0F
 
-	SetCode(0x00BBB2AB, btLevel, sizeof(btLevel), 6);
-	SetCode(0x00C201A0, btLevel, sizeof(btLevel), 6);
-	SetCode(0x00C21A55, btLevel, sizeof(btLevel), 6);
-	SetCode(0x0116943A, btPush, sizeof(btPush), 6);
+	SetCode(0x00BCED81, btLevel, sizeof(btLevel), 6);
+	SetCode(0x00C33C73, btLevel, sizeof(btLevel), 6);
+	SetCode(0x00C35528, btLevel, sizeof(btLevel), 6);
+	SetCode(0x0118E0E7, btPush, sizeof(btPush), 6);
 
-	SetJump(0x00FF8404, (DWORD)&StatValueHook, 8);
-	SetOp(0x00AA2988, ASM_CALL, (DWORD)&Packet50ValueHook);
-	SetOp(0x01149944, ASM_CALL, (DWORD)&CCharacterInfo::GetSkillLevelValue);
+	SetJump(0x0100DBCE, (DWORD)&StatValueHook, 8);
+	SetOp(0x00AABB42, ASM_CALL, (DWORD)&Packet50ValueHook);
+	SetOp(0x0116E605, ASM_CALL, (DWORD)&CCharacterInfo::GetSkillLevelValue);
 
-	MemSet(0x0103D1BA, ASM_NOP, 0x58);
-	MemSet(0x0103D90A, ASM_NOP, 0x4C);
-	MemSet(0x0100353E, ASM_NOP, 0x22);
-	MemSet(0x01015A06, ASM_NOP, 0x59);
+	MemSet(0x01052998, ASM_NOP, 0x58);
+	MemSet(0x010530E8, ASM_NOP, 0x4C);
+	MemSet(0x01018D0A, ASM_NOP, 0x22);
+	MemSet(0x0102B1E1, ASM_NOP, 0x59);
 
-	SetOp(0x009D7C23, ASM_JMP, (DWORD)&CCharacterInfo::UpdateHPMP);
-	SetOp(0x009B4EFC, ASM_JMP, (DWORD)&ExpDataHook);
-	SetOp(0x0089847A, ASM_JMP, (DWORD)&PointTextHook);
-	SetOp(0x008997E0, ASM_JMP, (DWORD)&PointButtonHook);
-	SetOp(0x0102F0EC, ASM_JMP, (DWORD)&AddPointHook1);
-	SetOp(0x0102F4C2, ASM_JMP, (DWORD)&AddPointHook2);
-	SetOp(0x00895817, ASM_JMP, (DWORD)&FormulaHook895817);
-	SetOp(0x008958C2, ASM_JMP, (DWORD)&FormulaHook8958C2);
-	SetOp(0x00895798, ASM_JMP, (DWORD)&FormulaHook895798);
-	SetOp(0x00895680, ASM_JMP, (DWORD)&FormulaHook895680);
-	SetOp(0x008952ED, ASM_JMP, (DWORD)&FormulaHook8952ED);
-	SetOp(0x00895309, ASM_JMP, (DWORD)&FormulaHook895309);
+	SetOp(0x009DA2E7, ASM_JMP, (DWORD)&CCharacterInfo::UpdateHPMP);
+	SetOp(0x009B7493, ASM_JMP, (DWORD)&ExpDataHook);
+	SetOp(0x0089AA07, ASM_JMP, (DWORD)&PointTextHook);
+	SetOp(0x0089BD6D, ASM_JMP, (DWORD)&PointButtonHook);
+	SetOp(0x010448B9, ASM_JMP, (DWORD)&AddPointHook1);
+	SetOp(0x01044C8F, ASM_JMP, (DWORD)&AddPointHook2);
+	SetOp(0x00897DA4, ASM_JMP, (DWORD)&FormulaHook895817);
+	SetOp(0x00897E4F, ASM_JMP, (DWORD)&FormulaHook8958C2);
+	SetOp(0x00897D25, ASM_JMP, (DWORD)&FormulaHook895798);
+	SetOp(0x00897C0D, ASM_JMP, (DWORD)&FormulaHook895680);
+	SetOp(0x0089787A, ASM_JMP, (DWORD)&FormulaHook8952ED);
+	SetOp(0x00897896, ASM_JMP, (DWORD)&FormulaHook895309);
 
 	this->m_bInit = true;
 }
@@ -502,14 +502,14 @@ int __cdecl CCharacterInfo::GetSkillFormula(BYTE* lpAttribute, int iType, int iF
 	int iDexterity = *(WORD*)(lpAttribute + 0xAE);
 	int iEnergy = *(WORD*)(lpAttribute + 0xB2);
 
-	tGetFormula lpGetFormula = (tGetFormula)0x00F1D628;
+	tGetFormula lpGetFormula = (tGetFormula)0x00F334D6;
 	volatile double dResult = 0.0;
 
 	switch (iType)
 	{
 		case 7:
 		{
-			void* lpManager = ((tGetFormulaManager)0x006A3745)();
+			void* lpManager = ((tGetFormulaManager)0x006A3916)();
 
 			dResult = (iFlag == 0) ? lpGetFormula(lpManager, 7, 0x3F, iStrength) : lpGetFormula(lpManager, 7, 0x40, iDexterity);
 			break;
@@ -517,7 +517,7 @@ int __cdecl CCharacterInfo::GetSkillFormula(BYTE* lpAttribute, int iType, int iF
 
 		case 8:
 		{
-			void* lpManager = ((tGetFormulaManager)0x006A3745)();
+			void* lpManager = ((tGetFormulaManager)0x006A3916)();
 
 			dResult = lpGetFormula(lpManager, 0x0C, 0xC9, iEnergy);
 			break;
@@ -525,7 +525,7 @@ int __cdecl CCharacterInfo::GetSkillFormula(BYTE* lpAttribute, int iType, int iF
 
 		case 11:
 		{
-			void* lpManager = ((tGetFormulaManager)0x006A3745)();
+			void* lpManager = ((tGetFormulaManager)0x006A3916)();
 
 			dResult = lpGetFormula(lpManager, 0x0C, 0xCA, iEnergy);
 			break;
@@ -533,7 +533,7 @@ int __cdecl CCharacterInfo::GetSkillFormula(BYTE* lpAttribute, int iType, int iF
 
 		case 13:
 		{
-			void* lpManager = ((tGetFormulaManager)0x006A3745)();
+			void* lpManager = ((tGetFormulaManager)0x006A3916)();
 
 			dResult = lpGetFormula(lpManager, 7, 0xC8, iStrength, iDexterity);
 			break;
@@ -541,7 +541,7 @@ int __cdecl CCharacterInfo::GetSkillFormula(BYTE* lpAttribute, int iType, int iF
 
 		case 14:
 		{
-			void* lpManager = ((tGetFormulaManager)0x006A3745)();
+			void* lpManager = ((tGetFormulaManager)0x006A3916)();
 
 			dResult = lpGetFormula(lpManager, 0x0C, 0xC8, iEnergy);
 			break;
@@ -569,8 +569,8 @@ int __stdcall CCharacterInfo::GetSkillLevelValue(int iSkill)
 	}
 
 	int iSkillIndex = *(WORD*)(lpAttribute + *(BYTE*)(lpHero + 0x3A) * 2 + 0x1EC);
-	int iClass = ((tGetSkillClass)0x0069BC5E)(*(int*)(lpHero + 0x14));
-	DWORD* lpSkill = ((tGetSkillData)0x00E57204)((void*)0x0732FD30, iClass, iSkillIndex);
+	int iClass = ((tGetSkillClass)0x0069BE2F)(*(int*)(lpHero + 0x14));
+	DWORD* lpSkill = ((tGetSkillData)0x00E6AD25)((void*)0x07476F50, iClass, iSkillIndex);
 
 	if (iSkillIndex == 0 || lpSkill[4] != (DWORD)iSkillIndex || lpSkill[6] != (DWORD)iSkill)
 	{
@@ -583,7 +583,7 @@ int __stdcall CCharacterInfo::GetSkillLevelValue(int iSkill)
 // dump 10D1B940: jmp from 0x9D7C23 (ecx = Lua UI object): 32 bit HP / MP / SD / BP to the attribute and "setHPMP"
 void __fastcall CCharacterInfo::UpdateHPMP(void* lpUI)
 {
-	bool bToxic = ((tIsBuff)0x009B95FA)((void*)MAIN_BUFF_LIST, 55) != 0 || ((tIsBuff)0x009B95FA)((void*)MAIN_BUFF_LIST, 310) != 0;
+	bool bToxic = ((tIsBuff)0x009BBC1A)((void*)MAIN_BUFF_LIST, 55) != 0 || ((tIsBuff)0x009BBC1A)((void*)MAIN_BUFF_LIST, 310) != 0;
 
 	*(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x68) = gCharacterInfo.m_iLife;
 	*(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x6C) = gCharacterInfo.m_iMana;
@@ -610,12 +610,12 @@ void __fastcall CCharacterInfo::UpdateHPMP(void* lpUI)
 
 	BYTE btTable[MAIN_LUA_TABLE_SIZE];
 
-	((tLuaTableCreate)0x007F484A)(btTable);
-	((tLuaTableInit)0x009F79D3)(btTable);
+	((tLuaTableCreate)0x007F6C0D)(btTable);
+	((tLuaTableInit)0x009FA08E)(btTable);
 
-	tLuaTableSetInt lpSetInt = (tLuaTableSetInt)0x00833372;
+	tLuaTableSetInt lpSetInt = (tLuaTableSetInt)0x00835731;
 
-	((tLuaTableSetBool)0x00837082)(btTable, "isToxic", bToxic);
+	((tLuaTableSetBool)0x00839629)(btTable, "isToxic", bToxic);
 	lpSetInt(btTable, "hp", *(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x68));
 	lpSetInt(btTable, "mp", *(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x6C));
 	lpSetInt(btTable, "Shield", *(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x78));
@@ -636,8 +636,8 @@ void __fastcall CCharacterInfo::UpdateHPMP(void* lpUI)
 		lpSetInt(btTable, "SkillManaMax", *(int*)((*(BYTE**)(MAIN_CHARACTER_ATTRIBUTE)) + 0x84));
 	}
 
-	((tLuaCall)0x009F7F31)(lpUI, "setHPMP", btTable);
-	((tLuaTableDestroy)0x007F4878)(btTable);
+	((tLuaCall)0x009FA5EC)(lpUI, "setHPMP", btTable);
+	((tLuaTableDestroy)0x007F6C3B)(btTable);
 }
 
 // dump 10D1B630: "setExpData" of the Lua UI: class level, experience (64 bit), page (0..10) and rate (%) of the page
@@ -645,8 +645,8 @@ void CCharacterInfo::UpdateExpData()
 {
 	BYTE btTable[MAIN_LUA_TABLE_SIZE];
 
-	((tLuaTableCreate)0x007F484A)(btTable);
-	((tLuaTableInit)0x009F79D3)(btTable);
+	((tLuaTableCreate)0x007F6C0D)(btTable);
+	((tLuaTableInit)0x009FA08E)(btTable);
 
 	int iClassLevel = 3;
 
@@ -673,8 +673,8 @@ void CCharacterInfo::UpdateExpData()
 		}
 	}
 
-	tLuaTableSetInt lpSetInt = (tLuaTableSetInt)0x00833372;
-	tLuaTableSetString lpSetString = (tLuaTableSetString)0x008332A4;
+	tLuaTableSetInt lpSetInt = (tLuaTableSetInt)0x00835731;
+	tLuaTableSetString lpSetString = (tLuaTableSetString)0x00835663;
 
 	lpSetInt(btTable, "ClassLevel", iClassLevel);
 
@@ -721,9 +721,9 @@ void CCharacterInfo::UpdateExpData()
 
 	DWORD dwRoot = 0;
 
-	((tGetUIRoot)0x00698ABD)((void*)MAIN_UI_MANAGER, &dwRoot);
-	((tLuaCall)0x009F7F31)((void*)(dwRoot + 0xF0), "setExpData", btTable);
-	((tLuaTableDestroy)0x007F4878)(btTable);
+	((tGetUIRoot)0x00698C8E)((void*)MAIN_UI_MANAGER, &dwRoot);
+	((tLuaCall)0x009FA5EC)((void*)(dwRoot + 0xF0), "setExpData", btTable);
+	((tLuaTableDestroy)0x007F6C3B)(btTable);
 }
 
 // dump 10D795E0 (C1 41:08): values of the character
@@ -778,10 +778,10 @@ void CCharacterInfo::GCMasterInfoRecv(PMSG_MASTER_INFO_RECV* lpMsg)
 {
 	void* lpAttribute = *(void**)(MAIN_CHARACTER_ATTRIBUTE);
 
-	((tAttributeSetInt)0x00742235)(lpAttribute, lpMsg->iMaxLife);
-	((tAttributeSetInt)0x00742258)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxMana);
-	((tAttributeSetInt)0x0074227B)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxShield);
-	((tAttributeSetInt)0x0074229E)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxBP);
+	((tAttributeSetInt)0x00743A09)(lpAttribute, lpMsg->iMaxLife);
+	((tAttributeSetInt)0x00743A2C)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxMana);
+	((tAttributeSetInt)0x00743A4F)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxShield);
+	((tAttributeSetInt)0x00743A72)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxBP);
 
 	this->m_iMasterLevel = lpMsg->sMasterLevel;
 
@@ -790,12 +790,12 @@ void CCharacterInfo::GCMasterInfoRecv(PMSG_MASTER_INFO_RECV* lpMsg)
 	UINT64 ui64Exp;
 	memcpy(&ui64Exp, lpMsg->btMasterExp, sizeof(ui64Exp));
 	ui64Exp = _byteswap_uint64(ui64Exp);
-	((tAttributeSetExp)0x00742151)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), static_cast<DWORD>(ui64Exp), static_cast<DWORD>(ui64Exp >> 32));
+	((tAttributeSetExp)0x00743925)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), static_cast<DWORD>(ui64Exp), static_cast<DWORD>(ui64Exp >> 32));
 
 	UINT64 ui64NextExp;
 	memcpy(&ui64NextExp, lpMsg->btMasterNextExp, sizeof(ui64NextExp));
 	ui64NextExp = _byteswap_uint64(ui64NextExp);
-	((tAttributeSetExp)0x0074217D)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), static_cast<DWORD>(ui64NextExp), static_cast<DWORD>(ui64NextExp >> 32));
+	((tAttributeSetExp)0x00743951)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), static_cast<DWORD>(ui64NextExp), static_cast<DWORD>(ui64NextExp >> 32));
 
 	memcpy(&ui64Exp, lpMsg->btMasterExp, sizeof(ui64Exp));
 	this->m_ui64Exp = _byteswap_uint64(ui64Exp);
@@ -813,10 +813,10 @@ void CCharacterInfo::GCMasterLevelUpRecv(PMSG_MASTER_LEVEL_UP_RECV* lpMsg)
 	this->m_iMaxShield = lpMsg->iMaxShield;
 	this->m_iMaxBP = lpMsg->iMaxBP;
 
-	((tAttributeSetInt)0x00742235)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxLife);
-	((tAttributeSetInt)0x00742258)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxMana);
-	((tAttributeSetInt)0x0074227B)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxShield);
-	((tAttributeSetInt)0x0074229E)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxBP);
+	((tAttributeSetInt)0x00743A09)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxLife);
+	((tAttributeSetInt)0x00743A2C)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxMana);
+	((tAttributeSetInt)0x00743A4F)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxShield);
+	((tAttributeSetInt)0x00743A72)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMaxBP);
 
 	this->m_iMasterLevel = lpMsg->sMasterLevel;
 
@@ -903,7 +903,7 @@ void CCharacterInfo::GCResetCountRecv(PMSG_RESET_COUNT_RECV* lpMsg)
 	memset(szResets, 0, sizeof(szResets));
 	_itoa_s(lpMsg->iResets, szResets, sizeof(szResets), 10);
 
-	void* lpScript = ((tGetUIScript)0x008071CA)(((tGetUIInterface)0x0080C1A5)());
+	void* lpScript = ((tGetUIScript)0x00809590)(((tGetUIInterface)0x0080E568)());
 
 	((tLuaCallFormat)g_dwLuaCallFormat)(lpScript, "SetResetValue", "%s", szResets);
 
@@ -966,8 +966,8 @@ void CCharacterInfo::GCManaRecv(PMSG_MANA_RECV* lpMsg)
 
 		if (btMaster == 1)
 		{
-			((tAttributeSetInt)0x00742258)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMana);
-			((tAttributeSetInt)0x0074229E)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iBP);
+			((tAttributeSetInt)0x00743A2C)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iMana);
+			((tAttributeSetInt)0x00743A72)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iBP);
 		}
 		else
 		{
@@ -999,8 +999,8 @@ void CCharacterInfo::GCLifeRecv(PMSG_LIFE_RECV* lpMsg)
 
 		if (btMaster == 1)
 		{
-			((tAttributeSetInt)0x00742235)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iLife);
-			((tAttributeSetInt)0x0074227B)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iShield);
+			((tAttributeSetInt)0x00743A09)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iLife);
+			((tAttributeSetInt)0x00743A4F)(*(void**)(MAIN_CHARACTER_ATTRIBUTE), lpMsg->iShield);
 		}
 		else
 		{

@@ -15,12 +15,12 @@
 
 CCustomMap gCustomMap;
 
-static DWORD g_dwTerrainHeightNext = 0x014A29C0;
-static DWORD g_dwMapSceneRender = 0x0162FCB6;
-static DWORD g_dwMapNameNext = 0x014947DC;
-static DWORD g_dwMapNameDone = 0x01494810;
-static DWORD g_dwMusicNext = 0x00FB9929;
-static DWORD g_dwMusicOriginal = 0x00FBCBF9;
+static DWORD g_dwTerrainHeightNext = 0x014CB429;
+static DWORD g_dwMapSceneRender = 0x01663089;
+static DWORD g_dwMapNameNext = 0x014BD204;
+static DWORD g_dwMapNameDone = 0x014BD274;
+static DWORD g_dwMusicNext = 0x00FCF590;
+static DWORD g_dwMusicOriginal = 0x00FD2860;
 
 // Local fallback for S22 main_dump_SCY_Season22.exe.c sub_14A29B9.
 // The5-byte entry hook overlaps the7-byte prologue/CMP. Replay the exact
@@ -99,20 +99,20 @@ static void __declspec(naked) UpdateMapMusicHook()
 // S22 IGC_dump.dll sub_10D27160: extend the original ambient-map test.
 static bool __cdecl IsAmbientMapProc(int iMap)
 {
-	return ((bool(__cdecl*)(int))0x00AFCD9B)(iMap) || iMap == gCustomMap.GetCurrentMap();
+	return ((bool(__cdecl*)(int))0x00B0662A)(iMap) || iMap == gCustomMap.GetCurrentMap();
 }
 
 // S22 IGC_dump.dll sub_10D27190: retain main's model test, and add the
 // checked Lua-model range only while a custom map is active.
 static bool __cdecl IsAmbientModelProc(int iModel)
 {
-	return ((bool(__cdecl*)(int))0x01068EEA)(iModel) || (gCustomMap.GetCurrentMap() != -1 && iModel >= MODEL_LUA_FIRST && iModel < MODEL_LUA_FIRST + MAX_LUA_GAME_MODELS);
+	return ((bool(__cdecl*)(int))0x0107E6E5)(iModel) || (gCustomMap.GetCurrentMap() != -1 && iModel >= MODEL_LUA_FIRST && iModel < MODEL_LUA_FIRST + MAX_LUA_GAME_MODELS);
 }
 
 // S22 IGC_dump.dll sub_10D271D0: extend the second main map predicate.
 static bool __cdecl IsBoidMapProc(int iMap)
 {
-	return ((bool(__cdecl*)(int))0x006EE9F8)(iMap) || iMap == gCustomMap.GetCurrentMap();
+	return ((bool(__cdecl*)(int))0x006EFE71)(iMap) || iMap == gCustomMap.GetCurrentMap();
 }
 
 // Local cdecl adapter for native sub_10D270B0/27200.
@@ -176,7 +176,7 @@ static void __declspec(naked) MusicFilterHook()
 		ADD ESP, 4;
 		CMP EAX, 1;
 		JE EXCLUDED;
-		PUSH 0x0733D460;
+		PUSH 0x07484680;
 		PUSH 0;
 		CALL DWORD PTR DS:[g_dwMusicOriginal];
 		JMP DWORD PTR DS:[g_dwMusicNext];
@@ -369,23 +369,23 @@ void CCustomMap::InstallHooks()
 	}
 
 	this->m_bHooksInstalled = true;
-	SetOp(0x014A29B9, ASM_JMP, reinterpret_cast<DWORD>(&IsTerrainHeightExtMapProc));
-	SetOp(0x014947D6, ASM_JMP, reinterpret_cast<DWORD>(&MapNameHook));
-	SetOp(0x00FB991D, ASM_JMP, reinterpret_cast<DWORD>(&MusicFilterHook));
-	SetOp(0x0163836C, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapMusicHook));
-	ChangeAddress(0x00E966DD, MAX_CUSTOM_MAPS);
-	ChangeAddress(0x00ECBDA1, MAX_CUSTOM_MAPS);
-	ChangeAddress(0x00C28798, MAX_CUSTOM_MAPS);
-	SetOp(0x00A09826, ASM_CALL, reinterpret_cast<DWORD>(&IsAmbientMapProc));
-	SetOp(0x00A0A807, ASM_CALL, reinterpret_cast<DWORD>(&IsAmbientModelProc));
-	SetOp(0x00A0AB0E, ASM_CALL, reinterpret_cast<DWORD>(&IsBoidMapProc));
-	SetOp(0x00A07F57, ASM_CALL, reinterpret_cast<DWORD>(&GetAmbientMapHook));
-	SetOp(0x014AECAF, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapObjectProc));
-	SetOp(0x014AEE25, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapObjectProc));
-	SetOp(0x014AEDF4, ASM_CALL, reinterpret_cast<DWORD>(&TerrainVisibleProc));
-	SetOp(0x01635066, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapProc));
-	SetOp(0x01489EB3, ASM_CALL, reinterpret_cast<DWORD>(&RenderMapProc));
-	SetOp(0x01637D45, ASM_CALL, reinterpret_cast<DWORD>(&RenderMapWorldProc));
+	SetOp(0x014CB422, ASM_JMP, reinterpret_cast<DWORD>(&IsTerrainHeightExtMapProc));
+	SetOp(0x014BD23A, ASM_JMP, reinterpret_cast<DWORD>(&MapNameHook));
+	SetOp(0x00FCF584, ASM_JMP, reinterpret_cast<DWORD>(&MusicFilterHook));
+	SetOp(0x0166B7C1, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapMusicHook));
+	ChangeAddress(0x00EAC118, MAX_CUSTOM_MAPS);
+	ChangeAddress(0x00EE1968, MAX_CUSTOM_MAPS);
+	ChangeAddress(0x00C3C26B, MAX_CUSTOM_MAPS);
+	SetOp(0x00A0BEA0, ASM_CALL, reinterpret_cast<DWORD>(&IsAmbientMapProc));
+	SetOp(0x00A0CE81, ASM_CALL, reinterpret_cast<DWORD>(&IsAmbientModelProc));
+	SetOp(0x00A0D188, ASM_CALL, reinterpret_cast<DWORD>(&IsBoidMapProc));
+	SetOp(0x00A0A5D1, ASM_CALL, reinterpret_cast<DWORD>(&GetAmbientMapHook));
+	SetOp(0x014D7713, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapObjectProc));
+	SetOp(0x014D7889, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapObjectProc));
+	SetOp(0x014D7858, ASM_CALL, reinterpret_cast<DWORD>(&TerrainVisibleProc));
+	SetOp(0x016684BA, ASM_CALL, reinterpret_cast<DWORD>(&UpdateMapProc));
+	SetOp(0x014B2931, ASM_CALL, reinterpret_cast<DWORD>(&RenderMapProc));
+	SetOp(0x0166B19A, ASM_CALL, reinterpret_cast<DWORD>(&RenderMapWorldProc));
 	gMapFog.Init();
 }
 
@@ -542,14 +542,14 @@ void CCustomMap::UpdateMusic()
 
 			if (lpArea->Flag == CUSTOM_MAP_MUSIC_PLAY)
 			{
-				((void(__cdecl*)(const std::string&))0x00FB9917)(lpArea->FileName);
+				((void(__cdecl*)(const std::string&))0x00FCF57E)(lpArea->FileName);
 				bAreaMusic = true;
 				break;
 			}
 
 			if (lpArea->Flag == CUSTOM_MAP_MUSIC_STOP)
 			{
-				((void(__cdecl*)(const std::string&))0x00FB98B5)(lpArea->FileName);
+				((void(__cdecl*)(const std::string&))0x00FCF51C)(lpArea->FileName);
 				bAreaMusic = true;
 				break;
 			}
@@ -559,7 +559,7 @@ void CCustomMap::UpdateMusic()
 		{
 			const std::string* lpMusic = lpHero[4] == 1 ? &lpInfo->SafeZoneMusic : &lpInfo->MainMusic;
 
-			((void(__cdecl*)(const std::string&))0x00FB9917)(*lpMusic);
+			((void(__cdecl*)(const std::string&))0x00FCF57E)(*lpMusic);
 		}
 	}
 
@@ -578,7 +578,7 @@ void CCustomMap::Update()
 
 	this->UpdateCurrentMap();
 	gMapEffects.RenderTerrainLights();
-	((void(__cdecl*)())0x00A097D0)();
+	((void(__cdecl*)())0x00A0BE4A)();
 	gLuaGameScript.OnUpdate();
 }
 
@@ -588,7 +588,7 @@ void CCustomMap::OnObject(BYTE* lpObject)
 {
 	this->ApplyObjectCulling(lpObject);
 	gLuaGameScript.OnObject(lpObject);
-	((void(__cdecl*)(BYTE*))0x015D4CED)(lpObject);
+	((void(__cdecl*)(BYTE*))0x01607B5D)(lpObject);
 
 	if (*(float*)(lpObject + 0xA8) > *(float*)(lpObject + 0xDC))
 	{
@@ -599,14 +599,14 @@ void CCustomMap::OnObject(BYTE* lpObject)
 // S22 IGC_dump.dll sub_10D281F0: main's render pass precedes Lua.
 void CCustomMap::Render()
 {
-	((void(__cdecl*)())0x0148A071)();
+	((void(__cdecl*)())0x014B2AEF)();
 	gLuaGameScript.OnRender();
 }
 
 // S22 IGC_dump.dll sub_10D28180: use main's existing render owner.
 void CCustomMap::RenderWorld()
 {
-	((void(__thiscall*)(void*))0x013045F6)(reinterpret_cast<void*>(0x0A714310));
+	((void(__thiscall*)(void*))0x01329D23)(reinterpret_cast<void*>(0x0A85B580));
 	gLuaGameScript.OnRenderWorld();
 }
 
@@ -614,7 +614,7 @@ void CCustomMap::RenderWorld()
 // world distance against the fog culling radius (strictly inside).
 bool CCustomMap::IsTerrainVisible(float fX, float fY, float fHeight)
 {
-	if (((bool(__cdecl*)(float, float, float))0x014A6158)(fX, fY, fHeight) == false)
+	if (((bool(__cdecl*)(float, float, float))0x014CEBC1)(fX, fY, fHeight) == false)
 	{
 		return false;
 	}

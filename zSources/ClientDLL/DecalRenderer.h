@@ -3,7 +3,7 @@
 
 #include <vector>
 
-#define MAIN_RENDER_TERRAIN_ALPHA_BITMAP 0x014A726A
+#define MAIN_RENDER_TERRAIN_ALPHA_BITMAP 0x014CFCD3
 
 // S22 sub_10D828B0: interleaved GL_T2F_V3F payload,20 bytes per vertex.
 // Texture coordinates are normalized; positions/heights are world units.

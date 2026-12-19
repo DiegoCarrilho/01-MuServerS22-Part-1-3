@@ -133,7 +133,6 @@ private:
 	static void __cdecl MainWindowRender(BYTE* lpWindow, bool bRendered);
 	static int OnGameWindowRender(lua_State* lpLua);
 	static int GameWindowNames(lua_State* lpLua);
-	static int SetPlayerSkins(lua_State* lpLua);
 	static int GameWindowIndex(lua_State* lpLua);
 	static int GameWindowCollect(lua_State* lpLua);
 	static int GameWindowRenderItem(lua_State* lpLua);

@@ -27,16 +27,16 @@
 #define FLAG_DURABILITY_RAISED		0xFE		// dump 10D34081
 #define FLAG_DURABILITY_LOWERED		0xFF
 
-#define MAIN_HERO					0x0A710A54	// CHARACTER* of the hero
-#define MAIN_SCENE_FLAG				0x020913A0	// int SceneFlag (6 = main scene)
-#define MAIN_ITEM_HAS_CHECK			0x0069C323	// bool __thiscall (item, check)
-#define MAIN_ITEM_HAS_CHECK3		0x006C5743	// bool __thiscall (item, check)
-#define MAIN_ITEM_ATTRIBUTE			0x00A40DCD	// returns the item attribute object (no arguments; the dump pushes item / attribute before it)
-#define MAIN_ITEM_ATTRIBUTE_IS		0x00A422A1	// bool __thiscall (object, item, attribute), removes the two arguments
-#define MAIN_LOAD_ITEM_MODEL		0x015FD4BC	// (model, dir, file, -1) cdecl
-#define MAIN_LOAD_ITEM_TEXTURE		0x015FCB4A	// (model, dir, 0x2901, 0x2600) cdecl
-#define MAIN_FLAG_EFFECT_CREATE		0x0072C0B3	// thiscall (object, model, 2, 0 x 7), returns the object
-#define MAIN_FLAG_EFFECT_RENDER		0x0072C346	// thiscall (effect, character)
+#define MAIN_HERO					0x0A857CD4	// CHARACTER* of the hero
+#define MAIN_SCENE_FLAG				0x020CD6C8	// int SceneFlag (6 = main scene)
+#define MAIN_ITEM_HAS_CHECK			0x0069C4F4	// bool __thiscall (item, check)
+#define MAIN_ITEM_HAS_CHECK3		0x006C5914	// bool __thiscall (item, check)
+#define MAIN_ITEM_ATTRIBUTE			0x00A43447	// returns the item attribute object (no arguments; the dump pushes item / attribute before it)
+#define MAIN_ITEM_ATTRIBUTE_IS		0x00A448A3	// bool __thiscall (object, item, attribute), removes the two arguments
+#define MAIN_LOAD_ITEM_MODEL		0x016302D9	// (model, dir, file, -1) cdecl
+#define MAIN_LOAD_ITEM_TEXTURE		0x0162FB13	// (model, dir, 0x2901, 0x2600) cdecl
+#define MAIN_FLAG_EFFECT_CREATE		0x0072D848	// thiscall (object, model, 2, 0 x 7), returns the object
+#define MAIN_FLAG_EFFECT_RENDER		0x0072DADB	// thiscall (effect, character)
 
 class CFlagSystem
 {

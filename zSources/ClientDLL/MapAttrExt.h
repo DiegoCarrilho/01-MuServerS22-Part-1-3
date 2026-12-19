@@ -15,8 +15,8 @@
 #include "protocol.h"
 
 #define MAX_MAP_ATTR_EXT			200			// dump 10D6D57F
-#define MAIN_MAP_NUMBER				0x0205E5CC	// int: current map
-#define MAIN_MAP_ATTR_CALL			0x00C4A913	// call (0x11) replaced by the hooks
+#define MAIN_MAP_NUMBER				0x0209A5CC	// int: current map
+#define MAIN_MAP_ATTR_CALL			0x00C5E4CF	// call (0x11) replaced by the hooks
 
 #pragma pack(1)
 struct PMSG_MAP_ATTR_EXT_RECV	// C2 FA:F7 GS -> client, 205 bytes

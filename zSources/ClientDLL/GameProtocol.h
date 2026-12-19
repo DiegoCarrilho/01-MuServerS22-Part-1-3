@@ -15,7 +15,7 @@
 
 #include "protocol.h"
 
-#define MAIN_CHARACTER_ATTRIBUTE	0x0209134C	// CharacterAttribute* of the main (S5 name)
+#define MAIN_CHARACTER_ATTRIBUTE	0x020CD674	// CharacterAttribute* of the main (S5 name)
 
 #define GAMEPROTOCOL_DLL_VERSION	"22.1.1.0"	// dump 10E8B47C (sent in B0 as "%s %s", 10E8B488)
 #define GAMEPROTOCOL_DLL_BUILD		"T4"		// dump 10E8B478
@@ -631,10 +631,10 @@ static_assert(sizeof(PMSG_ITEM_BANK) == 12, "PMSG_ITEM_BANK");
 
 #define CHAT_TEXT_SIZE				0x400		// dump 10D79AE6: buffer of the HTML line
 #define CHAT_LUA_TYPE				0x65		// dump 10D79C27: "type" of AddChatInfo
-#define MAIN_CHAT_OBJECT			0x0209609C	// object of 0x69B798 (returns the Lua UI object of AddChatInfo)
-#define MAIN_CHAT_UI				0x0069B798
+#define MAIN_CHAT_OBJECT			0x020D23C4	// object of 0x69B798 (returns the Lua UI object of AddChatInfo)
+#define MAIN_CHAT_UI				0x0069B969
 
-#define MAIN_B2_VALUE				0x00F96D69	// DWORD operand of the main code written by S2C B2 (dump 10D79DA0)
+#define MAIN_B2_VALUE				0x00FACC4A	// DWORD operand of the main code written by S2C B2 (dump 10D79DA0)
 
 class GameProtocol
 {

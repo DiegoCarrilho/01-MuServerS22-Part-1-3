@@ -6,7 +6,7 @@
 
 CFrameLimiter gFrameLimiter;
 
-static DWORD g_dwFrameLimiterContinue = 0x0163071E;	// S22 IGC_dump.dll10EDFCEC.
+static DWORD g_dwFrameLimiterContinue = 0x01663AF1;	// S22 IGC_dump.dll10EDFCEC.
 
 // Local ownership for S22 IGC_dump.dll sub_10D86430/10D86460 globals10FE0E80..94.
 CFrameLimiter::CFrameLimiter()
@@ -38,7 +38,7 @@ void CFrameLimiter::Initialize()
 	}
 
 	this->m_bInitialized = true;
-	memcpy(this->m_OriginalEntry, reinterpret_cast<void*>(0x016306CF), sizeof(this->m_OriginalEntry));
+	memcpy(this->m_OriginalEntry, reinterpret_cast<void*>(0x01663AA2), sizeof(this->m_OriginalEntry));
 
 	if (QueryPerformanceFrequency(&this->m_Frequency) == FALSE || this->m_Frequency.QuadPart <= 0)
 	{
@@ -66,11 +66,11 @@ void CFrameLimiter::Select()
 
 	if (gEngine.IsOptimizeEnabled() != false && g_Config.GetEngineFrame() != false)
 	{
-		SetOp(0x016306CF, ASM_JMP, reinterpret_cast<DWORD>(&CFrameLimiter::FrameHook));
+		SetOp(0x01663AA2, ASM_JMP, reinterpret_cast<DWORD>(&CFrameLimiter::FrameHook));
 	}
 	else
 	{
-		SetMemory(0x016306CF, this->m_OriginalEntry, sizeof(this->m_OriginalEntry));
+		SetMemory(0x01663AA2, this->m_OriginalEntry, sizeof(this->m_OriginalEntry));
 	}
 }
 
@@ -88,10 +88,10 @@ void __declspec(naked) CFrameLimiter::FrameHook()
 // S22 IGC_dump.dll sub_10D863D0, main sub_16306C5 frame-local contract.
 void __stdcall CFrameLimiter::UpdateFrame(BYTE* lpFrame)
 {
-	DWORD* lpCurrentTick = reinterpret_cast<DWORD*>(0x0C139384);
-	DWORD dwPreviousTick = *reinterpret_cast<DWORD*>(lpFrame - 0x928);
+	DWORD* lpCurrentTick = reinterpret_cast<DWORD*>(0x0C2805F4);
+	DWORD dwPreviousTick = *reinterpret_cast<DWORD*>(lpFrame - 0x958);
 	int iElapsed = static_cast<int>(*lpCurrentTick - dwPreviousTick);
-	int iPeriod = *reinterpret_cast<BYTE*>(0x016306EA);
+	int iPeriod = *reinterpret_cast<BYTE*>(0x01663ABD);
 
 	if (iElapsed < iPeriod)
 	{
@@ -99,7 +99,7 @@ void __stdcall CFrameLimiter::UpdateFrame(BYTE* lpFrame)
 		iElapsed = iPeriod;
 	}
 
-	*reinterpret_cast<int*>(lpFrame - 0x89C) = iElapsed;
+	*reinterpret_cast<int*>(lpFrame - 0x8CC) = iElapsed;
 	gFrameLimiter.Wait(iPeriod);
 }
 

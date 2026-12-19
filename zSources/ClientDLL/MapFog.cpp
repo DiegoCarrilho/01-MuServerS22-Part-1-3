@@ -192,18 +192,18 @@ void CMapFog::PatchAppliedColor(DWORD dwAddress, const float* lpColor)
 // and supply the three applied fog components to its sky clear-color pass.
 void CMapFog::Init()
 {
-	MemSet(0x0162FB69, ASM_NOP, 7);
-	MemSet(0x01635A29, ASM_NOP, 7);
-	MemSet(0x01636278, ASM_NOP, 7);
-	MemSet(0x01637616, ASM_NOP, 7);
-	MemSet(0x01639896, ASM_NOP, 7);
-	ChangeAddress(0x01628C59, this->m_iFogMode);
-	ChangeAddress(0x016290C3, this->m_iFogMode);
-	ChangeAddress(0x0162868B, 0x01D1C6D0);
+	MemSet(0x01662F3C, ASM_NOP, 7);
+	MemSet(0x01668E7E, ASM_NOP, 7);
+	MemSet(0x016696CD, ASM_NOP, 7);
+	MemSet(0x0166AA6B, ASM_NOP, 7);
+	MemSet(0x0166CCEB, ASM_NOP, 7);
+	ChangeAddress(0x0165C02C, this->m_iFogMode);
+	ChangeAddress(0x0165C496, this->m_iFogMode);
+	ChangeAddress(0x0165BA5E, 0x01D526CC);
 
-	CMapFog::PatchAppliedColor(0x0163050E, &CMapFog::m_fAppliedColor[0]);
-	CMapFog::PatchAppliedColor(0x01630505, &CMapFog::m_fAppliedColor[1]);
-	CMapFog::PatchAppliedColor(0x016304FC, &CMapFog::m_fAppliedColor[2]);
+	CMapFog::PatchAppliedColor(0x016638E1, &CMapFog::m_fAppliedColor[0]);
+	CMapFog::PatchAppliedColor(0x016638D8, &CMapFog::m_fAppliedColor[1]);
+	CMapFog::PatchAppliedColor(0x016638CF, &CMapFog::m_fAppliedColor[2]);
 }
 
 // S22 IGC_dump.dll sub_10D2F830/10D2F800: each main IAT slot is changed
@@ -214,26 +214,26 @@ void CMapFog::InstallBlendHooks()
 {
 	DWORD dwHook = reinterpret_cast<DWORD>(&CMapFog::BlendFunc);
 
-	if (*(DWORD*)0x01D1C698 != dwHook)
+	if (*(DWORD*)0x01D52694 != dwHook)
 	{
-		CMapFog::m_lpBlendFunc = *(void(APIENTRY**)(GLenum, GLenum))0x01D1C698;
-		SetMemory(0x01D1C698, &dwHook, sizeof(dwHook));
+		CMapFog::m_lpBlendFunc = *(void(APIENTRY**)(GLenum, GLenum))0x01D52694;
+		SetMemory(0x01D52694, &dwHook, sizeof(dwHook));
 	}
 
 	dwHook = reinterpret_cast<DWORD>(&CMapFog::Enable);
 
-	if (*(DWORD*)0x01D1C6D0 != dwHook)
+	if (*(DWORD*)0x01D526CC != dwHook)
 	{
-		CMapFog::m_lpEnable = *(void(APIENTRY**)(GLenum))0x01D1C6D0;
-		SetMemory(0x01D1C6D0, &dwHook, sizeof(dwHook));
+		CMapFog::m_lpEnable = *(void(APIENTRY**)(GLenum))0x01D526CC;
+		SetMemory(0x01D526CC, &dwHook, sizeof(dwHook));
 	}
 
 	dwHook = reinterpret_cast<DWORD>(&CMapFog::Disable);
 
-	if (*(DWORD*)0x01D1C6D4 != dwHook)
+	if (*(DWORD*)0x01D526D0 != dwHook)
 	{
-		CMapFog::m_lpDisable = *(void(APIENTRY**)(GLenum))0x01D1C6D4;
-		SetMemory(0x01D1C6D4, &dwHook, sizeof(dwHook));
+		CMapFog::m_lpDisable = *(void(APIENTRY**)(GLenum))0x01D526D0;
+		SetMemory(0x01D526D0, &dwHook, sizeof(dwHook));
 	}
 }
 
@@ -303,5 +303,5 @@ void CMapFog::ApplyBlendColor()
 	const float* lpColor = (iState == 1) ? Black : ((iState == 2) ? White : CMapFog::m_fFogColor);
 
 	memcpy(reinterpret_cast<void*>(MAIN_FOG_COLOR), lpColor, sizeof(float) * 4);
-	(*(void(APIENTRY**)(GLenum, const GLfloat*))0x01D1C5D4)(GL_FOG_COLOR, reinterpret_cast<const GLfloat*>(MAIN_FOG_COLOR));
+	(*(void(APIENTRY**)(GLenum, const GLfloat*))0x01D525D4)(GL_FOG_COLOR, reinterpret_cast<const GLfloat*>(MAIN_FOG_COLOR));
 }

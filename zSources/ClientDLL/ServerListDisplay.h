@@ -22,10 +22,10 @@
 #define SERVER_DISPLAY_TEXT_SIZE	0xFF		// dump 10D806C7: text of the main entry (+0x15)
 
 #define MAIN_SERVER_ENTRY_SIZE		0x114		// dump 10D8063F
-#define MAIN_SERVER_ENTRY_CREATE	0x00E07F2F	// thiscall (entry), returns the entry
-#define MAIN_SERVER_GROUP_VALUE		0x00E0732B	// thiscall (group) -> entry +0x04
-#define MAIN_SERVER_GROUP_ADD		0x00E07249	// thiscall (group, entry)
-#define MAIN_SERVER_SET_TEXT		0x006C4B4B	// thiscall (item, text, DWORD colors[4])
+#define MAIN_SERVER_ENTRY_CREATE	0x00E1BA35	// thiscall (entry), returns the entry
+#define MAIN_SERVER_GROUP_VALUE		0x00E1AE31	// thiscall (group) -> entry +0x04
+#define MAIN_SERVER_GROUP_ADD		0x00E1AD4F	// thiscall (group, entry)
+#define MAIN_SERVER_SET_TEXT		0x006C4D1C	// thiscall (item, text, DWORD colors[4])
 // texts of the main: MAIN_GLOBAL_TEXT / MAIN_GLOBAL_TEXT_OBJECT of Language.h
 
 // <Server> (dump 0x30 bytes, operator new; pointers in the vector +0x08)

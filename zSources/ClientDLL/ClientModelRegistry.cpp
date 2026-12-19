@@ -6,7 +6,7 @@
 
 CClientModelRegistry gClientModelRegistry;
 
-static DWORD g_dwOpenModelNameNext = 0x0106CADB;
+static DWORD g_dwOpenModelNameNext = 0x010822D7;
 
 // Local C++ bridge for native sub_10D2D7E0; the naked hook preserves all
 // registers and the original main call's arguments/return address.
@@ -35,7 +35,7 @@ static void __declspec(naked) OpenModelNameHook()
 // S22 IGC_dump.dll sub_10D2D7C0: install before main models load.
 void CClientModelRegistry::Init()
 {
-	SetOp(0x015FD408, ASM_CALL, reinterpret_cast<DWORD>(&OpenModelNameHook));
+	SetOp(0x01630225, ASM_CALL, reinterpret_cast<DWORD>(&OpenModelNameHook));
 }
 
 // S22 IGC_dump.dll sub_10D2D610: native CRT lowercase and slash conversion.

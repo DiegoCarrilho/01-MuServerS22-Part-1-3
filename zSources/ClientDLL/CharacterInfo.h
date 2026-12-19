@@ -17,14 +17,14 @@
 
 #include "protocol.h"
 
-#define MAIN_CHARACTER_ATTRIBUTE	0x0209134C	// CHARACTER_ATTRIBUTE* of the hero (+0x00 level)
-#define MAIN_HERO_OBJECT			0x0A710A54	// hero (+0x14 class, +0x3A current skill slot)
-#define MAIN_SCENE					0x020913A0	// 6 = main scene (in game)
-#define MAIN_MOUSE_X				0x0C138FE0
-#define MAIN_MOUSE_Y				0x0C138FE4
-#define MAIN_SKILL_VALUE			0x0205E030	// written by the stub 10D1AE50 (2 / 15)
-#define MAIN_BUFF_LIST				0x02091384	// this of IsBuff 0x9B95FA
-#define MAIN_UI_MANAGER				0x02096090	// this of 0x698ABD (Lua UI root)
+#define MAIN_CHARACTER_ATTRIBUTE	0x020CD674	// CHARACTER_ATTRIBUTE* of the hero (+0x00 level)
+#define MAIN_HERO_OBJECT			0x0A857CD4	// hero (+0x14 class, +0x3A current skill slot)
+#define MAIN_SCENE					0x020CD6C8	// 6 = main scene (in game)
+#define MAIN_MOUSE_X				0x0C280250
+#define MAIN_MOUSE_Y				0x0C280254
+#define MAIN_SKILL_VALUE			0x0209A030	// written by the stub 10D1AE50 (2 / 15)
+#define MAIN_BUFF_LIST				0x020CD6AC	// this of IsBuff 0x9B95FA
+#define MAIN_UI_MANAGER				0x020D23B8	// this of 0x698ABD (Lua UI root)
 
 #define CHARACTERINFO_SKILL_TABLE	0x10000	// dump 10EEB648: one byte per skill number
 #define CHARACTERINFO_SKILL_DEFAULT	0x0F	// dump 10D1AFE8
@@ -127,7 +127,7 @@ struct PMSG_FRUIT_RESULT_RECV
 };
 static_assert(sizeof(PMSG_FRUIT_RESULT_RECV) == 7, "PMSG_FRUIT_RESULT_RECV");
 
-#define MAIN_HERO_KEY				0x0733D6D8	// int: object index of the hero
+#define MAIN_HERO_KEY				0x074847D0	// int: object index of the hero
 
 #pragma pack(1)
 // C1 17 GS -> client: object killed (dump 10D79D10); only the index is read
