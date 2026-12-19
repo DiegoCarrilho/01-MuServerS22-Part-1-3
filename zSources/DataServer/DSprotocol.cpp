@@ -995,7 +995,8 @@ void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)
 	{
 		this->m_CharDB.Close();
 		this->m_CharDB.ExecQuery("INSERT INTO AccountCharacter (Id) VALUES ('%s')", SQL_ESCAPE(szAccountID));
-		g_Log.Add(LOG_MAIN, "[%s] - no charactes", szAccountID);
+		this->m_CharDB.Close();
+		g_Log.Add(LOG_MAIN, "[%s] - no characters", szAccountID);
 	}
 	else
 	{
@@ -1019,8 +1020,12 @@ void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)
 
 	this->m_CharDB.Close();
 
-	g_Log.Add(LOG_MAIN, "[%s] - characters: [%s][%s][%s][%s][%s][%s][%s][%s][%s][%s]", szAccountID,
-		CharName[0], CharName[1], CharName[2], CharName[3], CharName[4], CharName[5], CharName[6], CharName[7], CharName[8], CharName[9]);
+	g_Log.Add(LOG_MAIN, "[%s] - characters: [%s] [%s] [%s] [%s] [%s] [%s] [%s] [%s] [%s] [%s]", szAccountID,
+		CharName[0][0] ? CharName[0] : "-", CharName[1][0] ? CharName[1] : "-",
+		CharName[2][0] ? CharName[2] : "-", CharName[3][0] ? CharName[3] : "-",
+		CharName[4][0] ? CharName[4] : "-", CharName[5][0] ? CharName[5] : "-",
+		CharName[6][0] ? CharName[6] : "-", CharName[7][0] ? CharName[7] : "-",
+		CharName[8][0] ? CharName[8] : "-", CharName[9][0] ? CharName[9] : "-");
 
 	this->m_CharDB.ExecQuery("SELECT WarehouseExpansion, MagicGladiator, DarkLord, Summoner, RageFighter, GrowLancer, RuneWizard, Slayer, GunCrusher, LightWizard, LemuriaMage, IllusionKnight, Alchemist, Crusader, SecCode, ILC, LastCreateDate, CharacterCreateCountUsed FROM AccountCharacter WHERE Id='%s'", SQL_ESCAPE(szAccountID));
 	this->m_CharDB.Fetch();
@@ -1079,10 +1084,10 @@ void CDataServerProtocol::JGPGetCharList(int aIndex, SDHP_GETCHARLIST * aRecv)
 
 	pCount->CreateLimitPerDay = (BYTE)g_Config.CharacterCreateLimitPerDay;
 
-	g_Log.Add(LOG_MAIN, "[%s] - Account Data: [MG:%d][DL:%d][SU:%d][RF:%d][GL:%d][RW:%d][SL:%d][GC:%d][LW:%d][LM:%d][IK:%d][AC:%d][Expanded WH:%d]", szAccountID,
+	g_Log.Add(LOG_MAIN, "[%s] - Account Data: [MG:%d][DL:%d][SU:%d][RF:%d][GL:%d][RW:%d][SL:%d][GC:%d][LW:%d][LM:%d][IK:%d][AC:%d][CR:%d][Expanded WH:%d]", szAccountID,
 		iClassCard[CFG_CLASS_MG], iClassCard[CFG_CLASS_DL], iClassCard[CFG_CLASS_SU], iClassCard[CFG_CLASS_RF], iClassCard[CFG_CLASS_GL],
 		iClassCard[CFG_CLASS_RW], iClassCard[CFG_CLASS_SL], iClassCard[CFG_CLASS_GC], iClassCard[CFG_CLASS_LW], iClassCard[CFG_CLASS_LM],
-		iClassCard[CFG_CLASS_IK], iClassCard[CFG_CLASS_AC], pCount->WhExpansion);
+		iClassCard[CFG_CLASS_IK], iClassCard[CFG_CLASS_AC], iClassCard[CFG_CLASS_CR], pCount->WhExpansion);
 
 	int iCount = 0;
 	BYTE btInventory[DS_INVENTORY_SIZE];
