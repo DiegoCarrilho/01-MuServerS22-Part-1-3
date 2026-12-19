@@ -60,6 +60,7 @@ public:
 	int PasswordEncryptType;			// +0x148 PasswordEncryptType (0) ePASSWORD_ENCRYPT_TYPE
 	std::string PasswordEncryptSalt;	// +0x150 PasswordEncryptSalt ("1234567890"), PWENC_SHA256
 	bool AccountVerifyEnable;			// +0x170 AccountVerifyEnable (0)
+	bool AutoCreateAccount;				// [JoinServer] AutoCreateAccount (0): local option to auto-create MEMB_INFO row on first login
 	std::string AccountVerifyEmailTable;			// +0x178 ("MEMB_INFO")
 	std::string AccountVerifyEmailAccNameColumn;	// +0x198 ("memb___id")
 	std::string AccountVerifyEmailCheckColumn;		// +0x1B8 ("mail_chek")

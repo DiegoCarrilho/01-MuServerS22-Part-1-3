@@ -72,6 +72,7 @@ CConfig::CConfig()
 	this->DisplayAllQueries = false;
 	this->PasswordEncryptType = PWENC_NONE;
 	this->AccountVerifyEnable = false;
+	this->AutoCreateAccount = false;
 	this->IPConnectionLimit_General_Group = 5;
 	this->IPConnectionLimit_OffPlayer_Group = 3;
 	this->HWIDConnectionLimit_General_Group = 5;
@@ -170,6 +171,7 @@ void CConfig::ReadJoinServer()
 	this->PasswordEncryptType = ConfigReadInt("JoinServer", "PasswordEncryptType", 0);
 	this->PasswordEncryptSalt = ConfigReadString("JoinServer", "PasswordEncryptSalt", "1234567890");
 	this->AccountVerifyEnable = ConfigReadBool("JoinServer", "AccountVerifyEnable", false);
+	this->AutoCreateAccount = ConfigReadBool("JoinServer", "AutoCreateAccount", false);
 	this->AccountVerifyEmailTable = ConfigReadString("JoinServer", "AccountVerifyEmailTable", "MEMB_INFO");
 	this->AccountVerifyEmailAccNameColumn = ConfigReadString("JoinServer", "AccountVerifyEmailAccNameColumn", "memb___id");
 	this->AccountVerifyEmailCheckColumn = ConfigReadString("JoinServer", "AccountVerifyEmailCheckColumn", "mail_chek");
@@ -192,6 +194,7 @@ void CConfig::ReadJoinServer()
 
 	g_Log.AddC(LOG_MAIN, TColor::Yellow, "Current Global Connections Limit (IP) per ServerGroup, General: %d OffPlayer: (%d)", this->IPConnectionLimit_General_Group, this->IPConnectionLimit_OffPlayer_Group);
 	g_Log.AddC(LOG_MAIN, TColor::Yellow, "Current Global Connections Limit (HWID) per ServerGroup, General: %d OffPlayer: (%d)", this->HWIDConnectionLimit_General_Group, this->HWIDConnectionLimit_OffPlayer_Group);
+	g_Log.AddC(LOG_MAIN, TColor::Yellow, "Auto Create Account: %s", this->AutoCreateAccount ? "ON" : "OFF");
 	g_Log.AddC(LOG_MAIN, TColor::Green, "JoinServer configuration load OK");
 }
 

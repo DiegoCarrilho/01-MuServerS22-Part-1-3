@@ -1015,9 +1015,112 @@ void CLoginServerProtocol::JGPAccountRequest(int aIndex, SDHP_IDPASS * aRecv)
 
 		if (sqlAccountResult == SQL_NO_DATA)
 		{
-			pResult.result = 2;
-			bErrorFlag = TRUE;
-			g_Log.Add(LOG_MAIN, "[MeMuOnline] Account doesn't exist - ID : %s", szAccountID);
+			if ( g_Config.AutoCreateAccount == true && szAccountID[0] != 0 && szPass[0] != 0 )
+			{
+				this->m_AccountDB.Close();
+
+				int iAccountServerCode = (g_Config.IsMuArwen != 0 || g_Config.IsCao4ni != 0) ? g_Config.MAServerCode : 0;
+				BOOL bCreated = FALSE;
+
+				if ( g_Config.PasswordEncryptType == PWENC_NONE )
+				{
+					bCreated = this->m_AccountDB.ExecQuery(
+						"INSERT INTO MEMB_INFO (memb___id, memb__pwd, memb_name, sno__numb, mail_addr, mail_chek, bloc_code, ctl1_code, ServerCode) "
+						"VALUES ('%s', '%s', '%s', '111111111111111111', '%s@local.mu', '1', '0', '0', %d)",
+						SQL_ESCAPE(szAccountID), SQL_ESCAPE(szPass), SQL_ESCAPE(szAccountID), SQL_ESCAPE(szAccountID), iAccountServerCode);
+				}
+				else if ( g_Config.PasswordEncryptType == PWENC_MD5 )
+				{
+					std::string strMd5 = md5(std::string(szPass));
+					bCreated = this->m_AccountDB.ExecQuery(
+						"INSERT INTO MEMB_INFO (memb___id, memb__pwd, memb_name, sno__numb, mail_addr, mail_chek, bloc_code, ctl1_code, ServerCode) "
+						"VALUES ('%s', '%s', '%s', '111111111111111111', '%s@local.mu', '1', '0', '0', %d)",
+						SQL_ESCAPE(szAccountID), strMd5.c_str(), SQL_ESCAPE(szAccountID), SQL_ESCAPE(szAccountID), iAccountServerCode);
+				}
+				else if ( g_Config.PasswordEncryptType == PWENC_WZMD5 )
+				{
+					DWORD dwAccKey = this->m_UserData.MakeAccountKey(szAccountID);
+					BYTE btWzHash[16] = { 0 };
+					WZMD5 pMD5Hash;
+					pMD5Hash.WZMD5_EncodeKeyVal(szPass, (char*)btWzHash, dwAccKey);
+
+					char szHex[35] = { 0 };
+					szHex[0] = '0';
+					szHex[1] = 'x';
+					for ( int i = 0; i < 16; i++ )
+					{
+						sprintf_s(&szHex[2 + i * 2], 3, "%02X", btWzHash[i]);
+					}
+
+					bCreated = this->m_AccountDB.ExecQuery(
+						"INSERT INTO MEMB_INFO (memb___id, memb__pwd, memb_name, sno__numb, mail_addr, mail_chek, bloc_code, ctl1_code, ServerCode) "
+						"VALUES ('%s', %s, '%s', '111111111111111111', '%s@local.mu', '1', '0', '0', %d)",
+						SQL_ESCAPE(szAccountID), szHex, SQL_ESCAPE(szAccountID), SQL_ESCAPE(szAccountID), iAccountServerCode);
+				}
+				else if ( g_Config.PasswordEncryptType == PWENC_SHA256 )
+				{
+					std::string strData = szPass;
+					strData += szAccountID;
+					strData += g_Config.PasswordEncryptSalt;
+
+					BYTE btDigest[CryptoPP::SHA256::DIGESTSIZE];
+					CryptoPP::SHA256 Hash;
+					Hash.Update((const unsigned char *)strData.data(), strData.size());
+					Hash.TruncatedFinal(btDigest, Hash.DigestSize());
+
+					char szHex[67] = { 0 };
+					szHex[0] = '0';
+					szHex[1] = 'x';
+					for ( int i = 0; i < 32; i++ )
+					{
+						sprintf_s(&szHex[2 + i * 2], 3, "%02X", btDigest[i]);
+					}
+
+					bCreated = this->m_AccountDB.ExecQuery(
+						"INSERT INTO MEMB_INFO (memb___id, memb__pwd, memb_name, sno__numb, mail_addr, mail_chek, bloc_code, ctl1_code, ServerCode) "
+						"VALUES ('%s', %s, '%s', '111111111111111111', '%s@local.mu', '1', '0', '0', %d)",
+						SQL_ESCAPE(szAccountID), szHex, SQL_ESCAPE(szAccountID), SQL_ESCAPE(szAccountID), iAccountServerCode);
+				}
+
+				this->m_AccountDB.Close();
+
+				if ( bCreated == TRUE )
+				{
+					if ( this->m_AccountDB.ExecQuery("SELECT * FROM MEMB_INFO WHERE memb___id='%s'", SQL_ESCAPE(szAccountID)) == TRUE )
+					{
+						sqlAccountResult = this->m_AccountDB.Fetch();
+
+						if ( sqlAccountResult == SQL_SUCCESS || sqlAccountResult == SQL_SUCCESS_WITH_INFO )
+						{
+							g_Log.AddC(LOG_MAIN, TColor::Green, "[MeMuOnline] Auto-created account - ID : %s", szAccountID);
+						}
+						else
+						{
+							pResult.result = 2;
+							bErrorFlag = TRUE;
+							g_Log.Add(LOG_MAIN, "[MeMuOnline] Auto-create account re-fetch failed - ID : %s", szAccountID);
+						}
+					}
+					else
+					{
+						pResult.result = 2;
+						bErrorFlag = TRUE;
+						g_Log.Add(LOG_MAIN, "[MeMuOnline] Auto-create account re-query failed - ID : %s", szAccountID);
+					}
+				}
+				else
+				{
+					pResult.result = 2;
+					bErrorFlag = TRUE;
+					g_Log.Add(LOG_MAIN, "[MeMuOnline] Auto-create account failed - ID : %s", szAccountID);
+				}
+			}
+			else
+			{
+				pResult.result = 2;
+				bErrorFlag = TRUE;
+				g_Log.Add(LOG_MAIN, "[MeMuOnline] Account doesn't exist - ID : %s", szAccountID);
+			}
 		}
 
 		else if (sqlAccountResult != SQL_SUCCESS && sqlAccountResult != SQL_SUCCESS_WITH_INFO)
