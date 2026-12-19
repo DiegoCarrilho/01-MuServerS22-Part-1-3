@@ -154,10 +154,10 @@ bool CViewportExt::GCViewportDestroyRecv(BYTE* lpMsg, int iSize)
 	return true;
 }
 
-// dump 10D79D70 (GameProtocol, C1 41:11)
+// dump 10D79D70 (GameProtocol, C1 53:13 - was 41:11)
 bool CViewportExt::GCFlagRecv(BYTE* lpMsg, int iSize)
 {
-	if (lpMsg == NULL || iSize < 0x1D || lpMsg[0] != 0xC1 || lpMsg[1] != iSize || lpMsg[2] != 0x41 || lpMsg[3] != 0x11)
+	if (lpMsg == NULL || iSize < 0x1D || lpMsg[0] != 0xC1 || lpMsg[1] != iSize || lpMsg[2] != 0x53 || lpMsg[3] != 0x13)
 	{
 		return false;
 	}

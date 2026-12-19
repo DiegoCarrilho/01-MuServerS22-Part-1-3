@@ -262,3 +262,7 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
   - `GetNextAttackKey`: `0x12639E10` (`CGAttack` `0x1263AB20` envia `0x55`, 12 bytes, `dwAttackKey` em `+0x08`).
   - `GCCharacterInfoRecv` (`0x53:03`): `0x1263C990` lê a seed em `+0x70` (`112`) para `0x1296EA68`.
   - Tabela `g_iAttackKeyTable` em `0x12967BE8` (10×4 `int`): corrigido `[5][1]` de `0x017B686C` (`24864876`) para **`0x0178341C`** (`24654876`), igualando `zSources/GameServer/user.cpp` (`g_AttackKeyStep`) e `KeyGenerater.h` (`KEY_GENERATE_FILTER`), eliminando o dessinc `[CGAttack] dwAttackKey does not match server key`.
+- **`ViewportExt::GCFlagRecv` (`zSources/ClientDLL/ViewportExt.cpp`):**
+  - Corrigido check residual `C1 41:11` para **`C1 53:13`** (confirmado em `IGC_dump.dll` `0x1263B4AB` → `0x1263D120`).
+- **Console de Debug (`zSources/ClientDLL/IGC_DLL.vcxproj`):**
+  - `IGC_DEBUG_CONSOLE` habilitado também em `Release|Win32` (mantendo `NDEBUG` e `/MD`), ativando as macros `DLL_DBG_*` no console e o log em `IGC_DebugConsole.txt`.

@@ -49,7 +49,10 @@ Endereços S22 já referenciados diretamente em `GameServer.h`, `GameServer.cpp`
 
 - **Tradução de opcodes PC Season 22 Part 1-3 (`1.21.25.0` / `22.13.0+13`) ↔ Part 1-1 (`22.1.1.0`):**
   - Implementada em `zSources/GameServer/ProtocolTranslate.h`/`.cpp` e integrada na fronteira `CIOCP` (`zSources/GameServer/giocp.cpp`):
-    - `ProtocolTranslateS22P13Recv(lpHead, lpSub)`: `198` linhas (`81` headcodes + `117` subcodes C2S, `0` conflitos) — aplicada após decifração `C3`/`C4` e em `C1`/`C2` antes de `GSProtocol.ProtocolCore`.
-    - `ProtocolTranslateS22P13Send(lpHead, lpSub)`: `308` linhas (`76` headcodes + `232` subcodes S2C, `0` conflitos) — aplicada sobre cópia em `BUFFER` no ramo PC de `CIOCP::DataSend` (após `PacketObfuscationApply` e antes da cifragem `C3`/`C4`), sem mutar o buffer do chamador.
+    - `ProtocolTranslateS22P13Recv(lpHead, lpSub)`: `200` linhas (`81` headcodes + `119` subcodes C2S, `0` conflitos) — aplicada após decifração `C3`/`C4` e em `C1`/`C2` antes de `GSProtocol.ProtocolCore`.
+    - `ProtocolTranslateS22P13Send(lpHead, lpSub)`: `304` linhas (`72` headcodes + `232` subcodes S2C, `0` conflitos) — aplicada sobre cópia em `BUFFER` no ramo PC de `CIOCP::DataSend` (após `PacketObfuscationApply` e antes da cifragem `C3`/`C4`), sem mutar o buffer do chamador.
   - Tabelas extraídas por comparação estrutural completa de `unpacked_main.exe` (`1.21.17.0` vs `1.21.25.0`, `188/188` S2C e `1.016/1.016` call-sites C2S) e validadas com `IGC_dump.dll` (`22.13.0+13`).
+  - **Auditoria pós-porting (desambiguação por ordem de VA e delta de callee `+0x157CC..+0x157DD`):**
+    - S2C: removidas 4 trocas espúrias (`0x02<->0x0C`, `0x2E<->0x44`, inalterados no Part 1-3); corrigidos 5 heads empatados (`0x22->0x83`, `0x4D->0x36`, `0xBD->0xA2`, `0x5A->0x19`, `0xD7->0xA0`); corrigida troca de subcodes `0x71:14/17 -> 0x51:20/12`.
+    - C2S: adicionados `0x3F:01 -> 0x31:07` e `0x3F:07 -> 0x31:01` (`C2S_IMPERIAL_GUARDIAN`).
 - Para futuras análises em `.exe` do GameServer via REA, utilize esta página ou crie subpáginas em `wiki/GameServer/` seguindo [TEMPLATE.md](TEMPLATE.md).
