@@ -84,3 +84,14 @@ Confirmados em `MuClient/unpacked_main.exe` apontando para wrappers `.text` que 
 - `0x014A2EF1`: `JMP` → `0x10F274D0` (`IGC_dump.dll` `0x10D074D0`, string próxima `'%s file not found.'`, `.xtt`/`.att`)
 - `0x014A2A6E`: `JMP` → `0x10F27930` (`IGC_dump.dll` `0x10D07930`, `.xap`/`.map`)
 - `0x014B3795`: `JMP` → `0x10F27B40` (`IGC_dump.dll` `0x10D07B40`, string próxima `'%s file not found.'`, `.xbj`/`.obj`)
+
+---
+
+## Sistemas de Log Confirmados em `unpacked_main.exe`
+
+| Sistema / Arquivo | Endereços (VA) / Xrefs | Detalhes |
+| :--- | :--- | :--- |
+| **`CErrorReport` (`MuError.log`)** | Objeto `g_ErrorReport` em `0x0733D340`; `Create` `0x00FACECA` (`MuError.log` `0x01D67EE8`, xref `0x00FACE1B`; `MuError%d.log` `0x01D67F30`, xref `0x00FACF7D`); `Write` `0x00FADB10` (`__cdecl`: `Write(&g_ErrorReport, fmt, ...)`) | Logger principal do `main.exe`. Ex.: chamada em `0x010483A5` registra `"[Socket Closed][Clear PacketQueue]"` (`0x01D69FD0`). |
+| **Crash / Minidump** | `CrashLog.txt` `0x01D67C14` (xref `0x00FABD9D`); `CrashLog_%d.txt` `0x01D67C24`; `crash_%04d%02d%02d_%02d%02d%02d.dmp` `0x01D66EC8`; RTTI `.?AVCCallStackDump@leaf@@` | Grava minidump e call stack em crashes. O uploader SFTP Webzen associado já é ignorado por `UploaderSkip` (`0x00FAC452` em `MainPatch.cpp`). |
+| **EventPipe (`.\EventPipe.Log`)** | String `0x01DCF438` (xref `0x0061A01A`), objeto global `0x0C13E83C`, init `0x006222A0` | Log auxiliar interno do cliente para eventos de pipe. |
+| **RTTI e classes internas** | `.?AVCHtmlLog@leaf@@`, `.?AVCMuRGReport@@` / `.?AVIRGReportObj@ResourceGuard@@`, `.?AVLogBase@@` / `.?AVLogContextExitor@@` / `.?AVLogNull@@`, `ConsoleWindowClass` `0x01D68530` (xref `0x00FB0CAB`) | Classes auxiliares de log HTML, ResourceGuard e logging nulo/desabilitado em Release; `ConsoleWindowClass` é apenas verificação de janela. |

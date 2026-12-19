@@ -154,3 +154,17 @@ Varredura completa em `IGC_dump.dll` (437 chamadas de `HookManager`, 34 subsiste
 - **Fix local preservado (`MainPatch.cpp`):** os 3 patches de byte `0x0102431C`/`0x0102431D`/`0x01024320` (máscara/shift de nível `W` no `main.exe`) não constam na `IGC_dump.dll`, mas foram validados no código do cliente em `unpacked_main.exe` (`0x01024319`) e mantidos.
 - **Fix local loopback (`MainPatch.cpp` — `SetConnectionInfo`):** patch de 1 byte `MemSet(0x010484CB, ASM_JMPS, 1)` (`75 20` → `EB 20`, `jmp short 0x010484ED`) em `CWsctlc::Connect` (`0x01048427`, validado em `MuClient/unpacked_main.exe`) para ignorar o bloqueio explícito de `127.0.0.1` (`0x010484C4..0x010484E8`).
 - **`CustomMap` (única fronteira virtualizada):** `0x10D074D0` (`0x014A2EF1`, `.xtt`/`.att`), `0x10D07930` (`0x014A2A6E`, `.xap`/`.map`) e `0x10D07B40` (`0x014B3795`, `.xbj`/`.obj`) entram imediatamente em `.winlice` (`0x11C2350C`, `0x11C3963D`, etc.); o `CustomMap.cpp` mantém os leitores padrão `.att`/`.map`/`.obj` do `main.exe`.
+
+---
+
+## Auditoria de Logs (`IGC_dump.dll`, base `0x10CF0000`)
+
+Varredura de strings `.log`/`.txt`, RTTI (`Console`/`Log`/`Debug`/`Error`/`Trace`) e xrefs/chamadas em `.text`/`.rdata` confirmou que **não existem outros arquivos `.log`/`.txt` ou loggers ocultos** além dos já conhecidos:
+
+| Mecanismo | Endereço / Xref (`IGC_dump.dll`) | Status / Observações |
+| :--- | :--- | :--- |
+| **`CDllConsole::Log`** | Objeto `gDllConsole` `0x10F76FC0`; função `0x10D0EC00` (`ret 0`) | Stub vazio no binário Release; chamadas reais de log apenas em `FontWatch` (`0x10D6BE83` erro `0x10E6D798`, `0x10D6C01C` taxa `0x10E6D93C`). |
+| **`CLuaConsole` (`.\LuaConsole.log`)** | Strings `0x10E66F2C` / `0x10E67044` (xref `0x10D10487`) | Já reconstruído em `LuaConsole.cpp/.h`. |
+| **`CPlayerSkin` (`PlayerSkin.log`)** | String `0x10E6A9F8` (xref `0x10D4A037`) | Já reconstruído em `PlayerSkin.cpp/.h`. |
+| **`PathTrace.log`** | String `0x10E6D144` | `0` xrefs (código morto). |
+| **`DisableDebugConsole`** | String `0x10E6515C` (xref `0x10CFCC42`) | Chave lida em `CConfig::Load` (`[Lua]`). |
