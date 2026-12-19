@@ -168,3 +168,60 @@ Varredura de strings `.log`/`.txt`, RTTI (`Console`/`Log`/`Debug`/`Error`/`Trace
 | **`CPlayerSkin` (`PlayerSkin.log`)** | String `0x10E6A9F8` (xref `0x10D4A037`) | Já reconstruído em `PlayerSkin.cpp/.h`. |
 | **`PathTrace.log`** | String `0x10E6D144` | `0` xrefs (código morto). |
 | **`DisableDebugConsole`** | String `0x10E6515C` (xref `0x10CFCC42`) | Chave lida em `CConfig::Load` (`[Lua]`). |
+
+---
+
+## Mapeamento Completo: Funções em `IGC_dump.dll` Ausentes no `src` (Base `0x10CF0000`)
+
+Auditoria cruzada cobrindo as **74 classes RTTI** (não-biblioteca), os **354 alvos únicos de `HookManager`** (`0x10D58CC0..0x10D590A0`), os **34 subsistemas de `Setup()`** e as **69 funções virtualizadas em `.winlice`** (`0x10CF1000..0x10DA0280`):
+
+### 1. Ausentes no `src` por Fronteira Virtualizada (`.winlice`, 3 hooks em `main.exe`)
+
+| Módulo | Função (`IGC_dump.dll`) | Stub `.winlice` | Hook `main.exe` | Instalação no dump | Status no `src` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`CCustomMap` (`.xtt`/`.att`)** | `0x10D074D0` | `jmp 0x11C2350C` | `0x014A2EF1` | `0x10D0713F` | Ausente — `CustomMap.cpp` mantém leitor `.att` padrão do `main.exe` |
+| **`CCustomMap` (`.xap`/`.map`)** | `0x10D07930` | `jmp 0x11C3963D` | `0x014A2A6E` | `0x10D07153` | Ausente — `CustomMap.cpp` mantém leitor `.map` padrão do `main.exe` |
+| **`CCustomMap` (`.xbj`/`.obj`)** | `0x10D07B40` | `jmp 0x11C386BF` | `0x014B3795` | `0x10D07167` | Ausente — `CustomMap.cpp` mantém leitor `.obj` padrão do `main.exe` |
+
+### 2. Classes RTTI Sem Classe Homônima no `src` (4 de 74)
+
+| Classe RTTI | Endereços (`IGC_dump.dll`) | Callers | Status no `src` |
+| :--- | :--- | :--- | :--- |
+| **`CKeyGenerater`** | `vt 0x10E6C434`, ctor `0x10D583C0`, dtor `0x10D583D0`/`0x10D583E0`, `GenerateKeyValue` `0x10D58400` | `0x10D59189` (`GameProtocol`) | **Funcionalmente presente** como `CAntiHack::GetNextAttackKey` (`GameProtocol.cpp` `CGAttack`) |
+| **`CLargeRand`** | `vt 0x10E6C450`, ctor `0x10D58B70` (init `0x10CF5295`), dtor `0x10D58B90`/`0x10D58BA0` | `0` fora de ctor/dtor | **Código morto** |
+| **`CSpeedServer`** | `vt 0x10E6DAF0`, ctor `0x10D6C160` (init `0x10CF5425`), dtor `0x10D6C170`/`0x10D6C180` | `0` fora de ctor/dtor | **Código morto** |
+| **`WRandom512`** | `vt 0x10E702A4`, ctor `0x10DA00F0` (init `0x10CF5555`), dtor `0x10DA0120`/`0x10DA0130`, `InitSeed` `0x10DA0150` | Só `0x10DA010D` (do próprio ctor) | **Código morto** |
+
+### 3. Funções Virtualizadas (`.winlice`) Já Reconstruídas/Emuladas no `src` (66 de 69)
+
+As demais 66 funções com salto para `.winlice` em `0x10CF1000..0x10DA0280` já possuem equivalente funcional em `zSources/ClientDLL/`:
+
+| Módulo | Qtd. VM | Endereços das Funções (`IGC_dump.dll`) |
+| :--- | :---: | :--- |
+| **`CSessionCryptor`** | 11 | `0x10D631D0`, `0x10D637F0`, `0x10D63860`, `0x10D63930`, `0x10D639A0`, `0x10D63A10`, `0x10D63A70`, `0x10D63AF0`, `0x10D63B50`, `0x10D63BC0`, `0x10D63CF0` |
+| **`MULua`** | 10 | `0x10D4F6A0`, `0x10D4F780`, `0x10D4F920`, `0x10D4FAD0`, `0x10D507F0`, `0x10D50A80`, `0x10D50BE0`, `0x10D50DA0`, `0x10D51140`, `0x10D512C0` |
+| **`CCustomMap` (exceto `.xtt`/`.xap`/`.xbj`)** | 7 | `0x10D06620`, `0x10D06C60`, `0x10D07300`, `0x10D08770`, `0x10D096E0`, `0x10D09C90`, `0x10D09D80` |
+| **`LuaManager`** | 7 | `0x10D29E50`, `0x10D29EE0`, `0x10D29FE0`, `0x10D2A100`, `0x10D2A840`, `0x10D2AAC0`, `0x10D2AAF0` |
+| **`MuCrypto`** | 5 | `0x10D51E40`, `0x10D523F0`, `0x10D526C6`, `0x10D52BA0`, `0x10D52F10` |
+| **`CServerInfoBMD`** | 5 | `0x10D60BD0`, `0x10D61043`, `0x10D61A40`, `0x10D61C10` *(2 saltos: `0x10D61C29` e `0x10D61CBE`)* |
+| **`CCameraNew`** | 4 | `0x10CF84C0`, `0x10CF85E0`, `0x10CF9980`, `0x10CF9D30` |
+| **`CIGCDashboard`** | 3 | `0x10D16390`, `0x10D16470`, `0x10D166E0` |
+| **`GameProtocol`** | 3 | `0x10D5BE80`, `0x10D5DE30`, `0x10D5E210` |
+| **`CDllConsole` / `MapFog`** | 2 | `0x10D0ED50`, `0x10D0F0A0` |
+| **`CFlagSystem`** | 2 | `0x10D15560`, `0x10D157F0` |
+| **`CCustomMonster`** | 1 | `0x10D0A610` |
+| **`CDailyReward`** | 1 | `0x10D0E8F0` |
+| **`CItemBankMng`** | 1 | `0x10D17510` |
+| **`CLuaGameScript`** | 1 | `0x10D307A0` |
+| **`CLangExtension`** | 1 | `0x10D58A80` |
+| **`Engine`** | 1 | `0x10D68BD0` |
+| **`UI*`** | 1 | `0x10D715FD` |
+| **`CRT`** | 1 | `0x10CF2C2A` |
+
+*(Nota: os 20 alvos `HookManager` não encontrados literalmente por string incluem 14 offsets em passo de 7 bytes de `0x006D238D` já escritos por loop em `CharacterInfo.cpp`, 1 byte de versão `0x0205DFF0` em `MAIN_CLIENT_VERSION + 4`, 2 trampolins já cobertos em `MeshRenderer`/`ModelLookup` (`0x0107269F`, `0x00C2E98C`) e os 3 hooks `.xtt`/`.xap`/`.xbj` acima.)*
+
+### 4. Cobertura Global
+
+- **`Setup()`:** **34/34** subsistemas presentes em `zSources/ClientDLL/dllmain.cpp`.
+- **`HookManager` (`0x10D58CC0..0x10D590A0`):** **351/354** alvos únicos presentes em `zSources/ClientDLL/` (os únicos **3** ausentes são os 3 hooks `.xtt`/`.xap`/`.xbj` de `CCustomMap`).
+- **Conclusão:** não há nenhuma outra função ativa ou subsistema de gameplay/rede/UI faltando portar da `IGC_dump.dll` para `zSources/ClientDLL/`.
