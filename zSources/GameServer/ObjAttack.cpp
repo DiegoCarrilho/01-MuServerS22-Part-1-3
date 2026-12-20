@@ -1196,13 +1196,13 @@ BOOL CObjAttack::Attack(LPOBJ lpObj, LPOBJ lpTargetObj, CMagicInf* lpMagic, int 
 			tlevel = lpObj->Level / 10;
 		}
 
+		if (tlevel < 1)
+		{
+			tlevel = 1;
+		}
+
 		if (AttackDamage < tlevel)
 		{
-			if (tlevel < 1)
-			{
-				tlevel = 1;
-			}
-
 			if (g_ConfigRead.calc.EnableLevelBasedDmg == true) // dump 1405642FF: CalcCharacter.ini [General] EnableLevelBasedDmg
 			{
 				AttackDamage = tlevel;
