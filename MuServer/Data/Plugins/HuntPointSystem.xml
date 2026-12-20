@@ -110,7 +110,7 @@
 	BuffRaffleDiv="10"
 	BuffPercentSubAdd="0.1" 
 	BuffRaffleAfterMaxMonster="1"
-	StarterhuntPoint = "2500"
+	StarterhuntPoint = "0"
 	MaxDayMonsterPerVip = "5000,10000,15000,1000"
 	WeekMonsterCount="5000"
 	WeekTransformPercent="5"
@@ -120,27 +120,27 @@
 	/>
 	
 	<BuffSettings>
-		<Buff Id="0" Name="Defense" Enabled="1" AllowUp="1" HuntDiv="4" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="1" Name="Mana" Enabled="1" AllowUp="1" HuntDiv="1" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="2" Name="HP" Enabled="1" AllowUp="1" HuntDiv="1"	Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="3" Name="HP Recovery" Enabled="0" AllowUp="1" HuntDiv="2000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="4" Name="Damage" Enabled="1" AllowUp="1" HuntDiv="5" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="5" Name="Wizardry" Enabled="1" AllowUp="1" HuntDiv="2" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="6" Name="Critical Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="7" Name="Excellent Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="8" Name="Elemental Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="9" Name="Elemental Defense" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="10" Name="Damage Reduction" Enabled="1" AllowUp="1" HuntDiv="1000" Max="20" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="11" Name="Damage Reflect" Enabled="1" AllowUp="1" HuntDiv="1000" Max="20" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="12" Name="Max SD" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="13" Name="Ignore Defense" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="14" Name="Triple DMG" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
-		<Buff Id="15" Name="Double DMG" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="1" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="0" Name="Defense" Enabled="1" AllowUp="1" HuntDiv="4" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="1" Name="Mana" Enabled="1" AllowUp="1" HuntDiv="1" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="2" Name="HP" Enabled="1" AllowUp="1" HuntDiv="1"	Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="3" Name="HP Recovery" Enabled="0" AllowUp="1" HuntDiv="2000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="4" Name="Damage" Enabled="1" AllowUp="1" HuntDiv="5" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="5" Name="Wizardry" Enabled="1" AllowUp="1" HuntDiv="2" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="6" Name="Critical Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="7" Name="Excellent Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="100" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="8" Name="Elemental Damage" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="9" Name="Elemental Defense" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="10" Name="Damage Reduction" Enabled="1" AllowUp="1" HuntDiv="1000" Max="20" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="11" Name="Damage Reflect" Enabled="1" AllowUp="1" HuntDiv="1000" Max="20" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="12" Name="Max SD" Enabled="1" AllowUp="1" HuntDiv="1000" Max="65000" IsPercent="0" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="13" Name="Ignore Defense" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="14" Name="Triple DMG" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
+		<Buff Id="15" Name="Double DMG" Enabled="1" AllowUp="1" HuntDiv="1000" Max="50" IsPercent="1" MinWorkPercent="2" MinLevel="400" MinMasterLevel="0" MinReset="0" MinMasterReset="0" />
 	</BuffSettings>
 
 	<Battle Enabled="1">
 		<General CommandSwitch="1"
-		MinLevel="1"
+		MinLevel="400"
 		MinMasterLevel="0"
 		MinReset="0"
 		MinMasterReset="0"
