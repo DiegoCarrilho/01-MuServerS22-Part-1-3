@@ -266,3 +266,5 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
   - Corrigido check residual `C1 41:11` para **`C1 53:13`** (confirmado em `IGC_dump.dll` `0x1263B4AB` → `0x1263D120`).
 - **Console de Debug (`zSources/ClientDLL/IGC_DLL.vcxproj`):**
   - `IGC_DEBUG_CONSOLE` habilitado também em `Release|Win32` (mantendo `NDEBUG` e `/MD`), ativando as macros `DLL_DBG_*` no console e o log em `IGC_DebugConsole.txt`.
+- **`ItemExt.cpp` (`ItemCheck1` / `ItemCheck2`):**
+  - Corrigido VA residual da `1.21.17.0` `0x8073BD` para **`0x00809783`** (`1.21.25.0`, delta `+0x23C6`, linhas 323, 329, 352 e 358).

@@ -304,7 +304,7 @@ static void __declspec(naked) LevelText3()
 	}
 }
 
-// dump 10D74A70 (0x81F3EA): 0x8073BD(object, check 0xB of [ebp - 0x92D4])
+// dump 10D74A70 (0x81F3EA): 0x00809783 (1.21.25.0, was 0x8073BD)(object, check 0xB of [ebp - 0x92D4])
 static void __declspec(naked) ItemCheck1()
 {
 	__asm
@@ -320,13 +320,13 @@ static void __declspec(naked) ItemCheck1()
 		JNE OFF;
 		PUSH 1;
 		PUSH DWORD PTR SS:[EBP - 0x92E8];
-		MOV EDX, 0x8073BD;
+		MOV EDX, 0x00809783;
 		CALL EDX;
 		JMP DONE;
 	OFF:
 		PUSH 0;
 		PUSH DWORD PTR SS:[EBP - 0x92E8];
-		MOV EDX, 0x8073BD;
+		MOV EDX, 0x00809783;
 		CALL EDX;
 	DONE:
 		JMP DWORD PTR DS:[g_dwItemCheck1Next];
@@ -349,13 +349,13 @@ static void __declspec(naked) ItemCheck2()
 		JNE OFF;
 		PUSH 1;
 		PUSH DWORD PTR SS:[EBP - 0x1E98];
-		MOV EDX, 0x8073BD;
+		MOV EDX, 0x00809783;
 		CALL EDX;
 		JMP DONE;
 	OFF:
 		PUSH 0;
 		PUSH DWORD PTR SS:[EBP - 0x1E98];
-		MOV EDX, 0x8073BD;
+		MOV EDX, 0x00809783;
 		CALL EDX;
 	DONE:
 		JMP DWORD PTR DS:[g_dwItemCheck2Next];

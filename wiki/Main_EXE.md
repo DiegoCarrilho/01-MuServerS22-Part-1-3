@@ -22,6 +22,23 @@ Catálogo de endereços, estruturas, offsets e pontos de hook do executável pri
   - `ModelLookup` (`0x00A02693`): `cmp dword ptr [ebp + 8], 0x86D8` (imediato em `0x00A02696`: `D8 86 00 00`, limite superior `34520` na Part 1-3, antes `0x867D` / `34429`)
 - **Proteção:** O `main.exe` inicia empacotado/protegido e realiza unpack em memória antes de `WinMain`.
 
+### SigMaker e Atualização Automatizada de Offsets (`Tools/`)
+
+Para atualizar `zSources/ClientDLL/` entre versões (ex.: `1.21.25.0` → `1.21.28.0`):
+
+- **Ferramentas:**
+  - `Tools/MainSigMaker.py` (Python 3 + `pefile` + `capstone`): subcomandos `generate`, `scan`, `apply`, `make-sig` e `opcodes`.
+  - `Tools/MainSigDB.json`: banco de assinaturas mascaradas gerado a partir da `1.21.25.0` (`957` VAs: `844` `code_unique`, `10` `code_multi`, `90` `data_xref`, `10` `derived_data`, `3` `data_failed` — mais `MAINPATCH_TEXT_END` e `MODELLOOKUP_RANGE_LAST`).
+  - `Tools/Update-MainOffsets.ps1`: wrapper PowerShell 5.1 (`-TargetExe`, `-CompareOpcodesFrom`, `-Apply`, `-Build`).
+- **Resultados dos autotestes:**
+  - `1.21.25.0 → 1.21.25.0`: **`953 / 957` (`99,58%`)**, `1` ambíguo (`0x0115FA68`), `3` sem xref direto (`0x0B931FB8`, `0x0C271590`, `0x0C27AF50`).
+  - `1.21.25.0 → 1.21.17.0` (cross-version real): **`874 / 957` (`91,33%`)**, **`871 / 871` (`100,00%` de precisão, `0` erros, `0` ambíguos)**.
+- **Uso ao receber `main.exe 1.21.28.0` desempacotado:**
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Update-MainOffsets.ps1" -TargetExe "MuClient\unpacked_main_1_21_28.exe" -CompareOpcodesFrom "MuClient\unpacked_main.exe"
+  ```
+  Revise `Tools\offset_report.json` (especialmente `missing` e `ambiguous`), e então rode com `-Apply -Build` (e regenere `Tools\MainSigDB.json` com `--version 1.21.28.0` após validar).
+
 ### Tabelas Históricas (Base `1.21.17.0` / Part 1-1)
 
 *As tabelas detalhadas abaixo preservam a rastreabilidade da base `1.21.17.0` (`unpacked_main.exe` anterior); todos os `962` endereços em `zSources/ClientDLL/` já foram remapeados para `1.21.25.0`.*
