@@ -634,7 +634,7 @@ static_assert(sizeof(PMSG_ITEM_BANK) == 12, "PMSG_ITEM_BANK");
 #define MAIN_CHAT_OBJECT			0x020D23C4	// object of 0x69B798 (returns the Lua UI object of AddChatInfo)
 #define MAIN_CHAT_UI				0x0069B969
 
-#define MAIN_B2_VALUE				0x00FACC4A	// DWORD operand of the main code written by S2C B2 (dump 10D79DA0)
+#define MAIN_B2_VALUE				0x00FACD1E	// DWORD operand of the main code written by S2C B2 (dump 10D79DA0)
 
 class GameProtocol
 {

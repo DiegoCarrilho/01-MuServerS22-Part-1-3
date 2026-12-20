@@ -4,9 +4,9 @@
 // Shared main GFx entry points. The main constructs and destroys its own
 // values; no replacement SDK Value class or fabricated object layout is used.
 #define MAIN_GFX_FRAMEWORK		0x020D23B8	// CGFxFramework of the main.
-#define MAIN_GFX_VALUE_CTOR		0x007F6C0D	// thiscall(value).
-#define MAIN_GFX_VALUE_DTOR		0x007F6C3B	// thiscall(value).
-#define MAIN_GFX_GAME_INVOKE		0x0083D1F5	// thiscall(framework,name,result,args,count).
+#define MAIN_GFX_VALUE_CTOR		0x007F6C2F	// thiscall(value).
+#define MAIN_GFX_VALUE_DTOR		0x007F6C5D	// thiscall(value).
+#define MAIN_GFX_GAME_INVOKE		0x0083D217	// thiscall(framework,name,result,args,count).
 
 // Discriminants proved by IGC_dump.dll10D595A0 and10D607D0, with their
 // conversion purpose. Only the tags used by the Lua bridge are declared.

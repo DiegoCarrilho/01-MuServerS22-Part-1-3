@@ -12,10 +12,10 @@
 #include <unordered_map>
 
 // Hook site & helper in unpacked_main.exe 1.21.25.0
-#define MAIN_SKINSHOP_RENDER_HOOK	0x01148A3C	// 15 bytes -> jmp SkinShopRenderHook
-#define MAIN_SKINSHOP_RENDER_DONE	0x011495EC	// dump 12967868: skip vanilla render
-#define MAIN_SKINSHOP_RENDER_NEXT	0x01148A4B	// dump 1296786C: continue vanilla render
-#define MAIN_SKINSHOP_RENDER_MODEL	0x015F2DEC	// cdecl 16 args (dump 125F1A12)
+#define MAIN_SKINSHOP_RENDER_HOOK	0x01148B89	// 15 bytes -> jmp SkinShopRenderHook
+#define MAIN_SKINSHOP_RENDER_DONE	0x01149739	// dump 12967868: skip vanilla render
+#define MAIN_SKINSHOP_RENDER_NEXT	0x01148B98	// dump 1296786C: continue vanilla render
+#define MAIN_SKINSHOP_RENDER_MODEL	0x015F2F08	// cdecl 16 args (dump 125F1A12)
 
 #define SKINSHOP_FILE				".\\Data\\Local\\SkinShop.xdc"
 #define SKINSHOP_MIN_MONSTER		995

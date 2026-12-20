@@ -192,18 +192,18 @@ void CMapFog::PatchAppliedColor(DWORD dwAddress, const float* lpColor)
 // and supply the three applied fog components to its sky clear-color pass.
 void CMapFog::Init()
 {
-	MemSet(0x01662F3C, ASM_NOP, 7);
-	MemSet(0x01668E7E, ASM_NOP, 7);
-	MemSet(0x016696CD, ASM_NOP, 7);
-	MemSet(0x0166AA6B, ASM_NOP, 7);
-	MemSet(0x0166CCEB, ASM_NOP, 7);
-	ChangeAddress(0x0165C02C, this->m_iFogMode);
-	ChangeAddress(0x0165C496, this->m_iFogMode);
-	ChangeAddress(0x0165BA5E, 0x01D526CC);
+	MemSet(0x0166309F, ASM_NOP, 7);
+	MemSet(0x01668FE1, ASM_NOP, 7);
+	MemSet(0x01669830, ASM_NOP, 7);
+	MemSet(0x0166ABCE, ASM_NOP, 7);
+	MemSet(0x0166CE4E, ASM_NOP, 7);
+	ChangeAddress(0x0165C18D, this->m_iFogMode);
+	ChangeAddress(0x0165C5F7, this->m_iFogMode);
+	ChangeAddress(0x0165BBBF, 0x01D526CC);
 
-	CMapFog::PatchAppliedColor(0x016638E1, &CMapFog::m_fAppliedColor[0]);
-	CMapFog::PatchAppliedColor(0x016638D8, &CMapFog::m_fAppliedColor[1]);
-	CMapFog::PatchAppliedColor(0x016638CF, &CMapFog::m_fAppliedColor[2]);
+	CMapFog::PatchAppliedColor(0x01663A44, &CMapFog::m_fAppliedColor[0]);
+	CMapFog::PatchAppliedColor(0x01663A3B, &CMapFog::m_fAppliedColor[1]);
+	CMapFog::PatchAppliedColor(0x01663A32, &CMapFog::m_fAppliedColor[2]);
 }
 
 // S22 IGC_dump.dll sub_10D2F830/10D2F800: each main IAT slot is changed

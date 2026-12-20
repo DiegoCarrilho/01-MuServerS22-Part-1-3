@@ -30,9 +30,9 @@ static int TruncateStaticOptionFloat(float fValue)
 static std::string g_TooltipText;	// dump 10EDF968
 
 static DWORD g_dwTooltip1Call = MAIN_LUA_CALL;			// dump 10EDF9A0: Lua call of the main (script, function, format, ...)
-static DWORD g_dwTooltip1Next = 0x008E8522;				// dump 10EDF9A4
+static DWORD g_dwTooltip1Next = 0x008E853F;				// dump 10EDF9A4
 static DWORD g_dwTooltip2Call = MAIN_LUA_CALL;			// dump 10EDF9A8
-static DWORD g_dwTooltip2Next = 0x009657AC;				// dump 10EDF9AC
+static DWORD g_dwTooltip2Next = 0x009657D2;				// dump 10EDF9AC
 static DWORD g_dwBuildTooltipText = (DWORD)&CItemStaticOption::BuildTooltipText;
 static DWORD g_dwGetTooltipText = (DWORD)&CItemStaticOption::GetTooltipText;
 
@@ -104,8 +104,8 @@ void CItemStaticOption::Init()
 // dump 10D3DDA0
 void CItemStaticOption::InitHooks()
 {
-	SetOp(0x008E84F4, ASM_JMP, (DWORD)&Tooltip1);
-	SetOp(0x0096577E, ASM_JMP, (DWORD)&Tooltip2);
+	SetOp(0x008E8511, ASM_JMP, (DWORD)&Tooltip1);
+	SetOp(0x009657A4, ASM_JMP, (DWORD)&Tooltip2);
 }
 
 // dump 10D43C90: std::regex "Automatic\s+HP\s+Recovery\s+([1-7])\s*%?" (10E86D80, flags icase 0x100, a static of the

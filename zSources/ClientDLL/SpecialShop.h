@@ -26,11 +26,11 @@
 
 #define MAIN_SHOP_EVENT_SLOT		0x01D6EF54	// Lua event virtual of the window class (vtable 0x1D38E2C + 0x54)
 #define MAIN_SHOP_RENDER_SLOT		0x01D6EF20	// render virtual of the same class (vtable + 0x20)
-#define MAIN_SHOP_EVENT				0x0097D432	// original Lua event virtual (thiscall, 4 arguments)
-#define MAIN_SHOP_PURCHASE			0x0097E65F	// cdecl (1, count)
-#define MAIN_SHOP_SCRIPT			0x008E99B1	// thiscall (interface) -> script of the shop window
-#define MAIN_SCRIPT_VISIBLE			0x007F8212	// bool thiscall (script)
-#define MAIN_LUA_NUMBER				0x007FA451	// double thiscall (Lua value)
+#define MAIN_SHOP_EVENT				0x0097D45B	// original Lua event virtual (thiscall, 4 arguments)
+#define MAIN_SHOP_PURCHASE			0x0097E688	// cdecl (1, count)
+#define MAIN_SHOP_SCRIPT			0x008E99CE	// thiscall (interface) -> script of the shop window
+#define MAIN_SCRIPT_VISIBLE			0x007F8236	// bool thiscall (script)
+#define MAIN_LUA_NUMBER				0x007FA475	// double thiscall (Lua value)
 
 struct SPECIAL_SHOP_ITEM	// dump 8 bytes at +0x000
 {

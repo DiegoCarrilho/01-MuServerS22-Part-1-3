@@ -518,7 +518,7 @@ bool __stdcall CUIItemRender::RenderWindow(BYTE* lpWindow)
 	{
 		BYTE* lpInterface = ((tUIGetObject)MAIN_INTERFACE)();
 
-		if (lpThis->m_bTooltipHover == false || ((tUIGetChild)0x00860814)(lpInterface) != lpWindow || ((tUIGetChild)0x00969A24)(((tUIGetChild)0x0069C3DB)(lpInterface)) != NULL)
+		if (lpThis->m_bTooltipHover == false || ((tUIGetChild)0x00860837)(lpInterface) != lpWindow || ((tUIGetChild)0x00969A4A)(((tUIGetChild)0x0069C3DB)(lpInterface)) != NULL)
 		{
 			lpThis->HideTooltip();
 		}
@@ -586,7 +586,7 @@ bool CUIItemRender::FitItem(BYTE* lpItem, float fScale, float* lpX, float* lpY, 
 
 	if (lpInventory != NULL)
 	{
-		BYTE* lpGrid = ((tUIGetByIndex)0x0080144C)(lpInventory, 0);
+		BYTE* lpGrid = ((tUIGetByIndex)0x00801470)(lpInventory, 0);
 
 		lpSlotSize = (lpGrid != NULL) ? (int*)(lpGrid + 0x24) : NULL;
 	}

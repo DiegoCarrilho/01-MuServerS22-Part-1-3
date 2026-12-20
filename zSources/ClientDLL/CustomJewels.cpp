@@ -10,8 +10,8 @@ CCustomJewels gCustomJewels;
 typedef bool (__thiscall* tItemCheck)(void* lpItem, int iType);
 typedef bool (__thiscall* tItemCall)(void* lpItem);
 
-static DWORD g_dwJewelTypeAccept = 0x014DD68E;	// dump 10D25991
-static DWORD g_dwJewelTypeNext = 0x014DD661;	// dump 10D2598A
+static DWORD g_dwJewelTypeAccept = 0x014DD7AA;	// dump 10D25991
+static DWORD g_dwJewelTypeNext = 0x014DD77D;	// dump 10D2598A
 
 // dump 10D25870
 CCustomJewels::CCustomJewels()

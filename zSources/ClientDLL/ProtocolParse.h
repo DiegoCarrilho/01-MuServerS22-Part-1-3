@@ -18,21 +18,21 @@
 #define MAIN_SOCKET_OBJECT			0x02099FB4	// CWsctlc* of the main, SOCKET at +0x0C
 #define MAIN_PACKET_SERIAL_SEND		0x07484688	// BYTE g_byPacketSerialSend
 #define MAIN_PACKET_SERIAL_RECV		0x07484689	// BYTE g_byPacketSerialRecv
-#define MAIN_SEND_PACKET			0x00AD3012	// SendPacket(buf, len, enc, c4) -> CProtocolParse::SendPacket
-#define MAIN_SEND_RAW				0x00AD335D	// CWsctlc::sSend(buf, len) (__thiscall)
-#define MAIN_CONNECT				0x00FDCCB8	// connect to a server (host, port...)
-#define MAIN_CONNECT_RETURN			0x00FDCCBD	// after the 5 replayed bytes (push ebp / mov ebp, esp / push ecx / push ebx)
-#define MAIN_CLOSE_SOCKET			0x0105DAE2	// CWsctlc::Close
-#define MAIN_SOCKET_OPEN			0x0105DD4F	// CWsctlc: the main opens its C3/C4 engines for the new socket here
-#define MAIN_SOCKET_OPEN_RETURN		0x0105DD69
-#define MAIN_SOCKET_CLOSE1			0x0105DBA7	// CWsctlc: the main closes its C3/C4 engines here (two paths)
-#define MAIN_SOCKET_CLOSE1_RETURN	0x0105DBC1
-#define MAIN_SOCKET_CLOSE2			0x0105DBF0
-#define MAIN_SOCKET_CLOSE2_RETURN	0x0105DC0A
-#define MAIN_PARSE_PACKET			0x00FE3283	// receive parser (stream, mode, arg) -> CProtocolParse::RecvParse
-#define MAIN_EXTRACT_PACKET			0x0105E1A1	// CStreamPacketEngine::ExtractPacket (__thiscall), next packet or NULL
-#define MAIN_PROTOCOL_CORE			0x01054F18	// ProtocolCore(head, buf, len, enc)
-#define MAIN_PROTOCOL_CORE2			0x01054EA0	// ProtocolCore of the second mode (arg, head, buf, len, enc)
+#define MAIN_SEND_PACKET			0x00AD30CF	// SendPacket(buf, len, enc, c4) -> CProtocolParse::SendPacket
+#define MAIN_SEND_RAW				0x00AD341A	// CWsctlc::sSend(buf, len) (__thiscall)
+#define MAIN_CONNECT				0x00FDCD8F	// connect to a server (host, port...)
+#define MAIN_CONNECT_RETURN			0x00FDCD94	// after the 5 replayed bytes (push ebp / mov ebp, esp / push ecx / push ebx)
+#define MAIN_CLOSE_SOCKET			0x0105DC2A	// CWsctlc::Close
+#define MAIN_SOCKET_OPEN			0x0105DE97	// CWsctlc: the main opens its C3/C4 engines for the new socket here
+#define MAIN_SOCKET_OPEN_RETURN		0x0105DEB1
+#define MAIN_SOCKET_CLOSE1			0x0105DCEF	// CWsctlc: the main closes its C3/C4 engines here (two paths)
+#define MAIN_SOCKET_CLOSE1_RETURN	0x0105DD09
+#define MAIN_SOCKET_CLOSE2			0x0105DD38
+#define MAIN_SOCKET_CLOSE2_RETURN	0x0105DD52
+#define MAIN_PARSE_PACKET			0x00FE335A	// receive parser (stream, mode, arg) -> CProtocolParse::RecvParse
+#define MAIN_EXTRACT_PACKET			0x0105E2E9	// CStreamPacketEngine::ExtractPacket (__thiscall), next packet or NULL
+#define MAIN_PROTOCOL_CORE			0x01055060	// ProtocolCore(head, buf, len, enc)
+#define MAIN_PROTOCOL_CORE2			0x01054FE8	// ProtocolCore of the second mode (arg, head, buf, len, enc)
 
 #define PROTOCOL_MAX_PACKET_SIZE	7024	// dump 10D7D480 (encrypted size + 3 accepted up to 7024)
 #define PROTOCOL_HANDSHAKE_SIZE		32		// nonce / HMAC-SHA256 length

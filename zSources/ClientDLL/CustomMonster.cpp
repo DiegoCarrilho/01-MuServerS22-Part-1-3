@@ -18,9 +18,9 @@ static DWORD g_dwAttackActionDone = MAIN_ATTACK_ACTION_DONE;
 static DWORD g_dwAttackActionObj = 0;			// dump 10F92B8C
 static int g_iAttackAction = -1;				// dump 10EDF850
 static DWORD g_dwSetActionNext = MAIN_SET_ACTION_NEXT;
-static DWORD g_dwSkillAttackNext = 0x0118278F;
-static DWORD g_dwMonsterRenderNext = 0x01142F13;
-static DWORD g_dwMonsterRenderDone = 0x0115844F;
+static DWORD g_dwSkillAttackNext = 0x011828DC;
+static DWORD g_dwMonsterRenderNext = 0x01143060;
+static DWORD g_dwMonsterRenderDone = 0x0115859C;
 static int g_iSkillAttackType = -1;
 static int g_iMonsterRendered = 0;
 
@@ -227,9 +227,9 @@ void CCustomMonster::Init()
 	SetOp(MAIN_CREATE_MONSTER_HOOK, ASM_JMP, (DWORD)&CreateMonsterHook);
 	const DWORD TypeCalls[18] =
 	{
-		0x0115F71E, 0x0115F763, 0x0115F7A8, 0x0115F7ED, 0x0115F832, 0x0115F877,
-		0x0115F8BC, 0x0115F901, 0x0115F946, 0x0115F98F, 0x0115F9DA, 0x0115FA23,
-		0x0115FA68, 0x0115FAAD, 0x0115FAF6, 0x0115FB3F, 0x0115FCB3, 0x0116D99E,
+		0x0115F86B, 0x0115F8B0, 0x0115F8F5, 0x0115F93A, 0x0115F97F, 0x0115F9C4,
+		0x0115FA09, 0x0115FA4E, 0x0115FA93, 0x0115FADC, 0x0115FB27, 0x0115FB70,
+		0x0115FBB5, 0x0115FBFA, 0x0115FC43, 0x0115FC8C, 0x0115FE00, 0x0116DAEB,
 	};
 
 	for (int i = 0; i < 18; i++)
@@ -237,8 +237,8 @@ void CCustomMonster::Init()
 		SetOp(TypeCalls[i], ASM_CALL, reinterpret_cast<DWORD>(&SetCharacterTypeProc));
 	}
 
-	SetOp(0x01182785, ASM_JMP, reinterpret_cast<DWORD>(&MonsterSkillAttackHook));
-	SetOp(0x01142F09, ASM_JMP, reinterpret_cast<DWORD>(&MonsterRenderHook));
+	SetOp(0x011828D2, ASM_JMP, reinterpret_cast<DWORD>(&MonsterSkillAttackHook));
+	SetOp(0x01143056, ASM_JMP, reinterpret_cast<DWORD>(&MonsterRenderHook));
 	SetOp(MAIN_ATTACK_ACTION_HOOK, ASM_JMP, (DWORD)&AttackActionHook);
 	SetOp(MAIN_SET_ACTION_HOOK, ASM_JMP, (DWORD)&SetActionHook);
 	SetByte(MAIN_CUSTOMMONSTER_BYTE, 15);

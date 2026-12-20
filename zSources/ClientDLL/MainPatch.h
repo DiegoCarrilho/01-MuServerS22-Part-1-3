@@ -17,31 +17,31 @@
 #define MAIN_CS_PORT			0x0209A664	// WORD word_205E668 = 44405
 #define MAIN_CLIENT_VERSION		0x02099FF8	// BYTE[5] client version, each digit + 1..5 (read back by the login F3:03)
 #define MAIN_CLIENT_SERIAL		0x0209A000	// BYTE[16] client serial
-#define MAIN_LANGMPR_PASSWORD	0x00D96DDB	// imm32 of the push of the Lang.mpr password
-#define MAIN_RENDER_HOOK		0x0166B613	// call 0x16370CC in the render of the main
-#define MAIN_RENDER_CALL		0x0166A521
-#define MAIN_LOAD_BITMAP			0x0166D8D0	// LoadBitmap(name, id, filter, wrap, ?, ?) (cdecl)
+#define MAIN_LANGMPR_PASSWORD	0x00D96EA8	// imm32 of the push of the Lang.mpr password
+#define MAIN_RENDER_HOOK		0x0166B776	// call 0x16370CC in the render of the main
+#define MAIN_RENDER_CALL		0x0166A684
+#define MAIN_LOAD_BITMAP			0x0166DA33	// LoadBitmap(name, id, filter, wrap, ?, ?) (cdecl)
 #define MAIN_BITMAP_MANAGER		0x0C280678	// bitmap manager of the main (ecx of MAIN_GET_TEXTURE)
-#define MAIN_GET_TEXTURE		0x00C546C5	// texture of a bitmap id (__thiscall, NULL when not loaded); float width +0x204,
+#define MAIN_GET_TEXTURE		0x00C54790	// texture of a bitmap id (__thiscall, NULL when not loaded); float width +0x204,
 										// height +0x208
 
-#define MAIN_TEXT_HOOK			0x00C995F3	// push eax (string of 0x6228E0) / lea / push -> 10D6D1A0
-#define MAIN_TEXT_HOOK_NEXT		0x00C995FB
-#define MAIN_CLEAR_HOOK			0x0093E827	// prologue push ebp / mov ebp, esp / push -1 -> 10D6D180
-#define MAIN_CLEAR_HOOK_NEXT	0x0093E82C
-#define MAIN_ARG_HOOK			0x0115F9A2	// push 0 / 4 pushes before the call 0x7E2C75 -> 10D6D1C0
-#define MAIN_ARG_HOOK_NEXT		0x0115F9B0
-#define MAIN_MAP_CALL_HOOK		0x00FDEF36	// mov eax, [ebp + 8] / mov [ebp - 0x1C0], eax -> 10D6D1E0
-#define MAIN_MAP_CALL_HOOK_NEXT	0x00FDEF3F
-#define MAIN_MAP_CALL_HANDLED	0x00FDF7B0	// after the calls of 0xFC9FC2
-#define MAIN_MAP_CALL1			0x0166DC12	// void* __cdecl (value, arg): leaves its two arguments to MAIN_MAP_CALL2
-#define MAIN_MAP_CALL2			0x01067D30	// thiscall (value, arg), ret 8
-#define MAIN_MAP_CALL3			0x00744817	// thiscall ()
+#define MAIN_TEXT_HOOK			0x00C996B2	// push eax (string of 0x6228E0) / lea / push -> 10D6D1A0
+#define MAIN_TEXT_HOOK_NEXT		0x00C996BA
+#define MAIN_CLEAR_HOOK			0x0093E838	// prologue push ebp / mov ebp, esp / push -1 -> 10D6D180
+#define MAIN_CLEAR_HOOK_NEXT	0x0093E83D
+#define MAIN_ARG_HOOK			0x0115FAEF	// push 0 / 4 pushes before the call 0x7E2C75 -> 10D6D1C0
+#define MAIN_ARG_HOOK_NEXT		0x0115FAFD
+#define MAIN_MAP_CALL_HOOK		0x00FDF00D	// mov eax, [ebp + 8] / mov [ebp - 0x1C0], eax -> 10D6D1E0
+#define MAIN_MAP_CALL_HOOK_NEXT	0x00FDF016
+#define MAIN_MAP_CALL_HANDLED	0x00FDF887	// after the calls of 0xFC9FC2
+#define MAIN_MAP_CALL1			0x0166DD75	// void* __cdecl (value, arg): leaves its two arguments to MAIN_MAP_CALL2
+#define MAIN_MAP_CALL2			0x01067E79	// thiscall (value, arg), ret 8
+#define MAIN_MAP_CALL3			0x00744831	// thiscall ()
 #define MAIN_MAP_CALL3_OBJECT	0x020CD670
-#define MAIN_TEXT1_HOOK			0x00FE385A	// push 0x1D69EC4 -> 10D6D310
-#define MAIN_TEXT1_HOOK_NEXT	0x00FE385F
-#define MAIN_TEXT2_HOOK			0x00FE388E	// push 0x1D69ED8 -> 10D6D320
-#define MAIN_TEXT2_HOOK_NEXT	0x00FE3893
+#define MAIN_TEXT1_HOOK			0x00FE3931	// push 0x1D69EC4 -> 10D6D310
+#define MAIN_TEXT1_HOOK_NEXT	0x00FE3936
+#define MAIN_TEXT2_HOOK			0x00FE3965	// push 0x1D69ED8 -> 10D6D320
+#define MAIN_TEXT2_HOOK_NEXT	0x00FE396A
 
 #define MAX_INTERFACE_BITMAP	9		// dump 10E8B0B0: custom UI bitmaps loaded with the rank images
 

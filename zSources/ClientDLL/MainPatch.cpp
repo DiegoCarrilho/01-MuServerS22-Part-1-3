@@ -17,7 +17,7 @@ CMainPatch g_MainPatch;
 // dump CMainPatch +0x04 / +0x08 / +0x0C (static data 10EDFA54..10EDFA5C)
 static DWORD g_dwUploaderState = 0xFFFFFFFF;
 static DWORD g_dwUploaderResult = 0xFFFFFFFF;
-static DWORD g_dwUploaderExit = 0x00FC285E;	// epilogue of the main function that holds 0xFAC452
+static DWORD g_dwUploaderExit = 0x00FC2932;	// epilogue of the main function that holds 0xFAC452
 
 // dump 10D6D4F0: called from 0xFAC452 (webzen SFTP uploader of the main, CUploaderSftp), leaves the function at once
 // with its SEH state -1 and result -1
@@ -293,7 +293,7 @@ static void __declspec(naked) MainText2Hook()
 // dump 10D6D2F0: C1 FA:A1 btLiftPKPartyRestriction
 void CMainPatch::PatchLiftPKPartyRestriction()
 {
-	SetJump(0x014A64A0, 0x014A6520, 0);
+	SetJump(0x014A65E4, 0x014A6664, 0);
 }
 
 // S22 IGC_dump.dll sub_10D6D330: initialization owner; its tail is split into SetMainPatches.
@@ -306,9 +306,9 @@ void CMainPatch::Init()
 
 	// Local correction of S22 main_dump.exe sub_1023D1D, 1024319/102431E:
 	// W uses bits16..23; sub_160D2C3 and GS sub_1405D28F0 preserve four levels.
-	SetByte(0x01039AF8, 0xFF);
-	SetByte(0x01039AF9, 0x00);
-	SetByte(0x01039AFC, 0x10);
+	SetByte(0x01039C40, 0xFF);
+	SetByte(0x01039C41, 0x00);
+	SetByte(0x01039C44, 0x10);
 }
 
 // dump 10D6CF80 (the tail of 10D6D330); the purpose of the single values is not identified, each one is written as the
@@ -319,36 +319,36 @@ void CMainPatch::SetMainPatches()
 	g_lpszInGameText[1] = gLanguage.GetTextPtr(LANGUAGE_IN_GAME_GENERAL, 1);
 	g_lpszInGameText[2] = gLanguage.GetTextPtr(LANGUAGE_IN_GAME_GENERAL, 2);
 
-	SetWord(0x00A88555, 3000);			// 2500 (0x9C4) -> 3000
-	MemSet(0x009C90D2, 0x3C, 1);		// 0x21 -> 0x3C
-	ChangeAddress(0x00880469, (DWORD)g_ServerInfo.GetMainFileName());		// push "mu.exe" -> the file name of the main
-	ChangeAddress(0x016633E5, (DWORD)g_ServerInfo.GetScreenShotFormat());	// push "Screen(...).jpg" -> ".\<Path>\Screen(...).jpg"
+	SetWord(0x00A88618, 3000);			// 2500 (0x9C4) -> 3000
+	MemSet(0x009C9159, 0x3C, 1);		// 0x21 -> 0x3C
+	ChangeAddress(0x00880489, (DWORD)g_ServerInfo.GetMainFileName());		// push "mu.exe" -> the file name of the main
+	ChangeAddress(0x01663548, (DWORD)g_ServerInfo.GetScreenShotFormat());	// push "Screen(...).jpg" -> ".\<Path>\Screen(...).jpg"
 
 	SetOp(MAIN_TEXT_HOOK, ASM_JMP, (DWORD)&MainTextHook);
 	SetOp(MAIN_CLEAR_HOOK, ASM_JMP, (DWORD)&MainClearHook);
 	SetOp(MAIN_ARG_HOOK, ASM_JMP, (DWORD)&MainArgHook);
 
-	MemSet(0x007E6D66, 1, 1);			// cmp [ebp + 0x18], 0 -> cmp [ebp + 0x18], 1
-	SetByte(0x007E7127, 0xFE);			// and [eax + 0x32C4], 0 -> and [eax + 0x32C4], 0xFFFFFFFE
-	SetByte(0x007E729D, 0xFE);			// same
-	SetByte(0x00FE1991, 0xFE);			// and [eax + 0x68], 0 -> and [eax + 0x68], 0xFFFFFFFE
-	SetByte(0x00FE1A60, 0xFE);			// same
+	MemSet(0x007E6D85, 1, 1);			// cmp [ebp + 0x18], 0 -> cmp [ebp + 0x18], 1
+	SetByte(0x007E7146, 0xFE);			// and [eax + 0x32C4], 0 -> and [eax + 0x32C4], 0xFFFFFFFE
+	SetByte(0x007E72BC, 0xFE);			// same
+	SetByte(0x00FE1A68, 0xFE);			// and [eax + 0x68], 0 -> and [eax + 0x68], 0xFFFFFFFE
+	SetByte(0x00FE1B37, 0xFE);			// same
 
 	SetOp(MAIN_MAP_CALL_HOOK, ASM_JMP, (DWORD)&MainMapCallHook);
 	SetOp(MAIN_TEXT1_HOOK, ASM_JMP, (DWORD)&MainText1Hook);
 	SetOp(MAIN_TEXT2_HOOK, ASM_JMP, (DWORD)&MainText2Hook);
 
 	BYTE btMovzxWord[4] = { 0x0F, 0xB7, 0x40, 0x08 };	// dump 10D6D0C5: movzx eax, byte [eax + 9] -> movzx eax, word [eax + 8]
-	SetCode(0x0101B361, btMovzxWord, sizeof(btMovzxWord), 0);
+	SetCode(0x0101B4AC, btMovzxWord, sizeof(btMovzxWord), 0);
 
-	ChangeAddress(0x011A8997, 0xAAAAA);	// 0xFA -> 0xAAAAA
-	ForceJump(0x00FEAE6B);				// jne -> jmp
-	MemSet(0x01018A3C, ASM_JMPS, 1);	// jne -> jmp short
-	SetWord(0x00C425BB, 0x7FFE);		// cmp [ebp + 8], 0x3AF9 (bitmap index) -> 0x7FFE
+	ChangeAddress(0x011A8AB7, 0xAAAAA);	// 0xFA -> 0xAAAAA
+	ForceJump(0x00FEAF4B);				// jne -> jmp
+	MemSet(0x01018B87, ASM_JMPS, 1);	// jne -> jmp short
+	SetWord(0x00C42687, 0x7FFE);		// cmp [ebp + 8], 0x3AF9 (bitmap index) -> 0x7FFE
 
 	gClientModelRegistry.Init();	// S22 sub_10D2D7C0: model-name lookup for Game scripts.
 
-	ChangeAddress(0x00A03610, 100000);	// cmp [ebp - 8], 0x7FFFFFFF -> 100000
+	ChangeAddress(0x00A036B6, 100000);	// cmp [ebp - 8], 0x7FFFFFFF -> 100000
 
 	SetOp(MAIN_RENDER_HOOK, ASM_CALL, (DWORD)&RenderHook);	// dump 10D6D128: 10D77510(E8, 0x16381BE, 10D733C0)
 }
@@ -363,8 +363,8 @@ void CMainPatch::SetConnectionInfo()
 	SetMemory(MAIN_CS_HOST, &dwHost, 4);
 	SetWord(MAIN_CS_PORT, g_ServerInfo.GetPort());
 	// Local correction (unpacked_main.exe CWsctlc::Connect 0x01048427): bypass 127.0.0.1 loopback block (75 20 jne -> EB 20 jmp short 0x010484ED).
-	MemSet(0x0105DCC6, ASM_JMPS, 1);
-	DLL_DBG_INFO("Patched main connection: host=%s port=%u (loopback 0x0105DCC6->EB20)", g_ServerInfo.GetIp(), g_ServerInfo.GetPort());
+	MemSet(0x0105DE0E, ASM_JMPS, 1);
+	DLL_DBG_INFO("Patched main connection: host=%s port=%u (loopback 0x0105DE0E->EB20)", g_ServerInfo.GetIp(), g_ServerInfo.GetPort());
 
 	SetByte(MAIN_CLIENT_VERSION + 0, lpszVersion[0] + 1);
 	SetByte(MAIN_CLIENT_VERSION + 1, lpszVersion[1] + 2);
@@ -373,51 +373,51 @@ void CMainPatch::SetConnectionInfo()
 	SetByte(MAIN_CLIENT_VERSION + 4, lpszVersion[4] + 5);
 	SetMemory(MAIN_CLIENT_SERIAL, g_ServerInfo.GetSerial(), 16);
 
-	MemSet(0x00FCE300, ASM_NOP, 353);	// purpose not identified (startup code of the main, after 0x6BCF0F)
-	SetJump(0x00FCDD13, 0x00FCDE3F, 0);	// the main jumps into its protector here: go on with the "MuClient" mutex code
-	MemSet(0x00FCDC69, ASM_NOP, 2);		// jne before the "MuShareMem" shared memory
-	MemSet(0x01638283, ASM_JMPS, 1);	// je -> jmp: "> ResourceGuard Error!!" check
-	ForceJump(0x010154C6);				// "> ResourceGuard Error!!" check
-	MemSet(0x016383F3, ASM_JMPS, 1);	// je -> jmp: "> ResourceGuard Error!!" check
-	MemSet(0x0166C9D3, ASM_JMPS, 1);	// purpose not identified
+	MemSet(0x00FCE3D7, ASM_NOP, 353);	// purpose not identified (startup code of the main, after 0x6BCF0F)
+	SetJump(0x00FCDDEA, 0x00FCDF16, 0);	// the main jumps into its protector here: go on with the "MuClient" mutex code
+	MemSet(0x00FCDD40, ASM_NOP, 2);		// jne before the "MuShareMem" shared memory
+	MemSet(0x016383A2, ASM_JMPS, 1);	// je -> jmp: "> ResourceGuard Error!!" check
+	ForceJump(0x01015611);				// "> ResourceGuard Error!!" check
+	MemSet(0x01638512, ASM_JMPS, 1);	// je -> jmp: "> ResourceGuard Error!!" check
+	MemSet(0x0166CB36, ASM_JMPS, 1);	// purpose not identified
 
 	BYTE btRetn[3] = { 0xC2, 0x0C, 0x00 };	// dump 10D77670: retn 12
-	SetCode(0x016702E0, btRetn, sizeof(btRetn), 0);
+	SetCode(0x01670440, btRetn, sizeof(btRetn), 0);
 
-	MemSet(0x00AD3470, ASM_RETN, 1);	// purpose not identified (function of the network code of the main)
-	MemSet(0x00AD2F11, ASM_RETN, 1);	// purpose not identified (function before the SendPacket 0xAC9E55)
-	MemSet(0x016633A7, ASM_NOP, 10);	// mov ecx, 0xC139408 / call 0xA00F21
-	MemSet(0x00FBF6A9, ASM_NOP, 6);		// call [0x1D1C1F4]
-	MemSet(0x00FBF7DB, ASM_NOP, 6);		// call [0x1D1C1F4]
-	SetOp(0x00FC2330, ASM_CALL, (DWORD)&UploaderSkip);
+	MemSet(0x00AD352D, ASM_RETN, 1);	// purpose not identified (function of the network code of the main)
+	MemSet(0x00AD2FCE, ASM_RETN, 1);	// purpose not identified (function before the SendPacket 0xAC9E55)
+	MemSet(0x0166350A, ASM_NOP, 10);	// mov ecx, 0xC139408 / call 0xA00F21
+	MemSet(0x00FBF77D, ASM_NOP, 6);		// call [0x1D1C1F4]
+	MemSet(0x00FBF8AF, ASM_NOP, 6);		// call [0x1D1C1F4]
+	SetOp(0x00FC2404, ASM_CALL, (DWORD)&UploaderSkip);
 	SetMemory(MAIN_LANGMPR_PASSWORD, &dwPassword, 4);
-	MemSet(0x00FC319D, ASM_NOP, 5);		// call 0xFAEDAE
+	MemSet(0x00FC3274, ASM_NOP, 5);		// call 0xFAEDAE
 }
 
 // dump 10D6D350: purpose of the single patches not identified yet (je -> jmp and NOPs)
 void CMainPatch::SetClientPatches()
 {
-	MemSet(0x01667830, ASM_NOP, 148);
-	MemSet(0x009DD0E2, ASM_RETN, 1);
-	SetJump(0x00FE402B, 0x00FE423B, 0);
-	MemSet(0x0093B04C, ASM_NOP, 7);
-	MemSet(0x0090AEFF, ASM_NOP, 7);
+	MemSet(0x01667994, ASM_NOP, 148);
+	MemSet(0x009DD183, ASM_RETN, 1);
+	SetJump(0x00FE4102, 0x00FE4312, 0);
+	MemSet(0x0093B05D, ASM_NOP, 7);
+	MemSet(0x0090AF1D, ASM_NOP, 7);
 	MemSet(0x0068EA69, ASM_JMPS, 1);
-	MemSet(0x00801182, ASM_JMPS, 1);
-	MemSet(0x009AABB8, ASM_JMPS, 1);
-	MemSet(0x00CA4BD5, ASM_JMPS, 1);
-	MemSet(0x00CA82FE, ASM_JMPS, 1);
-	MemSet(0x01046E39, ASM_JMPS, 1);
-	MemSet(0x0107D5EA, ASM_JMPS, 1);
-	MemSet(0x01159EA7, ASM_JMPS, 1);
-	MemSet(0x014ACF03, ASM_JMPS, 1);
-	MemSet(0x014AD8E5, ASM_JMPS, 1);
-	MemSet(0x014ADA90, ASM_JMPS, 1);
-	MemSet(0x014DAB80, ASM_JMPS, 1);
-	MemSet(0x0166355B, ASM_JMPS, 1);
-	MemSet(0x01667D8D, ASM_JMPS, 1);
-	MemSet(0x016681BB, ASM_JMPS, 1);
-	MemSet(0x0166B75B, ASM_JMPS, 1);
-	MemSet(0x0166C875, ASM_JMPS, 1);
-	MemSet(0x0168B97C, ASM_JMPS, 1);
+	MemSet(0x008011A6, ASM_JMPS, 1);
+	MemSet(0x009AAC39, ASM_JMPS, 1);
+	MemSet(0x00CA4C9D, ASM_JMPS, 1);
+	MemSet(0x00CA83C6, ASM_JMPS, 1);
+	MemSet(0x01046F7F, ASM_JMPS, 1);
+	MemSet(0x0107D733, ASM_JMPS, 1);
+	MemSet(0x01159FF4, ASM_JMPS, 1);
+	MemSet(0x014AD044, ASM_JMPS, 1);
+	MemSet(0x014ADA26, ASM_JMPS, 1);
+	MemSet(0x014ADBD1, ASM_JMPS, 1);
+	MemSet(0x014DAC9C, ASM_JMPS, 1);
+	MemSet(0x016636BE, ASM_JMPS, 1);
+	MemSet(0x01667EF1, ASM_JMPS, 1);
+	MemSet(0x0166831F, ASM_JMPS, 1);
+	MemSet(0x0166B8BE, ASM_JMPS, 1);
+	MemSet(0x0166C9D8, ASM_JMPS, 1);
+	MemSet(0x0168BADC, ASM_JMPS, 1);
 }

@@ -72,9 +72,9 @@ void CLangExtension::SetCodePagePatches()
 	}
 
 	MemSet(0x006E1EC5, ASM_JMPS, 1);
-	MemSet(0x0089F58F, ASM_JMPS, 1);
-	MemSet(0x008DC5EC, ASM_JMPS, 1);
-	MemSet(0x008DC6B5, ASM_JMPS, 1);
+	MemSet(0x0089F5AF, ASM_JMPS, 1);
+	MemSet(0x008DC60B, ASM_JMPS, 1);
+	MemSet(0x008DC6D4, ASM_JMPS, 1);
 }
 
 // dump 10D76E30: GDI charset of a code page (DEFAULT_CHARSET for the others)

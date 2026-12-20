@@ -7,9 +7,9 @@
 
 CGensExt gGensExt;
 
-static DWORD g_dwWarpMenuNext = 0x0093A93B;			// dump 10EDFB58
-static DWORD g_dwBattleZoneYes = 0x0091D4F4;		// dump 10EDFB5C
-static DWORD g_dwBattleZoneNo = 0x0091D496;			// dump 10EDFB60
+static DWORD g_dwWarpMenuNext = 0x0093A94C;			// dump 10EDFB58
+static DWORD g_dwBattleZoneYes = 0x0091D50B;		// dump 10EDFB5C
+static DWORD g_dwBattleZoneNo = 0x0091D4AD;			// dump 10EDFB60
 static DWORD g_dwIsCurrentBattleZoneMap = (DWORD)&CGensExt::IsCurrentBattleZoneMap;
 static int g_iWarpIndex = 0;								// dump 10FB1A68
 static int* g_lpWarpCount = &gGensExt.m_iWarpCount;			// dump 10FB1A64
@@ -51,13 +51,13 @@ static void __declspec(naked) WarpMenuHook()
 		MOV EAX, DWORD PTR DS:[EDX + ECX * 4];
 		PUSH EAX;
 		MOV ECX, 0x07475EE0;
-		MOV EDX, 0x00EF19DC;
+		MOV EDX, 0x00EF1AB5;
 		CALL EDX;
 		PUSH DWORD PTR DS:[EAX];
-		MOV EDX, 0x0087FDF7;
+		MOV EDX, 0x0087FE17;
 		CALL EDX;
 		MOV ECX, EAX;
-		MOV EDX, 0x00ABB19E;
+		MOV EDX, 0x00ABB25F;
 		CALL EDX;
 		JMP NEXT;
 	DONE:
@@ -81,9 +81,9 @@ CGensExt::~CGensExt()
 // dump 10D72380
 void CGensExt::Init()
 {
-	SetOp(0x014BFC21, ASM_JMP, (DWORD)&CGensExt::IsBattleZoneMap);
-	SetOp(0x0093A87B, ASM_JMP, (DWORD)&WarpMenuHook);
-	SetOp(0x0091D48D, ASM_JMP, (DWORD)&BattleZoneMapHook);
+	SetOp(0x014BFD63, ASM_JMP, (DWORD)&CGensExt::IsBattleZoneMap);
+	SetOp(0x0093A88C, ASM_JMP, (DWORD)&WarpMenuHook);
+	SetOp(0x0091D4A4, ASM_JMP, (DWORD)&BattleZoneMapHook);
 }
 
 // dump 10D72430

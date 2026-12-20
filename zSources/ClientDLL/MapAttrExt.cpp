@@ -6,10 +6,10 @@
 
 CMapAttrExt gMapAttrExt;
 
-static DWORD g_dwMapAttr1Next = 0x0149D6BA;		// dump 10EDFA7C
-static DWORD g_dwMapAttr1Skip = 0x0149D6CE;		// dump 10EDFA80
-static DWORD g_dwMapAttr2Next = 0x0149DE11;		// dump 10EDFA84
-static DWORD g_dwMapAttr2Skip = 0x0149DE25;		// dump 10EDFA88
+static DWORD g_dwMapAttr1Next = 0x0149D7FC;		// dump 10EDFA7C
+static DWORD g_dwMapAttr1Skip = 0x0149D810;		// dump 10EDFA80
+static DWORD g_dwMapAttr2Next = 0x0149DF53;		// dump 10EDFA84
+static DWORD g_dwMapAttr2Skip = 0x0149DF67;		// dump 10EDFA88
 static DWORD g_dwMapAttrCall = MAIN_MAP_ATTR_CALL;
 static DWORD g_dwIsSkipped = (DWORD)&CMapAttrExt::IsSkipped;
 
@@ -68,8 +68,8 @@ void CMapAttrExt::Init()
 
 	this->m_bSwitch = false;
 
-	SetOp(0x0149D6B3, ASM_JMP, (DWORD)&MapAttrHook1);
-	SetOp(0x0149DE0A, ASM_JMP, (DWORD)&MapAttrHook2);
+	SetOp(0x0149D7F5, ASM_JMP, (DWORD)&MapAttrHook1);
+	SetOp(0x0149DF4C, ASM_JMP, (DWORD)&MapAttrHook2);
 }
 
 // dump 10D6D560

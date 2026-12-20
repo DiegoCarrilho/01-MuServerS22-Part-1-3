@@ -19,13 +19,13 @@
 #define EXTENDED_OPTION_SLOT_KEY		0xE0000000	// dump 10D31AC5: key of an equipped item (| slot)
 #define EXTENDED_OPTION_MAX_SLOT		0x0E		// dump 10D319F2: highest equipment slot of a key
 
-#define MAIN_ITEM_REMOVE				0x00CA2951	// entry of the main function hooked by Init (thiscall, item)
-#define MAIN_ITEM_REMOVE_NEXT			0x00CA2957	// dump 10EDF8C8
-#define MAIN_INVENTORY_OBJECT			0x0080E568	// returns the object of the inventory windows
-#define MAIN_INVENTORY_WINDOW			0x008095C6	// thiscall (object): window with the containers +0xA4 / +0xA8
+#define MAIN_ITEM_REMOVE				0x00CA2A10	// entry of the main function hooked by Init (thiscall, item)
+#define MAIN_ITEM_REMOVE_NEXT			0x00CA2A16	// dump 10EDF8C8
+#define MAIN_INVENTORY_OBJECT			0x0080E58C	// returns the object of the inventory windows
+#define MAIN_INVENTORY_WINDOW			0x008095EA	// thiscall (object): window with the containers +0xA4 / +0xA8
 #define MAIN_INVENTORY_GET				0x0069C213	// thiscall (object, pos - 12), caller cleans the argument
-#define MAIN_WAREHOUSE_GET				0x008095B4	// thiscall (object, pos), caller cleans, pos < 0x78
-#define MAIN_WAREHOUSE_GET2				0x00969F78	// thiscall (object, pos - 0x78), caller cleans, pos >= 0x78
+#define MAIN_WAREHOUSE_GET				0x008095D8	// thiscall (object, pos), caller cleans, pos < 0x78
+#define MAIN_WAREHOUSE_GET2				0x00969F9E	// thiscall (object, pos - 0x78), caller cleans, pos >= 0x78
 
 enum eExtendedOptionWindow
 {

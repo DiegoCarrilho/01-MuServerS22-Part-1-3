@@ -26,11 +26,11 @@
 #define CONTROLLER_KEY_PREVIOUS		0x40000000	// dump 10D1D092: lParam bit 30, previous key state
 
 #define ANTILAG_MAX_SWITCH			10
-#define MAIN_CHAT_INPUT				0x0083CF0D	// bool __thiscall (0x2096090): 1 = no switch (dump 10D16820)
+#define MAIN_CHAT_INPUT				0x0083CF2F	// bool __thiscall (0x2096090): 1 = no switch (dump 10D16820)
 #define MAIN_CHAT_INPUT_OBJECT		0x020D23B8
-#define MAIN_ANTILAG_SKIP_CALL		0x011A45DE	// call -> 10D16A70 (original 0x117F66C)
-#define MAIN_ANTILAG_SKIP_NEXT		0x011A4618
-#define MAIN_ANTILAG_RANGE_CALL		0x007745D2	// call -> 10D16A60
+#define MAIN_ANTILAG_SKIP_CALL		0x011A4730	// call -> 10D16A70 (original 0x117F66C)
+#define MAIN_ANTILAG_SKIP_NEXT		0x011A4738
+#define MAIN_ANTILAG_RANGE_CALL		0x007745F0	// call -> 10D16A60
 
 class Controller
 {

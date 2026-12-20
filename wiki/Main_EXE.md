@@ -4,10 +4,33 @@ Catálogo de endereços, estruturas, offsets e pontos de hook do executável pri
 
 ---
 
-## Metadados do Binário (Season 22 Part 1-3 — Atual)
+## Metadados do Binário (Season 22 Part 1-3 — `1.21.28.0` Atual)
 
-- **Arquivo empacotado (produção — S22 Part 1-3):** `MuClient/main.exe` (`1.21.25.0`, 36.819.296 bytes / ~35,11 MB, SHA-256 `7e05989a...`)
-- **Arquivo desempacotado (alvo REA atual — S22 Part 1-3):** `MuClient/unpacked_main.exe` (`1.21.25.0`, 101.004.288 bytes / ~96,33 MB, SHA-256 `7a508f2aee6e693e1f8adb7cfc8943fc622e2e02560e3350fb6d42513cfa2ffb`)
+- **Arquivo empacotado (produção — S22 Part 1-3):** `MuClient/main.exe` (`1.21.28.0`, 37.049.856 bytes, SHA-256 `A5B008D392B3865F92DD42379CB8887E3D06EAC6174E57E732A2E9745C0ABFF0`)
+- **Arquivo desempacotado (alvo REA/SigMaker atual — Scylla dump limpo):** `MuClient/unpacked_main.exe` (`1.21.28.0`, 101.033.984 bytes, SHA-256 `1B800120470E9C8EDDEEC97AB4E2FAA390014082CDE1629607A00397D2701D71`)
+- **Dump anterior preservado localmente:** `MuClient/unpacked_main_old.exe` (`1.21.25.0`, 101.004.288 bytes)
+- **Arquitetura / ABI:** `Win32` (x86), `ImageBase = 0x00400000`, `SizeOfImage = 0x10225000`, ABI Release `/MD`
+- **Seções principais (`1.21.28.0`):** `.text` VA `0x00401000` (VSize `0x1951000`, Raw `0x1950A00`), `.rdata` VA `0x01D52000` (VSize `0x344000`, Raw `0x340000`), `.data` VA `0x02096000` (VSize `0xA1F7000`, Raw `0x37400`)
+- **Validação cruzada `1.21.25.0` → `1.21.28.0`:**
+  - **Offsets (`zSources/ClientDLL/`):** **`957 / 957`** resolvidos e aplicados (`799` alterados, `158` inalterados; `0` ausentes, `0` ambíguos, `0` duplicatas, `0` violações de monotonicidade em `854` entradas `.text`).
+  - **Opcodes S2C / C2S:** **`0` mudanças** entre `1.21.25.0` e `1.21.28.0`:
+    - `CStreamPacketEngine::Init`: `0x00AD2D20` → **`0x00AD2DDD`** (`944 / 944` callers, `0` head diffs)
+    - `SetHeadSub`: **`0x0069D06E`** (`63 / 63` callers, `0` diffs)
+    - Switch S2C `ProtocolCore`: `0x01054F5C` → **`0x010550A4`** (`188 / 188` heads, jump table `0x0105BC54` → **`0x0105BD9C`**, delta `+0x148`, `0` anomalias)
+  - **Pontos-chave confirmados em `unpacked_main.exe 1.21.28.0`:**
+    - `MAIN_INIT_CHECK`: **`0x02099FF8`** (inalterado; stock `b'2446=\x00\x00\x00BGRero243fydEBGR'`, primeiro byte `0x32`)
+    - Loopback `127.0.0.1` bypass (`MainPatch.cpp`): **`0x0105DE0E`** (`75 20` → `EB 20`, antes `0x0105DCC6`)
+    - `MAINPATCH_TEXT_END` (`MainPatch.cpp:159`): mantido em **`0x01D51FFD`** (`0x00401000 + VSize 0x1951000 - 3`)
+    - `CAMERA_MAIN_ANGLE_X`: `0x01DA6C30` → **`0x01DA6C60`** (`+0x30`, única entrada `.rdata` deslocada; tabela float de 32 bytes idêntica)
+    - `ModelLookup`: **`23 / 23`** assinaturas em conformidade exata (`RangeLast[2]` inalterado em `34520` / `0x86D8` @ `0x00A0273C`)
+    - `MAIN_CREATE_MONSTER_HOOK`: **`0x0115FE8B`** (antes `0x0115FD3E`)
+    - Slots IAT `opengl32.dll` / `kernel32.dll`: todos inalterados (`delta = 0`)
+    - Globais `.data` / `.bss`: todos inalterados (`delta = 0`), incluindo `MAIN_FOG_DENSITY` (`0x0209A608`), `MAIN_FOG_COLOR` (`0x0209A60C`), `MAIN_BOID_OBJECTS` (`0x0C271590`), `MAIN_AMBIENT_OBJECTS` (`0x0C27AF50`), `MAIN_CONNECTION_CLOSED_FLAG` (`0x0C280670`) e `0x0B931FB8`
+
+### Histórico — `1.21.25.0` (Season 22 Part 1-3 anterior)
+
+- **Arquivo empacotado:** `MuClient/main.exe` (`1.21.25.0`, 36.819.296 bytes / ~35,11 MB, SHA-256 `7e05989a...`)
+- **Arquivo desempacotado:** `MuClient/unpacked_main.exe` (`1.21.25.0`, 101.004.288 bytes / ~96,33 MB, SHA-256 `7a508f2aee6e693e1f8adb7cfc8943fc622e2e02560e3350fb6d42513cfa2ffb`)
 - **Arquitetura / ABI:** `Win32` (x86), `ImageBase = 0x00400000`, `EntryVA = 0x0172DB43`, `SizeOfImage = 0x10220000`, ABI Release `/MD`
 - **Seções principais (`1.21.25.0`):** `.text` `0x00401000..0x01D51A00`, `.rdata` `0x01D52000..0x02091E00`, `.data` `0x02096000..0x020CD400`
 - **Pontos-chave confirmados em `unpacked_main.exe 1.21.25.0`:**
@@ -28,11 +51,12 @@ Para atualizar `zSources/ClientDLL/` entre versões (ex.: `1.21.25.0` → `1.21.
 
 - **Ferramentas:**
   - `Tools/MainSigMaker.py` (Python 3 + `pefile` + `capstone`): subcomandos `generate`, `scan`, `apply`, `make-sig` e `opcodes`.
-  - `Tools/MainSigDB.json`: banco de assinaturas mascaradas gerado a partir da `1.21.25.0` (`957` VAs: `844` `code_unique`, `10` `code_multi`, `90` `data_xref`, `10` `derived_data`, `3` `data_failed` — mais `MAINPATCH_TEXT_END` e `MODELLOOKUP_RANGE_LAST`).
+  - `Tools/MainSigDB.json`: banco de assinaturas mascaradas regenerado a partir do dump limpo `1.21.28.0` (`957` VAs: `844` `code_unique`, `10` `code_multi`, `95` `data_xref`, `6` `derived_data`, `2` `data_failed`).
   - `Tools/Update-MainOffsets.ps1`: wrapper PowerShell 5.1 (`-TargetExe`, `-CompareOpcodesFrom`, `-Apply`, `-Build`).
 - **Resultados dos autotestes:**
-  - `1.21.25.0 → 1.21.25.0`: **`953 / 957` (`99,58%`)**, `1` ambíguo (`0x0115FA68`), `3` sem xref direto (`0x0B931FB8`, `0x0C271590`, `0x0C27AF50`).
-  - `1.21.25.0 → 1.21.17.0` (cross-version real): **`874 / 957` (`91,33%`)**, **`871 / 871` (`100,00%` de precisão, `0` erros, `0` ambíguos)**.
+  - `1.21.28.0 → 1.21.28.0`: **`954 / 957` (`99,69%`)** (`936` `EXACT`, `3` `BACKUP`, `6` `DERIVED`, `9` `DELTA`), `1` ambíguo (`0x0115FBB5`), `2` sem xref direto (`0x0C271590`, `0x0C27AF50`).
+  - `1.21.25.0 → 1.21.25.0`: `953 / 957` (`99,58%`), `1` ambíguo (`0x0115FA68`), `3` sem xref direto (`0x0B931FB8`, `0x0C271590`, `0x0C27AF50`).
+  - `1.21.25.0 → 1.21.17.0` (cross-version real): `874 / 957` (`91,33%`), `871 / 871` (`100,00%` de precisão, `0` erros, `0` ambíguos).
 - **Uso ao receber `main.exe 1.21.28.0` desempacotado:**
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File "Tools\Update-MainOffsets.ps1" -TargetExe "MuClient\unpacked_main_1_21_28.exe" -CompareOpcodesFrom "MuClient\unpacked_main.exe"

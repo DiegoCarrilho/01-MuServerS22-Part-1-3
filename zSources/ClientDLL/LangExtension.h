@@ -20,8 +20,8 @@
 #define MAIN_IAT_MULTIBYTETOWIDECHAR	0x01D52194	// kernel32!MultiByteToWideChar in the import table of the main
 #define MAIN_IAT_WIDECHARTOMULTIBYTE	0x01D52198	// kernel32!WideCharToMultiByte
 #define MAIN_FONT_CHARSET				0x02099C20	// DWORD charset of the fonts of the main
-#define MAIN_CHAR_HOOK					0x007F79A7	// push 0 / push [ebp - 0x1C] (character of the WM_CHAR, in eax)
-#define MAIN_CHAR_HOOK_NEXT				0x007F79AF	// dump 10EDFC88: call 0x7F7671 (thiscall, 2 arguments)
+#define MAIN_CHAR_HOOK					0x007F79CB	// push 0 / push [ebp - 0x1C] (character of the WM_CHAR, in eax)
+#define MAIN_CHAR_HOOK_NEXT				0x007F79D3	// dump 10EDFC88: call 0x7F7671 (thiscall, 2 arguments)
 
 typedef int (WINAPI* tMultiByteToWideChar)(UINT CodePage, DWORD dwFlags, LPCCH lpMultiByteStr, int cbMultiByte, LPWSTR lpWideCharStr, int cchWideChar);
 typedef int (WINAPI* tWideCharToMultiByte)(UINT CodePage, DWORD dwFlags, LPCWCH lpWideCharStr, int cchWideChar, LPSTR lpMultiByteStr, int cbMultiByte, LPCCH lpDefaultChar, LPBOOL lpUsedDefaultChar);

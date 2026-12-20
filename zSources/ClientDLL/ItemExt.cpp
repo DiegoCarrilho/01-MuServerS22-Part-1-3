@@ -27,32 +27,32 @@ static BYTE g_btSlotDecoState[MAX_SLOT_DECO];	// dump 10FDA020: last SetSlotDeco
 static BYTE* g_lpSlotDecoScript = NULL;			// dump 10FDA04C
 
 // dump 10EDFB7C..10EDFBE0 (CMainPatch data): return addresses and constants of the stubs
-static DWORD g_dwItemLevelJump = 0x014C2DB3;
-static DWORD g_dwItemLevelNext = 0x014C2BAF;
-static DWORD g_dwItemE0Case = 0x0115B3FA;
-static DWORD g_dwItemE0Next = 0x0115B3ED;
-static DWORD g_dwItemE0Case2 = 0x0115B441;
-static DWORD g_dwItemE0Next2 = 0x0115B451;
+static DWORD g_dwItemLevelJump = 0x014C2EF5;
+static DWORD g_dwItemLevelNext = 0x014C2CF1;
+static DWORD g_dwItemE0Case = 0x0115B547;
+static DWORD g_dwItemE0Next = 0x0115B53A;
+static DWORD g_dwItemE0Case2 = 0x0115B58E;
+static DWORD g_dwItemE0Next2 = 0x0115B59E;
 static DWORD g_dwItemSpecialType = 0x00001A6A;		// item 13 * 512 + 106
 static DWORD g_dwItemSpecialModel = 0x00002553;
 static DWORD g_dwItemSpecialObject = 0x0A857CD4;
-static DWORD g_dwItemSpecialCall = 0x00A6C7E3;
-static DWORD g_dwItemSpecialCase = 0x008EF496;
-static DWORD g_dwItemSpecialNext = 0x008EF50F;
-static DWORD g_dwPriceRate1Next = 0x0149339B;
-static DWORD g_dwPriceRate0Next = 0x014935A3;
-static DWORD g_dwPriceRate2Next = 0x014936A2;
-static DWORD g_dwLevelText1Push = 0x00D64958;
-static DWORD g_dwLevelText1Next = 0x00D6494C;
-static DWORD g_dwLevelText2Push = 0x00D64079;
-static DWORD g_dwLevelText2Next = 0x00D6406D;
-static DWORD g_dwLevelText3Push = 0x00D6456A;
-static DWORD g_dwLevelText3Next = 0x00D6455E;
-static DWORD g_dwItemCheck1Next = 0x008217BA;
-static DWORD g_dwItemCheck2Next = 0x00803B2C;
-static DWORD g_dwSlotWindowCall = 0x00969542;
-static DWORD g_dwItemTooltip1Next = 0x00CA5C0B;	// dump 10EDFBB8
-static DWORD g_dwItemTooltip2Next = 0x00CA4DDA;	// dump 10EDFBBC
+static DWORD g_dwItemSpecialCall = 0x00A6C8A6;
+static DWORD g_dwItemSpecialCase = 0x008EF4B3;
+static DWORD g_dwItemSpecialNext = 0x008EF52C;
+static DWORD g_dwPriceRate1Next = 0x014934DD;
+static DWORD g_dwPriceRate0Next = 0x014936E5;
+static DWORD g_dwPriceRate2Next = 0x014937E4;
+static DWORD g_dwLevelText1Push = 0x00D64A20;
+static DWORD g_dwLevelText1Next = 0x00D64A14;
+static DWORD g_dwLevelText2Push = 0x00D64141;
+static DWORD g_dwLevelText2Next = 0x00D64135;
+static DWORD g_dwLevelText3Push = 0x00D64632;
+static DWORD g_dwLevelText3Next = 0x00D64626;
+static DWORD g_dwItemCheck1Next = 0x008217DE;
+static DWORD g_dwItemCheck2Next = 0x00803B50;
+static DWORD g_dwSlotWindowCall = 0x00969568;
+static DWORD g_dwItemTooltip1Next = 0x00CA5CD3;	// dump 10EDFBB8
+static DWORD g_dwItemTooltip2Next = 0x00CA4EA2;	// dump 10EDFBBC
 static DWORD g_dwApplyTooltipOptions = (DWORD)&CItemExt::ApplyTooltipOptions;
 
 // stub scratch values of the dump (10FDA050, 10FDA0CC..10FDA0DC)
@@ -68,8 +68,8 @@ CItemExt::CItemExt()
 {
 	static const DWORD dwRelocate[MAX_ITEMEXT_RELOCATE] =
 	{
-		0x0090D5A7, 0x0093C200, 0x0098CC28, 0x0098D625, 0x0098D887, 0x00A1A6FB, 0x00A1B2ED, 0x00A1C59F, 0x00C6A368,
-		0x00C6A522, 0x00C6A648, 0x00C6BF29, 0x00CA4D4C, 0x00CA8475, 0x00F35BCE, 0x014C3CEB, 0x014C4B6A,
+		0x0090D5C5, 0x0093C211, 0x0098CC51, 0x0098D64E, 0x0098D8B0, 0x00A1A7BD, 0x00A1B3AF, 0x00A1C661, 0x00C6A42A,
+		0x00C6A5E4, 0x00C6A70A, 0x00C6BFEB, 0x00CA4E14, 0x00CA853D, 0x00F35CA9, 0x014C3E2D, 0x014C4CAA,
 	};
 
 	memcpy(this->m_dwRelocate, dwRelocate, sizeof(this->m_dwRelocate));
@@ -320,13 +320,13 @@ static void __declspec(naked) ItemCheck1()
 		JNE OFF;
 		PUSH 1;
 		PUSH DWORD PTR SS:[EBP - 0x92E8];
-		MOV EDX, 0x00809783;
+		MOV EDX, 0x008097A7;
 		CALL EDX;
 		JMP DONE;
 	OFF:
 		PUSH 0;
 		PUSH DWORD PTR SS:[EBP - 0x92E8];
-		MOV EDX, 0x00809783;
+		MOV EDX, 0x008097A7;
 		CALL EDX;
 	DONE:
 		JMP DWORD PTR DS:[g_dwItemCheck1Next];
@@ -349,13 +349,13 @@ static void __declspec(naked) ItemCheck2()
 		JNE OFF;
 		PUSH 1;
 		PUSH DWORD PTR SS:[EBP - 0x1E98];
-		MOV EDX, 0x00809783;
+		MOV EDX, 0x008097A7;
 		CALL EDX;
 		JMP DONE;
 	OFF:
 		PUSH 0;
 		PUSH DWORD PTR SS:[EBP - 0x1E98];
-		MOV EDX, 0x00809783;
+		MOV EDX, 0x008097A7;
 		CALL EDX;
 	DONE:
 		JMP DWORD PTR DS:[g_dwItemCheck2Next];
@@ -421,43 +421,43 @@ void CItemExt::Init()
 	g_lpszItemExtLevel4 = gLanguage.GetTextPtr(LANGUAGE_IN_GAME_GENERAL, 3);
 	g_lpszItemExtLevel5 = gLanguage.GetTextPtr(LANGUAGE_IN_GAME_GENERAL, 4);
 
-	MemSet(0x008F3961, ASM_NOP, 5);
-	MemSet(0x008F3974, ASM_NOP, 5);
-	MemSet(0x008F2FF8, ASM_NOP, 5);
-	MemSet(0x008F3328, ASM_NOP, 5);
-	MemSet(0x00A408C1, ASM_NOP, 2);
+	MemSet(0x008F397E, ASM_NOP, 5);
+	MemSet(0x008F3991, ASM_NOP, 5);
+	MemSet(0x008F3015, ASM_NOP, 5);
+	MemSet(0x008F3345, ASM_NOP, 5);
+	MemSet(0x00A40983, ASM_NOP, 2);
 
-	SetOp(0x014C2BA5, ASM_JMP, (DWORD)&ItemLevelJump);
-	MemSet(0x014C2B6F, 7, 1);
-	SetOp(0x0115B3E6, ASM_JMP, (DWORD)&ItemE0Case);
-	SetOp(0x0115B41E, ASM_JMP, (DWORD)&ItemE0Case2);
-	SetOp(0x008EF354, ASM_JMP, (DWORD)&ItemSpecialCase);
-	SetOp(0x014932B5, ASM_JMP, (DWORD)&PriceRate1);
-	SetOp(0x014934BD, ASM_JMP, (DWORD)&PriceRate0);
-	SetOp(0x014935BC, ASM_JMP, (DWORD)&PriceRate2);
+	SetOp(0x014C2CE7, ASM_JMP, (DWORD)&ItemLevelJump);
+	MemSet(0x014C2CB1, 7, 1);
+	SetOp(0x0115B533, ASM_JMP, (DWORD)&ItemE0Case);
+	SetOp(0x0115B56B, ASM_JMP, (DWORD)&ItemE0Case2);
+	SetOp(0x008EF371, ASM_JMP, (DWORD)&ItemSpecialCase);
+	SetOp(0x014933F7, ASM_JMP, (DWORD)&PriceRate1);
+	SetOp(0x014935FF, ASM_JMP, (DWORD)&PriceRate0);
+	SetOp(0x014936FE, ASM_JMP, (DWORD)&PriceRate2);
 
-	SetOp(0x00CA5C04, ASM_JMP, (DWORD)&ItemTooltip1);
-	SetOp(0x00CA4DD0, ASM_JMP, (DWORD)&ItemTooltip2);
+	SetOp(0x00CA5CCC, ASM_JMP, (DWORD)&ItemTooltip1);
+	SetOp(0x00CA4E98, ASM_JMP, (DWORD)&ItemTooltip2);
 
-	MemSet(0x008AD2A9, ASM_JMPS, 1);
-	MemSet(0x0080470A, ASM_JMPS, 1);
-	MemSet(0x014BF9F3, ASM_JMPS, 1);
-	MemSet(0x00821DE8, ASM_NOP, 2);
-	MemSet(0x00805ED3, ASM_JMPS, 1);
+	MemSet(0x008AD2C7, ASM_JMPS, 1);
+	MemSet(0x0080472E, ASM_JMPS, 1);
+	MemSet(0x014BFB35, ASM_JMPS, 1);
+	MemSet(0x00821E0C, ASM_NOP, 2);
+	MemSet(0x00805EF7, ASM_JMPS, 1);
 
-	SetOp(0x00A3F8FE, ASM_JMP, (DWORD)&CItemExt::IsExtendedItem);
-	SetOp(0x00D64943, ASM_JMP, (DWORD)&LevelText1);
-	SetOp(0x00D64061, ASM_JMP, (DWORD)&LevelText2);
-	SetOp(0x00D64550, ASM_JMP, (DWORD)&LevelText3);
-	SetOp(0x008217AD, ASM_JMP, (DWORD)&ItemCheck1);
-	SetOp(0x00803B1F, ASM_JMP, (DWORD)&ItemCheck2);
+	SetOp(0x00A3F9C0, ASM_JMP, (DWORD)&CItemExt::IsExtendedItem);
+	SetOp(0x00D64A0B, ASM_JMP, (DWORD)&LevelText1);
+	SetOp(0x00D64129, ASM_JMP, (DWORD)&LevelText2);
+	SetOp(0x00D64618, ASM_JMP, (DWORD)&LevelText3);
+	SetOp(0x008217D1, ASM_JMP, (DWORD)&ItemCheck1);
+	SetOp(0x00803B43, ASM_JMP, (DWORD)&ItemCheck2);
 	SetJump(0x00695B1F, 0x00695B5E, 7);
 
 	if (g_Config.GetTestKey1() != false)
 	{
-		SetOp(0x00997FFF, ASM_JMP, (DWORD)&CItemExt::UpdateSlotDecoEffect);
-		SetOp(0x01012199, ASM_CALL, (DWORD)&SlotWindowCheck);
-		MemSet(0x00997F5C, ASM_NOP, 2);
+		SetOp(0x00998028, ASM_JMP, (DWORD)&CItemExt::UpdateSlotDecoEffect);
+		SetOp(0x010122E6, ASM_CALL, (DWORD)&SlotWindowCheck);
+		MemSet(0x00997F85, ASM_NOP, 2);
 	}
 
 	this->RelocateTables();
@@ -466,18 +466,18 @@ void CItemExt::Init()
 // dump 10D7A360
 void CItemExt::GCItemPriceRecv(PMSG_ITEM_PRICE_RECV* lpMsg)
 {
-	ChangeAddress(0x01491C5E, lpMsg->iJewelOfChaosPrice);
-	ChangeAddress(0x01491C14, lpMsg->iJewelOfBlessPrice);
-	ChangeAddress(0x01491C39, lpMsg->iJewelOfSoulPrice);
-	ChangeAddress(0x01491C83, lpMsg->iJewelOfLifePrice);
-	ChangeAddress(0x01491CA8, lpMsg->iJewelOfCreationPrice);
-	ChangeAddress(0x01491DB7, lpMsg->iCrestOfMonarchPrice);
-	ChangeAddress(0x01491DA9, lpMsg->iLochFeatherPrice);
-	ChangeAddress(0x0149261B, lpMsg->iJewelOfGuardianPrice);
-	ChangeAddress(0x01491F0F, lpMsg->iWereRabbitEggPrice);
-	ChangeAddress(0x01492A80, lpMsg->iItem12_288BuyPrice);
-	ChangeAddress(0x0149438D, lpMsg->iItem12_288SellPrice);
-	MemSet(0x01493ACA, lpMsg->btItemSellPriceDivisor, 1);
+	ChangeAddress(0x01491DA0, lpMsg->iJewelOfChaosPrice);
+	ChangeAddress(0x01491D56, lpMsg->iJewelOfBlessPrice);
+	ChangeAddress(0x01491D7B, lpMsg->iJewelOfSoulPrice);
+	ChangeAddress(0x01491DC5, lpMsg->iJewelOfLifePrice);
+	ChangeAddress(0x01491DEA, lpMsg->iJewelOfCreationPrice);
+	ChangeAddress(0x01491EF9, lpMsg->iCrestOfMonarchPrice);
+	ChangeAddress(0x01491EEB, lpMsg->iLochFeatherPrice);
+	ChangeAddress(0x0149275D, lpMsg->iJewelOfGuardianPrice);
+	ChangeAddress(0x01492051, lpMsg->iWereRabbitEggPrice);
+	ChangeAddress(0x01492BC2, lpMsg->iItem12_288BuyPrice);
+	ChangeAddress(0x014944CF, lpMsg->iItem12_288SellPrice);
+	MemSet(0x01493C0C, lpMsg->btItemSellPriceDivisor, 1);
 
 	for (int i = 0; i < MAX_ITEMEXT_PRICE_RATE; i++)
 	{
@@ -672,11 +672,11 @@ int CItemExt::GetSlotKeyIndex(int iPos)
 
 typedef bool (__thiscall* tItemExtCheck)(void* lpItem, int iType);
 
-static DWORD g_dwMuunSellNext = 0x00D6D29D;		// dump 10D753C3: the original call of 0x960373.. (thiscall)
-static DWORD g_dwMuunSlotSkip = 0x00962C56;		// dump 10EDFB6C
-static DWORD g_dwMuunSlotNext = 0x00962CA1;		// dump 10EDFB70
-static DWORD g_dwMuunItemNext = 0x00966C95;		// dump 10EDFB74
-static DWORD g_dwMuunItemDone = 0x00966E0A;		// dump 10EDFB78
+static DWORD g_dwMuunSellNext = 0x00D6D366;		// dump 10D753C3: the original call of 0x960373.. (thiscall)
+static DWORD g_dwMuunSlotSkip = 0x00962C7C;		// dump 10EDFB6C
+static DWORD g_dwMuunSlotNext = 0x00962CC7;		// dump 10EDFB70
+static DWORD g_dwMuunItemNext = 0x00966CBB;		// dump 10EDFB74
+static DWORD g_dwMuunItemDone = 0x00966E30;		// dump 10EDFB78
 static DWORD g_dwIsMuunStoreItem = (DWORD)&CItemExt::IsMuunStoreItem;
 static DWORD g_dwIsMuunStoreSlot = (DWORD)&CItemExt::IsMuunStoreSlot;
 
@@ -725,12 +725,12 @@ void CItemExt::SetPersonalStoreMuunItems(BYTE btValue)
 		return;
 	}
 
-	SetOp(0x00962951, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
-	SetOp(0x0096296D, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
-	SetOp(0x009629CB, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
-	SetOp(0x009629E8, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
-	SetOp(0x00962C51, ASM_JMP, (DWORD)&MuunStoreSlotHook);
-	SetOp(0x00966C8F, ASM_JMP, (DWORD)&MuunStoreItemHook);
+	SetOp(0x00962977, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
+	SetOp(0x00962993, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
+	SetOp(0x009629F1, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
+	SetOp(0x00962A0E, ASM_CALL, (DWORD)&CItemExt::GetMuunSellValue);
+	SetOp(0x00962C77, ASM_JMP, (DWORD)&MuunStoreSlotHook);
+	SetOp(0x00966CB5, ASM_JMP, (DWORD)&MuunStoreItemHook);
 
 	this->m_bVmHooks = true;
 }
@@ -746,14 +746,14 @@ int __fastcall CItemExt::GetMuunSellValue(BYTE* lpThis)
 		if (lpItem != NULL && ((bool(__thiscall*)(BYTE*, int))0x0069C4F4)(lpItem, 0xC) != false)
 		{
 			lpItem = *(BYTE**)(lpThis + 8);
-			void* lpObject = ((void*(__thiscall*)(void*))0x0069C3C9)(((void*(__cdecl*)())0x0080E568)());
-			int iValue = ((int(__thiscall*)(void*, BYTE*))0x00801A0C)(lpObject, lpItem);
+			void* lpObject = ((void*(__thiscall*)(void*))0x0069C3C9)(((void*(__cdecl*)())0x0080E58C)());
+			int iValue = ((int(__thiscall*)(void*, BYTE*))0x00801A30)(lpObject, lpItem);
 
 			return (iValue != -1) ? (iValue | 0x10000) : -1;
 		}
 	}
 
-	return ((int(__thiscall*)(BYTE*))0x00D6D29D)(lpThis);
+	return ((int(__thiscall*)(BYTE*))0x00D6D366)(lpThis);
 }
 
 // dump 10D73EC0 (stdcall): a muun store item, with the window of 0x7FA13F open and no item in 0x8071DC: 0x95F56B(item, 0)
@@ -764,14 +764,14 @@ bool __stdcall CItemExt::IsMuunStoreItem(BYTE* lpItem)
 		return false;
 	}
 
-	BYTE* lpWindow = ((BYTE*(__thiscall*)(void*))0x007FC502)(((void*(__cdecl*)())0x0080E568)());
+	BYTE* lpWindow = ((BYTE*(__thiscall*)(void*))0x007FC526)(((void*(__cdecl*)())0x0080E58C)());
 
-	if (lpWindow == NULL || ((bool(__thiscall*)(BYTE*))0x007F8212)(lpWindow) == false || ((int(__thiscall*)(BYTE*))0x008095A2)(lpWindow) != 0)
+	if (lpWindow == NULL || ((bool(__thiscall*)(BYTE*))0x007F8236)(lpWindow) == false || ((int(__thiscall*)(BYTE*))0x008095C6)(lpWindow) != 0)
 	{
 		return false;
 	}
 
-	((void(__thiscall*)(BYTE*, BYTE*, int))0x00961B49)(lpWindow, lpItem, 0);
+	((void(__thiscall*)(BYTE*, BYTE*, int))0x00961B6F)(lpWindow, lpItem, 0);
 
 	return true;
 }
@@ -784,14 +784,14 @@ bool CItemExt::IsMuunStoreSlot()
 		return false;
 	}
 
-	void* lpObject = ((void*(__thiscall*)(void*))0x0069C3DB)(((void*(__cdecl*)())0x0080E568)());
+	void* lpObject = ((void*(__thiscall*)(void*))0x0069C3DB)(((void*(__cdecl*)())0x0080E58C)());
 
 	if (lpObject == NULL)
 	{
 		return false;
 	}
 
-	BYTE* lpItem = ((BYTE*(__thiscall*)(void*))0x00969A24)(lpObject);
+	BYTE* lpItem = ((BYTE*(__thiscall*)(void*))0x00969A4A)(lpObject);
 
 	return lpItem != NULL && ((bool(__thiscall*)(BYTE*, int))0x0069C4F4)(lpItem, 0xC) != false;
 }
@@ -799,78 +799,78 @@ bool CItemExt::IsMuunStoreSlot()
 // dump 10D74000
 void CItemExt::PatchMaxItemOption(BYTE btValue)
 {
-	MemSet(0x008206BF, btValue, 1);
+	MemSet(0x008206E3, btValue, 1);
 }
 
 // dump 10D742A0
 void CItemExt::PatchWeaponSocketLimit(BYTE btValue)
 {
-	MemSet(0x008EF1EE, btValue, 1);
+	MemSet(0x008EF20B, btValue, 1);
 }
 
 // dump 10D754B0
 void CItemExt::PatchErrtelRankUp()
 {
-	MemSet(0x008B785A, 5, 1);
-	MemSet(0x008B7ADE, 5, 1);
-	MemSet(0x008B7CCF, 5, 1);
-	MemSet(0x008B1F12, 5, 1);
+	MemSet(0x008B7878, 5, 1);
+	MemSet(0x008B7AFC, 5, 1);
+	MemSet(0x008B7CED, 5, 1);
+	MemSet(0x008B1F30, 5, 1);
 }
 
 // dump 10D73F20
 void CItemExt::PatchRepairLuckyItem()
 {
-	MemSet(0x008221CD, ASM_NOP, 2);
-	MemSet(0x00824B3A, ASM_NOP, 2);
+	MemSet(0x008221F1, ASM_NOP, 2);
+	MemSet(0x00824B5E, ASM_NOP, 2);
 }
 
 // dump 10D73F50
 void CItemExt::PatchSpellStoneMixAll()
 {
-	MemSet(0x00A83CFF, ASM_NOP, 6);
+	MemSet(0x00A83DC2, ASM_NOP, 6);
 }
 
 // dump 10D742C0
 void CItemExt::PatchSpellStone(BYTE btCount0, BYTE btCount1, BYTE btCount2, BYTE btCount3, BYTE btMinLevel, BYTE btMinOption)
 {
-	SetByte(0x00A83DCD, btCount0);
-	SetByte(0x00A83EF9, btCount1);
-	SetByte(0x00A84031, btCount2);
-	SetByte(0x00A84163, btCount3);
-	SetByte(0x00A83D12, btMinLevel);
-	SetByte(0x00A83D29, btMinOption);
-	SetByte(0x00A85E4A, btMinLevel);
-	SetByte(0x00A85E53, btMinOption);
-	SetByte(0x00A85E6D, btMinLevel);
-	SetByte(0x00A85E76, btMinOption);
-	SetByte(0x00A85E90, btMinLevel);
-	SetByte(0x00A85E99, btMinOption);
+	SetByte(0x00A83E90, btCount0);
+	SetByte(0x00A83FBC, btCount1);
+	SetByte(0x00A840F4, btCount2);
+	SetByte(0x00A84226, btCount3);
+	SetByte(0x00A83DD5, btMinLevel);
+	SetByte(0x00A83DEC, btMinOption);
+	SetByte(0x00A85F0D, btMinLevel);
+	SetByte(0x00A85F16, btMinOption);
+	SetByte(0x00A85F30, btMinLevel);
+	SetByte(0x00A85F39, btMinOption);
+	SetByte(0x00A85F53, btMinLevel);
+	SetByte(0x00A85F5C, btMinOption);
 }
 
 // dump 10D73FB0
 void CItemExt::PatchTOCAWithTOL()
 {
-	MemSet(0x00A8F39D, ASM_JMPS, 1);
-	MemSet(0x00A8F314, ASM_NOP, 2);
+	MemSet(0x00A8F460, ASM_JMPS, 1);
+	MemSet(0x00A8F3D7, ASM_NOP, 2);
 }
 
 // dump 10D73F70
 void CItemExt::PatchETOCAWithETOL()
 {
-	MemSet(0x00A8F9DA, ASM_JMPS, 1);
-	MemSet(0x00A8F970, ASM_JMPS, 1);
+	MemSet(0x00A8FA9D, ASM_JMPS, 1);
+	MemSet(0x00A8FA33, ASM_JMPS, 1);
 }
 
 // dump 10D73FA0
 void CItemExt::PatchSameEnhancedOption()
 {
-	ForceJump(0x008B50FE);
+	ForceJump(0x008B511C);
 }
 
 // dump 10D73FE0
 void CItemExt::PatchExpPotionAnyChangeUp()
 {
-	MemSet(0x008069F4, ASM_JMPS, 1);
+	MemSet(0x00806A18, ASM_JMPS, 1);
 }
 
 // dump 10D752B0
@@ -1084,7 +1084,7 @@ void CItemExt::RelocateTables()
 		DWORD dwAddr = this->m_dwRelocate[i];
 
 		SetOp(dwAddr, ASM_CALL, (DWORD)&CItemExt::ClearTables);
-		MemSet(dwAddr + 5, ASM_NOP, (dwAddr == 0x014C3CEB || dwAddr == 0x00C6BF29) ? 0x23 : 0x48);
+		MemSet(dwAddr + 5, ASM_NOP, (dwAddr == 0x014C3E2D || dwAddr == 0x00C6BFEB) ? 0x23 : 0x48);
 	}
 
 	CMainPatch::ReplaceAddress(0x0B92F7E0, (DWORD)g_szItemExtText);
@@ -1111,7 +1111,7 @@ bool __fastcall CItemExt::IsExtendedItem(void* lpItem)
 		return true;
 	}
 
-	return ((tItemCall)0x00A405D4)(lpItem) != false || ((tItemCall)0x00A40609)(lpItem) != false;
+	return ((tItemCall)0x00A40696)(lpItem) != false || ((tItemCall)0x00A406CB)(lpItem) != false;
 }
 
 // dump 10D74890: slot entry of the socket window script (0x1C bytes from +0x7C)

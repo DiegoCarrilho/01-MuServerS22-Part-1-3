@@ -383,9 +383,9 @@ void CReconnectSystem::SendRejoin()
 
 	*(DWORD*)(MAIN_REJOIN_FLAG) = 1;
 
-	void* lpScene = ((tMainGetScene)0x0080E568)();
-	lpScene = ((tMainSceneStep)0x0088E844)(lpScene);
-	((tMainSceneChange)0x0097F410)(lpScene, 0);
+	void* lpScene = ((tMainGetScene)0x0080E58C)();
+	lpScene = ((tMainSceneStep)0x0088E864)(lpScene);
+	((tMainSceneChange)0x0097F439)(lpScene, 0);
 
 	this->m_btState = 2;
 	this->SetStateTime(GetTickCount());
@@ -475,7 +475,7 @@ void CReconnectSystem::OnConnectionClosed()
 		}
 		if (lpHero != NULL)
 		{
-			if (((tMainCharacterCheck)0x0080956B)(lpHero) != 0)
+			if (((tMainCharacterCheck)0x0080958F)(lpHero) != 0)
 			{
 				((tMainCharacterCall)0x0068EDAB)(lpHero);
 			}
@@ -733,7 +733,7 @@ void CReconnectSystem::Render()
 
 	memset(szText, 0, sizeof(szText));
 
-	tMainRenderBitmap lpRenderBitmap = (tMainRenderBitmap)0x00C5DD41;
+	tMainRenderBitmap lpRenderBitmap = (tMainRenderBitmap)0x00C5DE0A;
 
 	lpRenderBitmap(100130, 215.5f, 72.0f, 209.0f, 80.0f);
 	lpRenderBitmap(31833, 240.0f, 108.0f, 160.0f, 18.0f);
@@ -752,7 +752,7 @@ void CReconnectSystem::Render()
 
 	strncpy(szText, strText.c_str(), sizeof(szText) - 1);
 
-	((tMainRenderText)0x00C6E629)(szText, 230, 97, -1, 0, 3, 160.0f, 0);
+	((tMainRenderText)0x00C6E6EB)(szText, 230, 97, -1, 0, 3, 160.0f, 0);
 
 	glPopAttrib();
 }

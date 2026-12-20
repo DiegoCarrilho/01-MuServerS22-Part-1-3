@@ -14,9 +14,9 @@ Catálogo de endereços, objetos globais e inicialização da DLL do cliente **S
   - **`InitThread`:** `0x12635140` (faz polling em `MAIN_INIT_CHECK = 0x02099FF8` até virar `0x32`)
   - **`Setup()` (`0x12634FE0`, 34 chamadas):** `#31 CustomMap` (`0x125EAA50`), `#32 PlayerSkin/SkinShop.xdc` (`0x125F0190`, objeto `0x12A16220`, load `0x125F01C0`, parse `0x125F0D90`, hook `0x125F0110` em `0x01148A3C`, render `0x125F19A0`), `#33 CustomMonster` (`0x125EDE50`, `CreateMonster` hook `0x125ED4B0` com `[ebp-0x1714]`/`[ebp-0x170C]`), `#34 ModelView` (`0x1262D600`, hook único `0x0115F1C7` → `0x1262D5E0` / `0x1262CDF0`, retorno `0x0115F1CD`)
   - **Lua `Data.LoadXdc`:** `0x1262E360` (registrado em `0x1262E040` junto com `Data.LoadBmd` `0x1262E170`, helper compartilhado `PushXmlBuffer` `0x1262DD70`)
-- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (`1.21.25.0`, 101.004.288 bytes, SHA-256 `7a508f2aee6e693e1f8adb7cfc8943fc622e2e02560e3350fb6d42513cfa2ffb`)
+- **Binário de confirmação (Main):** `MuClient/unpacked_main.exe` (`1.21.28.0`, 101.033.984 bytes, SHA-256 `1B800120470E9C8EDDEEC97AB4E2FAA390014082CDE1629607A00397D2701D71`)
 - **Arquitetura / ABI:** `Win32` (x86), `/MD` (`MultiThreadedDLL`), `NDEBUG` (obrigatório para compatibilidade de `std::string` com `main.exe`)
-- **Projeto C++ correspondente:** `zSources/IGC_DLL.sln` (`zSources/ClientDLL/IGC_DLL.vcxproj`) — **`962/962` endereços do `main.exe` atualizados** (`1.119` substituições em `65` arquivos)
+- **Projeto C++ correspondente:** `zSources/IGC_DLL.sln` (`zSources/ClientDLL/IGC_DLL.vcxproj`) — **`957/957` endereços do `main.exe 1.21.28.0` atualizados** (`799` alterados, `902` substituições em `60` arquivos)
 
 ### Histórico — Dump Anterior (`22.1.1.0` / Part 1-1)
 
@@ -268,3 +268,15 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
   - `IGC_DEBUG_CONSOLE` habilitado também em `Release|Win32` (mantendo `NDEBUG` e `/MD`), ativando as macros `DLL_DBG_*` no console e o log em `IGC_DebugConsole.txt`.
 - **`ItemExt.cpp` (`ItemCheck1` / `ItemCheck2`):**
   - Corrigido VA residual da `1.21.17.0` `0x8073BD` para **`0x00809783`** (`1.21.25.0`, delta `+0x23C6`, linhas 323, 329, 352 e 358).
+
+### 8. Porting de Offsets para `main.exe 1.21.28.0` (S22 Part 1-3)
+
+- **Alvo:** `MuClient/unpacked_main.exe` `1.21.28.0` (Scylla dump limpo, `101.033.984` bytes, SHA-256 `1B800120470E9C8EDDEEC97AB4E2FAA390014082CDE1629607A00397D2701D71`).
+- **Offsets aplicados:** **`957 / 957`** validados (`799` alterados, `158` inalterados; `902` substituições em `60` arquivos via `Tools/MainSigMaker.py apply --write`, `0` VAs residuais de `1.21.25.0`).
+  - `MainPatch.cpp`: loopback `0x0105DCC6` → **`0x0105DE0E`** (log atualizado na linha 367); `MAINPATCH_TEXT_END` mantido em **`0x01D51FFD`**.
+  - `CameraNew.h`: `CAMERA_MAIN_ANGLE_X` `0x01DA6C30` → **`0x01DA6C60`** (`+0x30`, única entrada `.rdata` deslocada).
+  - `ModelLookup.cpp`: `23 / 23` assinaturas verificadas byte a byte (`RangeLast[2]` = `34520` / `0x86D8`).
+  - `CustomMonster.h`: `MAIN_CREATE_MONSTER_HOOK` `0x0115FD3E` → **`0x0115FE8B`**.
+- **Opcodes:** **`0` mudanças** S2C/C2S entre `1.21.25.0` e `1.21.28.0` (`GameServer/ProtocolTranslate.cpp` inalterado).
+- **Build `MuClient/IGC.dll` (`Release|Win32`, `/MD`, `NDEBUG`, `IGC_DEBUG_CONSOLE`):** `0` erros (`1` aviso `LNK4075`), `1.805.824` bytes, SHA-256 **`726821E4BD5ACDE00B4433010A35C4D16B9A51F0AE36AD4D734D61E0696F0894`**.
+- **Banco SigMaker regenerado (`Tools/MainSigDB.json` `1.21.28.0`):** `844` `code_unique`, `10` `code_multi`, `95` `data_xref`, `6` `derived_data`, `2` `data_failed`; autoteste **`954 / 957` (`99,69%`)**.

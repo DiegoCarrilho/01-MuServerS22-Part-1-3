@@ -20,7 +20,7 @@
 
 #define MAIN_SCENE				0x020CD6C8	// int SceneFlag of the main (6 = main scene)
 #define MAIN_SCENE_MAIN			6
-#define MAIN_PROJECTION			0x0165B17A	// Projection(vec3* position, int* x, int* y) (cdecl)
+#define MAIN_PROJECTION			0x0165B2DB	// Projection(vec3* position, int* x, int* y) (cdecl)
 
 typedef void (__cdecl* tMainProjection)(float* lpPosition, int* lpX, int* lpY);
 

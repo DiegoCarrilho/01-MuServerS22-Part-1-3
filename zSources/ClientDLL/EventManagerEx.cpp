@@ -10,9 +10,9 @@ CEventManagerEx gEventManagerEx;
 typedef BYTE* (__cdecl* tEventObject)();
 typedef void (__cdecl* tEventMusic)(std::string* lpFile);
 
-static DWORD g_dwEventMusicNext = 0x01665839;	// dump 10EDFB4C
-static DWORD g_dwEventIndex1Next = 0x01005D45;	// dump 10EDFB50
-static DWORD g_dwEventIndex2Next = 0x01005E4C;	// dump 10EDFB54
+static DWORD g_dwEventMusicNext = 0x0166599C;	// dump 10EDFB4C
+static DWORD g_dwEventIndex1Next = 0x01005E91;	// dump 10EDFB50
+static DWORD g_dwEventIndex2Next = 0x01005F98;	// dump 10EDFB54
 static DWORD g_dwUpdateMusic = (DWORD)&CEventManagerEx::UpdateMusicHook;
 
 // dump 10D720D0 (jmp at 0x16323AC)
@@ -90,19 +90,19 @@ void CEventManagerEx::SetBossBattleTime(int iToStart, int iToClose, int iPlayDur
 // dump 10D71F60: C1 FA:A1 btCustomEventWindowMove
 void CEventManagerEx::PatchEventWindowMove()
 {
-	MemSet(0x00F49277, ASM_JMPS, 1);
-	MemSet(0x00F49EF8, ASM_NOP, 2);
+	MemSet(0x00F49352, ASM_JMPS, 1);
+	MemSet(0x00F49FD3, ASM_NOP, 2);
 }
 
 // dump 10D721F0 -> 10D72070
 void CEventManagerEx::Init()
 {
-	SetOp(0x01665806, ASM_JMP, (DWORD)&EventMusicHook);
-	SetOp(0x01005D2E, ASM_JMP, (DWORD)&EventIndex1Hook);
-	SetOp(0x01005E35, ASM_JMP, (DWORD)&EventIndex2Hook);
+	SetOp(0x01665969, ASM_JMP, (DWORD)&EventMusicHook);
+	SetOp(0x01005E7A, ASM_JMP, (DWORD)&EventIndex1Hook);
+	SetOp(0x01005F81, ASM_JMP, (DWORD)&EventIndex2Hook);
 
-	MemSet(0x00FF7C60, 0x0D, 1);
-	MemSet(0x00FF7C6C, 0x0E, 1);
+	MemSet(0x00FF7DAF, 0x0D, 1);
+	MemSet(0x00FF7DBB, 0x0E, 1);
 }
 
 // local part of 10D720D0: music of the Cursed Temple maps by the state of the event (+8 of the main object)

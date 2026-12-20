@@ -32,16 +32,16 @@
 #define EXPTOOLTIP_BONUS_PARTY1	2		// dump 10D320E8: rate by party size
 #define EXPTOOLTIP_BONUS_PARTY2	8		// dump 10D320ED: rate by party size
 
-#define MAIN_EXPTOOLTIP_FUNC	0x009B7954	// experience tooltip of the main: jmp RenderTooltip
-#define MAIN_EXPTOOLTIP_FUNC2	0x009B68C1	// other tooltip function of the main: ret
+#define MAIN_EXPTOOLTIP_FUNC	0x009B79D4	// experience tooltip of the main: jmp RenderTooltip
+#define MAIN_EXPTOOLTIP_FUNC2	0x009B6941	// other tooltip function of the main: ret
 #define MAIN_GFX_GET_TOOLTIP	0x00698C8E	// int* __thiscall (framework, int* out): frame of the tooltips (movie at +0xF0)
 #define MAIN_GFX_GET_PARTY		0x00698D18	// int* __thiscall CGFxFramework::GetPartyFrame(int* out)
 #define MAIN_GFX_DEREF			0x0069B9A1	// int __thiscall (int* this): *this
 #define MAIN_GFX_PARTY_COUNT	0x0069C258	// int __thiscall (frame): members of the party
-#define MAIN_GFX_CREATE_OBJECT	0x009FA08E	// __stdcall (value*): object value
-#define MAIN_GFX_SET_STRING		0x00835663	// __stdcall (value*, name, const char*)
-#define MAIN_GFX_SET_NUMBER		0x00835731	// __stdcall (value*, name, int)
-#define MAIN_GFX_INVOKE			0x009FA5EC	// __thiscall (movie, name, value*), ret 8
+#define MAIN_GFX_CREATE_OBJECT	0x009FA12F	// __stdcall (value*): object value
+#define MAIN_GFX_SET_STRING		0x00835685	// __stdcall (value*, name, const char*)
+#define MAIN_GFX_SET_NUMBER		0x00835753	// __stdcall (value*, name, int)
+#define MAIN_GFX_INVOKE			0x009FA68D	// __thiscall (movie, name, value*), ret 8
 
 #pragma pack(1)
 struct PMSG_EXP_TOOLTIP_BONUS	// 0x18 bytes from +0x50 of C2 FA:1A (dump 10D337A2: 28 local entries {0xFF, -1, 0, 0})

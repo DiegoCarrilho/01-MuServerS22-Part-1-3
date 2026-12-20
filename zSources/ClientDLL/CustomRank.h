@@ -19,8 +19,8 @@
 #define CUSTOMRANK_FRAME_WIDTH		0.1758f		// dump 10E85D94 (0x3E3404EA): u of a cell
 #define CUSTOMRANK_FRAME_HEIGHT		0.1170f		// dump 10D2E7F8 (0x3DEF9DB2): v of a cell
 
-#define MAIN_LOADBITMAP_HOOK		0x00C4F26C	// call 0xC3B7B6 (newui_Figure_ground.tga) in the UI bitmap loader of the main
-#define MAIN_RENDER_BITMAP			0x0165EDA5	// RenderBitmap(id, x, y, width, height, u, v, uWidth, vHeight, scale, startScale, alpha)
+#define MAIN_LOADBITMAP_HOOK		0x00C4F337	// call 0xC3B7B6 (newui_Figure_ground.tga) in the UI bitmap loader of the main
+#define MAIN_RENDER_BITMAP			0x0165EF06	// RenderBitmap(id, x, y, width, height, u, v, uWidth, vHeight, scale, startScale, alpha)
 
 typedef void (__cdecl* tMainRenderBitmap)(int iBitmap, float fX, float fY, float fWidth, float fHeight, float fU, float fV, float fUWidth, float fVHeight, bool bScale, bool bStartScale, float fAlpha);
 

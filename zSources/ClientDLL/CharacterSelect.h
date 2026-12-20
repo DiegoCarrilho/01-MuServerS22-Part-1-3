@@ -12,12 +12,12 @@
 #include "protocol.h"
 
 #define MAX_CREATE_CLASS			16			// dump 10D1BCC4 / 10D1BD24
-#define MAIN_CREATE_CLASS_JUMP		0x008A0CA8	// jne 0x89E86F (6 bytes) -> jmp 0x89E872
-#define MAIN_CREATE_CLASS_CALL		0x008A0DF9	// call 0x89E45B (5 bytes) -> NOP
-#define MAIN_CLASS_BUTTONS_HOOK		0x00FECA1D	// call 0x89E5A2 (thiscall, 1 argument) -> SetClassButtons
-#define MAIN_LUA_CALL				0x007F82F9	// (script, function, format, ...) (cdecl)
-#define MAIN_CREATE_STATE_OBJECT	0x00E1BBEF	// returns the object of MAIN_CREATE_STATE_CHECK (cdecl)
-#define MAIN_CREATE_STATE_CHECK		0x00E1C71A	// BOOL __thiscall: byte +0x126 == 3 (meaning not identified)
+#define MAIN_CREATE_CLASS_JUMP		0x008A0CC8	// jne 0x89E86F (6 bytes) -> jmp 0x89E872
+#define MAIN_CREATE_CLASS_CALL		0x008A0E19	// call 0x89E45B (5 bytes) -> NOP
+#define MAIN_CLASS_BUTTONS_HOOK		0x00FECB6C	// call 0x89E5A2 (thiscall, 1 argument) -> SetClassButtons
+#define MAIN_LUA_CALL				0x007F831D	// (script, function, format, ...) (cdecl)
+#define MAIN_CREATE_STATE_OBJECT	0x00E1BCC0	// returns the object of MAIN_CREATE_STATE_CHECK (cdecl)
+#define MAIN_CREATE_STATE_CHECK		0x00E1C7EB	// BOOL __thiscall: byte +0x126 == 3 (meaning not identified)
 
 typedef void (__cdecl* tMainLuaCall)(void* lpScript, const char* lpszFunction, const char* lpszFormat, ...);
 typedef void* (__cdecl* tMainCreateStateObject)();

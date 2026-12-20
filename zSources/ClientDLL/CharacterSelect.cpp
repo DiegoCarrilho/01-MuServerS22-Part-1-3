@@ -29,7 +29,7 @@ void CCharacterSelect::Init()
 void CCharacterSelect::SetDeleteMaxLevel(int iValue)
 {
 	SetMemory(0x006E3880, &iValue, sizeof(iValue));
-	SetMemory(0x00AC8D31, &iValue, sizeof(iValue));
+	SetMemory(0x00AC8DF2, &iValue, sizeof(iValue));
 }
 
 // dump 10D1BD20

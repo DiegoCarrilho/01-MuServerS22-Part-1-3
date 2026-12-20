@@ -27,7 +27,7 @@
 #define MAX_SLOT_DECO				41		// dump 10D75039: slots 0..40 of SetSlotDecoEffect
 
 #define MAIN_SLOT_LEVEL_OBJECT		0x020CD674	// object of MAIN_SLOT_LEVEL (thiscall, returns the level of the hero)
-#define MAIN_SLOT_LEVEL				0x00743B75
+#define MAIN_SLOT_LEVEL				0x00743B8F
 #define MAIN_SLOT_BASE_LEVEL		0x022725DC	// int: first level of the slot unlocks (+100 / +200 the next ones)
 #define MAIN_ITEM_CHECK				0x0069C4B1	// bool __thiscall (item, n)
 #define MAIN_ITEM_CHECK2			0x0069C4F4	// bool __thiscall (object, n)

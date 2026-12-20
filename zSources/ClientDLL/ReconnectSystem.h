@@ -20,12 +20,12 @@
 
 // main.exe addresses (main_dump_SCY.exe)
 #define MAIN_SERVER_INDEX			0x07484690	// int: server picked by the main (rand() % 400 at 0xFFEFE8)
-#define MAIN_SELECT_SERVER_HOOK		0x010147B4	// mov [0x733D71C], edx / push [0x733D71C]
-#define MAIN_SELECT_SERVER_RETURN	0x010147C0
-#define MAIN_CONNECTION_CLOSED		0x01663B4A	// mov dword ptr [0xC139400], 1 / push "> Connection closed. "
+#define MAIN_SELECT_SERVER_HOOK		0x010148FF	// mov [0x733D71C], edx / push [0x733D71C]
+#define MAIN_SELECT_SERVER_RETURN	0x0101490B
+#define MAIN_CONNECTION_CLOSED		0x01663CAD	// mov dword ptr [0xC139400], 1 / push "> Connection closed. "
 #define MAIN_CONNECTION_CLOSED_FLAG	0x0C280670
-#define MAIN_CONNECTION_CLOSED_NEXT	0x01663B54	// main path of the closed connection (message box)
-#define MAIN_CONNECTION_CLOSED_SKIP	0x01663C80	// end of that path (the reconnect system takes over)
+#define MAIN_CONNECTION_CLOSED_NEXT	0x01663CB7	// main path of the closed connection (message box)
+#define MAIN_CONNECTION_CLOSED_SKIP	0x01663DE3	// end of that path (the reconnect system takes over)
 #define MAIN_WINDOW					0x07484300	// HWND of the main (stored after CreateWindow 0xFBBD12, 0xFB8916)
 #define MAIN_CHARACTER_MANAGER		0x0069BF52	// returns the character manager (cdecl, no arguments)
 #define MAIN_GET_CHARACTER			0x006DF475	// manager->GetCharacter(index) (__thiscall, index 0..399)
