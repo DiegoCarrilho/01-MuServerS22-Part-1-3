@@ -36,6 +36,7 @@ MuClient/MuError.log
 MuClient/IGC_DebugConsole.txt
 MuClient/game_loader.log
 MuClient/LauncherOption.if
+MuClient/unpacked_main_old.exe
 MuClient/*.bsc
 MuClient/*.pdb
 MuClient/**/*.bak

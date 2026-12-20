@@ -278,5 +278,5 @@ Confirmados em `IGC_dump.dll` (`22.13.0+13`: `RecvParse` `0x12640A80`, `SendPack
   - `ModelLookup.cpp`: `23 / 23` assinaturas verificadas byte a byte (`RangeLast[2]` = `34520` / `0x86D8`).
   - `CustomMonster.h`: `MAIN_CREATE_MONSTER_HOOK` `0x0115FD3E` → **`0x0115FE8B`**.
 - **Opcodes:** **`0` mudanças** S2C/C2S entre `1.21.25.0` e `1.21.28.0` (`GameServer/ProtocolTranslate.cpp` inalterado).
-- **Build `MuClient/IGC.dll` (`Release|Win32`, `/MD`, `NDEBUG`, `IGC_DEBUG_CONSOLE`):** `0` erros (`1` aviso `LNK4075`), `1.805.824` bytes, SHA-256 **`726821E4BD5ACDE00B4433010A35C4D16B9A51F0AE36AD4D734D61E0696F0894`**.
+- **Build `MuClient/IGC.dll` (`Release|Win32`, `/MD`, `NDEBUG`, `IGC_DEBUG_CONSOLE`):** `0` erros (`1` aviso `LNK4075`), `1.805.824` bytes, SHA-256 **`8F2238BB9FE2D26F7E229C0AC3B17260A5F89289D15D316EAFF3FCBD92AF2E73`**.
 - **Banco SigMaker regenerado (`Tools/MainSigDB.json` `1.21.28.0`):** `844` `code_unique`, `10` `code_multi`, `95` `data_xref`, `6` `derived_data`, `2` `data_failed`; autoteste **`954 / 957` (`99,69%`)**.
