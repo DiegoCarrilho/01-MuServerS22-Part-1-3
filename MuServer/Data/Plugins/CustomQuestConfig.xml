@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QuestSystemConfig Enable="0">
+	<Settings StatMultiplier="1" LvlMultiplier="1" ZenMultiplier="1" MobMultiplier="1" CashMultiplier="1" BaseExperience="0" LevelLimit="400" QuestLimit="0" />
+	<QuestLimits>
+		<Limit ID="0" Value="0" />
+	</QuestLimits>
+</QuestSystemConfig>

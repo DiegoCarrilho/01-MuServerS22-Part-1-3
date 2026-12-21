@@ -3522,12 +3522,14 @@ bool gObjSetCharacter(LPBYTE lpdata, int aIndex)
 			gObjMagicAdd(lpObj, 275, 0);
 		}
 
-		gObjMagicAdd(lpObj, 67, 0);
-		gObjMagicAdd(lpObj, 68, 0);
-		gObjMagicAdd(lpObj, 69, 0);
-		gObjMagicAdd(lpObj, 70, 0);
-		gObjMagicAdd(lpObj, 71, 0);
-		gObjMagicAdd(lpObj, 72, 0);
+		static const WORD s_wSiegeSkills[6] = { 67, 68, 69, 70, 71, 72 };
+		for (int i = 0; i < 6; ++i)
+		{
+			if (MagicDamageC.SkillGetRequireClass(lpObj->Class, lpObj->m_PlayerData->ChangeUP, s_wSiegeSkills[i]) >= 1)
+			{
+				gObjMagicAdd(lpObj, s_wSiegeSkills[i], 0);
+			}
+		}
 
 		::gObjMagicAddEnergyCheckOnOff(TRUE);
 	}

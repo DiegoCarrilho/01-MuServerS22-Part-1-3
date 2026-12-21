@@ -629,12 +629,28 @@ IF OBJECT_ID(N'dbo.IGC_GetLoadRestoreInventory', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_GetLoadRestoreInventory];
 GO
 CREATE PROCEDURE dbo.[IGC_GetLoadRestoreInventory]
-    @p1 VARCHAR(128) = NULL,
-    @p2 VARCHAR(128) = NULL
+    @AccountID VARCHAR(10) = NULL,
+    @Name      VARCHAR(10) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT CAST(NULL AS VARBINARY(MAX)) AS Data;
+    DECLARE @Empty VARBINARY(MAX) = CAST(REPLICATE(CAST(0xFF AS VARBINARY(MAX)), 230) AS VARBINARY(MAX));
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.IGC_RestoreInventory WHERE Name = @Name)
+    BEGIN
+        INSERT INTO dbo.IGC_RestoreInventory (Name, Inventory)
+        VALUES (@Name, @Empty);
+    END
+    ELSE IF EXISTS (SELECT 1 FROM dbo.IGC_RestoreInventory WHERE Name = @Name AND (Inventory IS NULL OR DATALENGTH(Inventory) <> 230))
+    BEGIN
+        UPDATE dbo.IGC_RestoreInventory
+        SET Inventory = @Empty
+        WHERE Name = @Name;
+    END
+
+    SELECT Inventory AS Data
+    FROM dbo.IGC_RestoreInventory
+    WHERE Name = @Name;
 END
 GO
 
@@ -1580,12 +1596,23 @@ IF OBJECT_ID(N'dbo.IGC_SetSaveRestoreInventory', N'P') IS NOT NULL
     DROP PROCEDURE dbo.[IGC_SetSaveRestoreInventory];
 GO
 CREATE PROCEDURE dbo.[IGC_SetSaveRestoreInventory]
-    @p1 VARCHAR(128) = NULL,
-    @p2 VARCHAR(128) = NULL,
-    @p3 VARBINARY(MAX) = NULL
+    @AccountID VARCHAR(10) = NULL,
+    @Name      VARCHAR(10) = NULL,
+    @Inventory VARBINARY(MAX) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM dbo.IGC_RestoreInventory WHERE Name = @Name)
+    BEGIN
+        UPDATE dbo.IGC_RestoreInventory
+        SET Inventory = @Inventory
+        WHERE Name = @Name;
+    END
+    ELSE
+    BEGIN
+        INSERT INTO dbo.IGC_RestoreInventory (Name, Inventory)
+        VALUES (@Name, @Inventory);
+    END
     RETURN 0;
 END
 GO
